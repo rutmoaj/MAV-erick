@@ -15,7 +15,8 @@ public record TrackMetadataDto(
         int durationSeconds,
         long fileSizeBytes,
         String fileUrl,
-        String coverUrl
+        String coverUrl,
+        String coverThumbnailUrl
 ) {
     public static TrackMetadataDto createDto(TrackMetadata t) {
 
@@ -31,7 +32,9 @@ public record TrackMetadataDto(
                 t.getDurationSeconds(),
                 t.getFileSizeBytes(),
                 DatagathererApplication.serverUrl + "/files/track/" + t.getHashId(),
-                DatagathererApplication.serverUrl + "/files/cover/" + t.getCoverHashId()
+                DatagathererApplication.serverUrl + "/files/cover/" + t.getCoverHashId(),
+                DatagathererApplication.serverUrl + "/files/thumbnail/" + t.getCoverHashId()
+
         );
     }
 
