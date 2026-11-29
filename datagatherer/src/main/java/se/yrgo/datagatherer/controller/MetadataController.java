@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 import se.yrgo.datagatherer.dto.TrackMetadataDto;
 import se.yrgo.datagatherer.entity.TrackMetadata;
 import se.yrgo.datagatherer.metadata_extraction.MetadataExtractor;
+import se.yrgo.datagatherer.metadata_extraction.ScanResult;
 import se.yrgo.datagatherer.service.MetadataService;
 
 import java.util.List;
@@ -26,8 +27,11 @@ public class MetadataController {
     @PostMapping
     public ResponseEntity<List<TrackMetadataDto>> generateMetadata() {
 
-        Set<TrackMetadata> tracks = MetadataExtractor.scanAllTracks(
+        ScanResult scanResult = MetadataExtractor.scanAllTracks(
                 metadataService.getCachedMetadataAsMap());
+
+        scanResult.printScanLog();
+        Set<TrackMetadata> tracks = scanResult.tracks();
 
         metadataService.persist(tracks);
 

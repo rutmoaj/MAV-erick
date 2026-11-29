@@ -15,6 +15,8 @@ import java.nio.file.attribute.BasicFileAttributes;
 import java.security.MessageDigest;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.LongAdder;
 import java.util.stream.Stream;
 
 public class MetadataExtractor {
@@ -39,16 +41,20 @@ public class MetadataExtractor {
         }
     }
 
-    public static Set<TrackMetadata> scanAllTracks(){
+    public static ScanResult scanAllTracks(){
         return scanAllTracks(Map.of());
     }
 
-    public static Set<TrackMetadata> scanAllTracks(Map<String, TrackMetadata> cached) {
+    public static ScanResult scanAllTracks(Map<String, TrackMetadata> cached) {
         List<Path> files = MetadataExtractor.scanMusicDirectoryForSongs();
-        System.out.println("Scanning " + files.size() + " files");
+        int totalFiles = files.size();
 
         Map<String, Optional<Cover>> coverPaths = new ConcurrentHashMap<>();
         Set<TrackMetadata> tracks = ConcurrentHashMap.newKeySet();
+
+        var extractedFiles = new LongAdder();
+        var failedFiles = new LongAdder();
+        long startTime = System.currentTimeMillis();
 
         files.parallelStream().forEach(file -> {
             try {
@@ -60,17 +66,26 @@ public class MetadataExtractor {
                 if (trackMetadata == null
                         || trackMetadata.getFileSizeBytes() != size
                         || trackMetadata.getLastModified() != modifiedTime) {
+                    extractedFiles.increment();
                     trackMetadata = MetadataExtractor.extractMetaFromFile(file, coverPaths);
                 }
 
                 tracks.add(trackMetadata);
             } catch (Exception e) {
-                System.err.println("Something went wrong scanning " + e.getMessage() + e.getClass().getSimpleName());
+                failedFiles.increment();
+                System.err.println("Failed to scan " + file + ": " + e.getMessage());
             }
         });
 
-        System.out.println("Success!");
-        return tracks;
+        long endTime = System.currentTimeMillis();
+        return new ScanResult(
+                tracks,
+                totalFiles,
+                totalFiles - extractedFiles.intValue(),
+                extractedFiles.intValue(),
+                failedFiles.intValue(),
+                endTime - startTime
+        );
     }
 
 

@@ -10,24 +10,33 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 public class MetadataExtractorTest {
 
     @Test
-    public void testExtract() {
-        MetadataExtractor.scanAllTracks();
+    public void testExtractWithoutFailedFiles() {
+        ScanResult result = MetadataExtractor.scanAllTracks();
+        assertEquals(0, result.failedFiles());
     }
 
     @Test
     public void testExtractWithCache() {
-        Set<TrackMetadata> tracks = MetadataExtractor.scanAllTracks();
+        ScanResult result = MetadataExtractor.scanAllTracks();
 
-        Map<String, TrackMetadata> cache = tracks.stream()
+        assertEquals(0, result.cachedFiles());
+
+        Map<String, TrackMetadata> cache = result.tracks().stream()
                 .collect(Collectors.toMap(TrackMetadata::getPath, Function.identity()));
 
-        MetadataExtractor.scanAllTracks(cache);
+        ScanResult cachedResult = MetadataExtractor.scanAllTracks(cache);
+
+        assertEquals(cachedResult.cachedFiles(), cachedResult.totalFiles());
     }
+
+
 
 }

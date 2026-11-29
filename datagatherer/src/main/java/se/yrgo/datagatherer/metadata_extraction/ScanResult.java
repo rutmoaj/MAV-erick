@@ -11,4 +11,26 @@ public record ScanResult(
         int extractedFiles,
         int failedFiles,
         long durationMs
-) {}
+) {
+
+    public void printScanLog() {
+        String timeTaken = durationMs() > 1000 ?
+                (durationMs() / 1000d) + " seconds"
+                : durationMs() + " milliseconds";
+
+        System.out.printf("""
+                ######################
+                Scanned files: %d,
+                Cached files: %d,
+                Extracted files: %d,
+                Failed files: %d,
+                Time taken: %s
+                ######################%n
+                """,
+                totalFiles(),
+                cachedFiles(),
+                extractedFiles(),
+                failedFiles(),
+                timeTaken);
+    }
+}
