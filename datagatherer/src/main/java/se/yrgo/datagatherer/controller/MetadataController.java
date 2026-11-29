@@ -10,7 +10,6 @@ import se.yrgo.datagatherer.entity.TrackMetadata;
 import se.yrgo.datagatherer.metadata_extraction.MetadataExtractor;
 import se.yrgo.datagatherer.service.MetadataService;
 
-import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 
@@ -26,7 +25,12 @@ public class MetadataController {
 
     @PostMapping
     public ResponseEntity<List<TrackMetadataDto>> generateMetadata() {
-        Set<TrackMetadata> tracks = MetadataExtractor.scanAllTracks(metadataService);
+
+        Set<TrackMetadata> tracks = MetadataExtractor.scanAllTracks(
+                metadataService.getCachedMetadataAsMap());
+
+        metadataService.persist(tracks);
+
         return ResponseEntity.ok(
                 tracks.stream()
                         .map(TrackMetadataDto::createDto)

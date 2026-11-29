@@ -5,7 +5,6 @@ import org.jaudiotagger.audio.AudioFileIO;
 import org.jaudiotagger.tag.FieldKey;
 import org.jaudiotagger.tag.Tag;
 import se.yrgo.datagatherer.entity.TrackMetadata;
-import se.yrgo.datagatherer.service.MetadataService;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -16,8 +15,6 @@ import java.nio.file.attribute.BasicFileAttributes;
 import java.security.MessageDigest;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class MetadataExtractor {
@@ -42,16 +39,17 @@ public class MetadataExtractor {
         }
     }
 
-    public static Set<TrackMetadata> scanAllTracks(MetadataService service) {
+    public static Set<TrackMetadata> scanAllTracks(){
+        return scanAllTracks(Map.of());
+    }
+
+    public static Set<TrackMetadata> scanAllTracks(Map<String, TrackMetadata> cached) {
         List<Path> files = MetadataExtractor.scanMusicDirectoryForSongs();
         System.out.println("Scanning " + files.size() + " files");
 
-        Map<String, TrackMetadata> cached = service.getCachedMetadata().stream()
-                .collect(Collectors.toMap(TrackMetadata::getPath, Function.identity()));
-
-
         Map<String, Optional<Cover>> coverPaths = new ConcurrentHashMap<>();
         Set<TrackMetadata> tracks = ConcurrentHashMap.newKeySet();
+
         files.parallelStream().forEach(file -> {
             try {
                 TrackMetadata trackMetadata = cached.get(file.toString());
@@ -71,7 +69,7 @@ public class MetadataExtractor {
             }
         });
 
-        service.persist(tracks);
+        System.out.println("Success!");
         return tracks;
     }
 
@@ -92,7 +90,7 @@ public class MetadataExtractor {
                 tag.getFirst(FieldKey.ARTIST),
                 tag.getFirst(FieldKey.GENRE),
                 tag.getFirst(FieldKey.ALBUM),
-                tag.getFirst(FieldKey.LYRICS),
+                tag.getFirst(FieldKey.GENRE),
                 tag.getFirst(FieldKey.YEAR),
                 parseTrackNumber(tag.getFirst(FieldKey.TRACK)),
                 discNumber,

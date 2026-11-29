@@ -5,11 +5,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 import se.yrgo.datagatherer.entity.TrackMetadata;
-import se.yrgo.datagatherer.metadata_extraction.MetadataExtractor;
 import se.yrgo.datagatherer.repository.TrackMetaDataRepository;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -40,6 +37,12 @@ public class MetadataService {
         var metadata = trackMetaDataRepository.findById(trackHashId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         return metadata.getPath();
+    }
+
+    public Map<String, TrackMetadata> getCachedMetadataAsMap() {
+        return getCachedMetadata().stream()
+                .collect(Collectors.toMap(TrackMetadata::getPath, Function.identity()));
+
     }
 
     @Transactional
