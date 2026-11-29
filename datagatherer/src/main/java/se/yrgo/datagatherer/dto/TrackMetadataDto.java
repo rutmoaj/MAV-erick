@@ -1,5 +1,7 @@
 package se.yrgo.datagatherer.dto;
+import se.yrgo.datagatherer.DatagathererApplication;
 import se.yrgo.datagatherer.entity.TrackMetadata;
+
 
 public record TrackMetadataDto(
         String hashId,
@@ -12,7 +14,8 @@ public record TrackMetadataDto(
         int discNumber,
         int durationSeconds,
         long fileSizeBytes,
-        String coverId
+        String fileUrl,
+        String coverUrl
 ) {
     public static TrackMetadataDto createDto(TrackMetadata t) {
 
@@ -27,7 +30,8 @@ public record TrackMetadataDto(
                 t.getDiscNumber(),
                 t.getDurationSeconds(),
                 t.getFileSizeBytes(),
-                t.getCoverHashId()
+                DatagathererApplication.serverUrl + "/files/track/" + t.getHashId(),
+                DatagathererApplication.serverUrl + "/files/cover/" + t.getCoverHashId()
         );
     }
 
