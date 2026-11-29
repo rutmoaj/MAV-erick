@@ -3,10 +3,7 @@ import org.junit.jupiter.api.Test;
 import se.yrgo.datagatherer.entity.TrackMetadata;
 import se.yrgo.datagatherer.service.MetadataService;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -35,6 +32,38 @@ public class MetadataExtractorTest {
         ScanResult cachedResult = MetadataExtractor.scanAllTracks(cache);
 
         assertEquals(cachedResult.cachedFiles(), cachedResult.totalFiles());
+    }
+
+    @Test
+    public void testExtractWithHalfCache() {
+        ScanResult initialResult = MetadataExtractor.scanAllTracks();
+        assertEquals(0, initialResult.cachedFiles());
+
+        int half = initialResult.totalFiles() / 2;
+
+        Map<String, TrackMetadata> cache = initialResult.tracks()
+                .stream()
+                .limit(half)
+                .collect(Collectors.toMap(
+                        TrackMetadata::getPath,
+                        Function.identity()
+                ));
+
+        ScanResult cachedResult = MetadataExtractor.scanAllTracks(cache);
+
+        assertEquals(initialResult.totalFiles(), cachedResult.totalFiles());
+
+        assertEquals(half, cachedResult.cachedFiles(),
+                "Half the files should be retrieved from cache");
+
+        assertEquals(initialResult.totalFiles() - half, cachedResult.extractedFiles(),
+                "The remaining files should be extracted");
+
+        assertEquals(0, cachedResult.failedFiles(),
+                "No files should fail during scanning");
+
+        assertEquals(initialResult.totalFiles(),
+                cachedResult.cachedFiles() + cachedResult.extractedFiles() + cachedResult.failedFiles());
     }
 
 
