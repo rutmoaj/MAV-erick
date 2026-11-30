@@ -36,7 +36,6 @@ public record TrackMetadataDto(
                 DatagathererApplication.serverUrl + "/files/track/" + t.getHashId(),
                 DatagathererApplication.serverUrl + "/files/cover/" + t.getCoverHashId(),
                 DatagathererApplication.serverUrl + "/files/thumbnail/" + t.getCoverHashId()
-
         );
     }
 

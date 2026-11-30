@@ -27,19 +27,17 @@ public class MetadataController {
     @PostMapping("/scan")
     public ResponseEntity<List<TrackMetadataDto>> generateMetadata() {
 
-        ScanResult scanResult = MetadataExtractor.extractMetadataFromAllTracks(
-                metadataService.getCachedMetadataAsMap());
+        ScanResult scanResult = MetadataExtractor
+                .extractMetadataFromAllTracks(metadataService.getCachedMetadataAsMap());
 
         scanResult.printScanLog();
         Set<TrackMetadata> tracks = scanResult.tracks();
 
         metadataService.persist(tracks);
 
-        return ResponseEntity.ok(
-                tracks.stream()
+        return ResponseEntity.ok(tracks.stream()
                         .map(TrackMetadataDto::createDto)
-                        .toList()
-        );
+                        .toList());
     }
 
     @GetMapping
