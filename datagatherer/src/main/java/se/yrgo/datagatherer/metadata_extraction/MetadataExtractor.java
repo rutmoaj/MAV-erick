@@ -106,7 +106,7 @@ public class MetadataExtractor {
                 tag.getFirst(FieldKey.ARTIST),
                 tag.getFirst(FieldKey.GENRE),
                 tag.getFirst(FieldKey.ALBUM),
-                tag.getFirst(FieldKey.GENRE),
+                tag.getFirst(FieldKey.LYRICS),
                 tag.getFirst(FieldKey.YEAR),
                 parseTrackNumber(tag.getFirst(FieldKey.TRACK)),
                 discNumber,
