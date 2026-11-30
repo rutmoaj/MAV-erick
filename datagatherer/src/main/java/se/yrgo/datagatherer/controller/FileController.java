@@ -1,7 +1,5 @@
 package se.yrgo.datagatherer.controller;
 
-
-import net.coobird.thumbnailator.Thumbnails;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.http.HttpStatus;
@@ -9,27 +7,25 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
-import se.yrgo.datagatherer.service.MetadataService;
+import se.yrgo.datagatherer.service.FileService;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 @RestController
 @RequestMapping("/files")
 public class FileController {
+    private FileService fileService;
 
-    private MetadataService metadataService;
-
-    public FileController(MetadataService metadataService) {
-        this.metadataService = metadataService;
+    public FileController(FileService fs) {
+        this.fileService = fs;
     }
 
     @GetMapping("/track/{hashId}")
     public ResponseEntity<Resource> getTrackFile(@PathVariable String hashId){
 
-        String trackPath = metadataService.getTrackPathById(hashId);
+        String trackPath = fileService.getTrackPathById(hashId);
 
         try {
             Resource resource = getResource(trackPath);
@@ -46,7 +42,7 @@ public class FileController {
     @GetMapping("/cover/{hashId}")
     public ResponseEntity<Resource> getCoverFile(@PathVariable String hashId){
 
-        String coverPath = metadataService.getCoverPathById(hashId);
+        String coverPath = fileService.getCoverPathById(hashId);
 
         try {
             Resource resource = getResource(coverPath);
@@ -62,26 +58,10 @@ public class FileController {
     }
 
     @GetMapping("/thumbnail/{hashId}")
-    public ResponseEntity<Resource> getCoverThumbnailFile(@PathVariable String hashId) throws IOException {
-
-        String coverPath = metadataService.getCoverPathById(hashId);
-        String thumbnailPath = coverPath.replace(".jpg", "_thumbnail.jpg");
-        Path thumbnail = Paths.get(thumbnailPath);
-
-        if(!Files.isRegularFile(thumbnail)){
-            System.out.println("Thumbnail not found. Generating new thumbnail");
-            Thumbnails.of(coverPath)
-                    .width(200)
-                    .outputQuality(0.9)
-                    .outputFormat("jpg")
-                    .toFile(thumbnailPath);
-        } else {
-            System.out.println("Thumbnail found!");
-        }
-
+    public ResponseEntity<Resource> getCoverThumbnailFile(@PathVariable String hashId){
         try {
+            String thumbnailPath = fileService.getOrGenerateThumbnail(hashId);
             Resource resource = getResource(thumbnailPath);
-
             return ResponseEntity.ok()
                     .contentType(MediaType.IMAGE_JPEG)
                     .contentLength(resource.contentLength())

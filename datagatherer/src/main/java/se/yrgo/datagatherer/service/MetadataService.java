@@ -26,19 +26,6 @@ public class MetadataService {
         return trackMetaDataRepository.findAll();
     }
 
-    public String getCoverPathById(String coverHashId) {
-        var metadata = trackMetaDataRepository.findFirstByCoverHashId(coverHashId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
-
-        return metadata.getCoverPath();
-    }
-
-    public String getTrackPathById(String trackHashId) {
-        var metadata = trackMetaDataRepository.findById(trackHashId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
-        return metadata.getPath();
-    }
-
     public Map<String, TrackMetadata> getCachedMetadataAsMap() {
         return getCachedMetadata().stream()
                 .collect(Collectors.toMap(TrackMetadata::getPath, Function.identity()));
