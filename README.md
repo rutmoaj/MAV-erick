@@ -20,7 +20,7 @@
 
 `GET /albums` - Fetch all albums.
 
-`GET /albums/{id}` - Fetch an album by id.
+`GET /albums/$id` - Fetch an album by id.
 
 `GET /albums/search` - Search for album by title.
 
