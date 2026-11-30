@@ -27,7 +27,7 @@ public class MetadataController {
     @PostMapping("/scan")
     public ResponseEntity<List<TrackMetadataDto>> generateMetadata() {
 
-        ScanResult scanResult = MetadataExtractor.scanAllTracks(
+        ScanResult scanResult = MetadataExtractor.extractMetadataFromAllTracks(
                 metadataService.getCachedMetadataAsMap());
 
         scanResult.printScanLog();

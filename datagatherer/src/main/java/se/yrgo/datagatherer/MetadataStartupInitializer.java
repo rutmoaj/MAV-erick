@@ -18,7 +18,7 @@ public class MetadataStartupInitializer {
 
     @EventListener(ApplicationReadyEvent.class)
     private void generateMetadata() {
-        ScanResult result = MetadataExtractor.scanAllTracks(
+        ScanResult result = MetadataExtractor.extractMetadataFromAllTracks(
                 metadataService.getCachedMetadataAsMap()
         );
         result.printScanLog();

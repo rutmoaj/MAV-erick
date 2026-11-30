@@ -24,31 +24,33 @@ public class MetadataExtractor {
     }
 
     private static final Path MUSIC_DIR = Path.of("music");
+    private static final List<String> SUPPORTED_AUDIO_EXTENSIONS = List.of("opus", "flac", "ogg");
+    private static final List<String> SUPPORTED_IMAGE_EXTENSIONS = List.of("jpg", "jpeg", "png");
 
     /**
      * Scans the "music" folder in the project root for any .opus files
      *
      * @return a List of Paths
      */
-    public static List<Path> scanMusicDirectoryForSongs() {
+    private static List<Path> scanMusicDirectoryForSongs() {
         try (Stream<Path> s = Files.walk(MUSIC_DIR)) {
             return s.filter(Files::isRegularFile)
-                    .filter(p -> p.getFileName().toString().endsWith(".opus"))
+                    .filter(p -> SUPPORTED_AUDIO_EXTENSIONS.stream().anyMatch(p.getFileName().toString().toLowerCase()::endsWith))
                     .toList();
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
     }
 
-    public static ScanResult scanAllTracks(){
-        return scanAllTracks(Map.of());
+    public static ScanResult extractMetadataFromAllTracks(){
+        return extractMetadataFromAllTracks(Map.of());
     }
 
-    public static ScanResult scanAllTracks(Map<String, TrackMetadata> cached) {
+    public static ScanResult extractMetadataFromAllTracks(Map<String, TrackMetadata> cached) {
         List<Path> files = MetadataExtractor.scanMusicDirectoryForSongs();
         int totalFiles = files.size();
 
-        Map<String, Optional<Cover>> coverPaths = new ConcurrentHashMap<>();
+        Map<String, Cover> coverPaths = new ConcurrentHashMap<>();
         Set<TrackMetadata> tracks = ConcurrentHashMap.newKeySet();
 
         var extractedFiles = new LongAdder();
@@ -66,7 +68,7 @@ public class MetadataExtractor {
                         || trackMetadata.getFileSizeBytes() != size
                         || trackMetadata.getLastModified() != modifiedTime) {
                     extractedFiles.increment();
-                    trackMetadata = MetadataExtractor.extractMetaFromFile(file, coverPaths);
+                    trackMetadata = extractMetaFromFile(file, coverPaths);
                 }
 
                 tracks.add(trackMetadata);
@@ -88,14 +90,14 @@ public class MetadataExtractor {
     }
 
 
-    public static TrackMetadata extractMetaFromFile(Path path, Map<String, Optional<Cover>> covers) throws Exception {
+    public static TrackMetadata extractMetaFromFile(Path path, Map<String, Cover> covers) throws Exception {
         AudioFile audioFile = AudioFileIO.read(path.toFile());
         Tag tag = audioFile.getTag();
 
         int discNumber = tag.getFirst(FieldKey.DISC_NO).isEmpty() ? 1 :
                 Integer.parseInt(tag.getFirst(FieldKey.DISC_NO));
 
-        Cover cover = findCover(path, covers);
+        Cover cover = resolveCover(path, covers);
 
         return new TrackMetadata(
                 createHashId(path),
@@ -131,21 +133,22 @@ public class MetadataExtractor {
         }
     }
 
-    /**
-     * Finds and returns a Cover record object if a cover is found in the same directory as the sound file.
-     * Since many tracks can have the same cover, it first checks if a cover has been found before.
-     *
-     * @param soundFilePath - the track, such as song.opus
-     * @param covers        - Set of found covers. Will return from this set if already stored in it
-     * @return Cover object or null
-     */
-    private static Cover findCover(Path soundFilePath, Map<String, Optional<Cover>> covers) {
-        Path path = soundFilePath.resolveSibling("cover.jpg");
-        return covers.computeIfAbsent(path.toString(), p ->
-                Files.isRegularFile(path) && Files.isReadable(path)
-                        ? Optional.of(new Cover(createHashId(path), p))
-                        : Optional.empty()
-        ).orElse(null);
+    private static Cover resolveCover(Path soundFilePath, Map<String, Cover> covers) {
+        Path path = findCoverFile(soundFilePath.getParent());
+        if (path == null) {
+            return null;
+        }
+        return covers.computeIfAbsent(path.toString(), p -> new Cover(createHashId(path), p));
+    }
+
+    private static Path findCoverFile(Path parent){
+        for (String extension : SUPPORTED_IMAGE_EXTENSIONS) {
+            Path currentPath = parent.resolve("cover." + extension);
+            if(Files.isRegularFile(currentPath) && Files.isReadable(currentPath)) {
+                return currentPath;
+            }
+        }
+        return null;
     }
 
     /**

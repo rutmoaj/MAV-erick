@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import se.yrgo.datagatherer.service.FileService;
 
 import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 
 @RestController
@@ -22,13 +23,13 @@ public class FileController {
     @GetMapping("/track/{hashId}")
     public ResponseEntity<Resource> getTrackFile(@PathVariable String hashId) throws IOException {
         Path trackPath = fileService.getTrackPathById(hashId);
-        return serveFile(trackPath, MediaType.parseMediaType("audio/ogg"));
+        return serveFile(trackPath, MediaType.parseMediaType(Files.probeContentType(trackPath)));
     }
 
     @GetMapping("/cover/{hashId}")
     public ResponseEntity<Resource> getCoverFile(@PathVariable String hashId) throws IOException {
         Path coverPath = fileService.getCoverPathById(hashId);
-        return serveFile(coverPath, MediaType.IMAGE_JPEG);
+        return serveFile(coverPath, MediaType.parseMediaType(Files.probeContentType(coverPath)));
     }
 
     @GetMapping("/thumbnail/{hashId}")
