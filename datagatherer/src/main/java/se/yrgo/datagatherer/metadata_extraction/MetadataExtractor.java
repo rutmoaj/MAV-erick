@@ -28,9 +28,8 @@ public class MetadataExtractor {
     private static final List<String> SUPPORTED_IMAGE_EXTENSIONS = List.of("jpg", "jpeg", "png");
 
     /**
-     * Scans the "music" folder in the project root for any .opus files
-     *
-     * @return a List of Paths
+     * Scans the MUSIC_DIR for any audio files defined in SUPPORTED_AUDIO_EXTENSIONS.
+     * @return List<Path> containing the audio paths.
      */
     private static List<Path> scanMusicDirectoryForSongs() {
         try (Stream<Path> s = Files.walk(MUSIC_DIR)) {
@@ -42,10 +41,18 @@ public class MetadataExtractor {
         }
     }
 
+    /**
+     * Extract metadata from all audio files in MUSIC_DIR.
+     * @return ScanResult record containing all results as well as information about the scan.
+     */
     public static ScanResult extractMetadataFromAllTracks(){
         return extractMetadataFromAllTracks(Map.of());
     }
 
+    /**
+     * Extract metadata from all audio files in MUSIC_DIR, using a cache to skip extraction for files already cached.
+     * @return ScanResult record containing all results as well as information about the scan.
+     */
     public static ScanResult extractMetadataFromAllTracks(Map<String, TrackMetadata> cached) {
         List<Path> files = MetadataExtractor.scanMusicDirectoryForSongs();
         int totalFiles = files.size();
@@ -90,6 +97,13 @@ public class MetadataExtractor {
     }
 
 
+    /**
+     * Extract metadata from a single file
+     * @param path Path of the file
+     * @param covers A map of covers, to prevent hashing a cover if its already been hashed
+     * @return a TrackMetadata object
+     * @throws IOException as well as Exceptions linked to JAudioTagger
+     */
     public static TrackMetadata extractMetaFromFile(Path path, Map<String, Cover> covers) throws Exception {
         AudioFile audioFile = AudioFileIO.read(path.toFile());
         Tag tag = audioFile.getTag();
@@ -120,8 +134,7 @@ public class MetadataExtractor {
 
     /**
      * Parses a track number string to int.
-     *
-     * @param trackNumber A string such as "03"
+     * @param trackNumber A string such as "03".
      * @return an int of the number, or 0 if it fails.
      */
     private static int parseTrackNumber(String trackNumber) {
@@ -133,6 +146,11 @@ public class MetadataExtractor {
         }
     }
 
+    /**
+     * @param soundFilePath The audio file whose cover you're searching for.
+     * @param covers A map of covers, to prevent hashing a cover if its already been hashed.
+     * @return A Cover record.
+     */
     private static Cover resolveCover(Path soundFilePath, Map<String, Cover> covers) {
         Path path = findCoverFile(soundFilePath.getParent());
         if (path == null) {
@@ -141,6 +159,11 @@ public class MetadataExtractor {
         return covers.computeIfAbsent(path.toString(), p -> new Cover(createHashId(path), p));
     }
 
+    /**
+     * Searches for cover.[extension] as defined in SUPPORTED_IMAGE_EXTENSIONS.
+     * @param parent The folder the cover file is located.
+     * @return A Path of the file, else null.
+     */
     private static Path findCoverFile(Path parent){
         for (String extension : SUPPORTED_IMAGE_EXTENSIONS) {
             Path currentPath = parent.resolve("cover." + extension);

@@ -22,6 +22,32 @@ public class FileService {
         this.trackMetaDataRepository = trackMetaDataRepository;
     }
 
+    public Path getCoverPathById(String coverHashId) throws FileNotFoundException {
+        var metadata = trackMetaDataRepository.findFirstByCoverHashId(coverHashId)
+                .orElseThrow(() -> new EntityNotFoundException("No entry for cover: " + coverHashId));
+
+        return validateFileExists(Path.of(metadata.getCoverPath()));
+    }
+
+    public Path getTrackPathById(String trackHashId) throws FileNotFoundException {
+        var metadata = trackMetaDataRepository.findById(trackHashId)
+                .orElseThrow(() -> new EntityNotFoundException("No entry for track: " + trackHashId));
+        return validateFileExists(Path.of(metadata.getPath()));
+    }
+
+    private Path validateFileExists(Path path) throws FileNotFoundException {
+        if (!Files.isRegularFile(path)) {
+            throw new FileNotFoundException("File " + path + " not found");
+        }
+        return path;
+    }
+
+    /**
+     * Provides a thumbnail for a cover image. If no thumbnail exists, one will be created and saved.
+     * @param coverHashId Hash id for the cover
+     * @return Path of the thumbnail file
+     * @throws IOException If anything goes wrong in the creation of the thumbnail.
+     */
     public Path getOrGenerateThumbnail(String coverHashId) throws IOException {
         Files.createDirectories(THUMBNAIL_DIR);
         Path thumbnailPath = THUMBNAIL_DIR.resolve(coverHashId + ".jpg");
@@ -32,26 +58,6 @@ public class FileService {
 
         Path coverPath = getCoverPathById(coverHashId);
         return generateThumbnail(coverPath, thumbnailPath);
-    }
-
-    public Path getCoverPathById(String coverHashId) throws FileNotFoundException {
-        var metadata = trackMetaDataRepository.findFirstByCoverHashId(coverHashId)
-                .orElseThrow(() -> new EntityNotFoundException("No entry for cover: " + coverHashId));
-
-        return validateFile(Path.of(metadata.getCoverPath()));
-    }
-
-    public Path getTrackPathById(String trackHashId) throws FileNotFoundException {
-        var metadata = trackMetaDataRepository.findById(trackHashId)
-                .orElseThrow(() -> new EntityNotFoundException("No entry for track: " + trackHashId));
-        return validateFile(Path.of(metadata.getPath()));
-    }
-
-    private Path validateFile(Path path) throws FileNotFoundException {
-        if (!Files.isRegularFile(path)) {
-            throw new FileNotFoundException("File " + path + " not found");
-        }
-        return path;
     }
 
     private Path generateThumbnail(Path coverPath, Path thumbnailPath) throws IOException {

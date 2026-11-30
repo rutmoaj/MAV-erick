@@ -30,6 +30,10 @@ public class MetadataService {
 
     }
 
+    /**
+     * Persists all found tracks in the cache database, while removing stale entries that weren't found in the latest scan.
+     * @param tracks The newly scanned files
+     */
     @Transactional
     public void persist(Collection<TrackMetadata> tracks) {
         Set<String> keep = tracks.stream()
