@@ -7,41 +7,39 @@ import jakarta.persistence.*;
 @Entity
 public class Track {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private Long id;
     private String hashId;
     private String title;
     private int trackNumber;
     private int discNumber;
     private int durationSeconds;
     private long fileSizeBytes;
+    private String fileUrl;
+    private String coverUrl;
+    private String coverThumbnailUrl;
+
+    @JsonIgnore
+    private String lyrics;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JsonIgnore
     private Album album;
-    @JsonIgnore
-    private String lyrics;
 
     public Track() {
     }
 
-    public Track(Long id, String hashId, String title, int trackNumber, int discNumber, int durationSeconds,
-            long fileSizeBytes, String lyrics) {
-        this.id = id;
+    public Track(String hashId, String title, int trackNumber, int discNumber, int durationSeconds,
+            long fileSizeBytes, String fileUrl, String coverUrl, String coverThumbnailUrl, String lyrics) {
         this.hashId = hashId;
         this.title = title;
         this.trackNumber = trackNumber;
         this.discNumber = discNumber;
         this.durationSeconds = durationSeconds;
         this.fileSizeBytes = fileSizeBytes;
+        this.fileUrl = fileUrl;
+        this.coverUrl = coverUrl;
+        this.coverThumbnailUrl = coverThumbnailUrl;
         this.lyrics = lyrics;
-    }
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
     }
 
     public String getHashId() {
@@ -98,6 +96,30 @@ public class Track {
 
     public void setAlbum(Album album) {
         this.album = album;
+    }
+
+    public String getFileUrl() {
+        return fileUrl;
+    }
+
+    public void setFileUrl(String fileUrl) {
+        this.fileUrl = fileUrl;
+    }
+
+    public String getCoverUrl() {
+        return coverUrl;
+    }
+
+    public void setCoverUrl(String coverUrl) {
+        this.coverUrl = coverUrl;
+    }
+
+    public String getCoverThumbnailUrl() {
+        return coverThumbnailUrl;
+    }
+
+    public void setCoverThumbnailUrl(String coverThumbnailUrl) {
+        this.coverThumbnailUrl = coverThumbnailUrl;
     }
 
     public String getLyrics() {
