@@ -15,15 +15,17 @@ public class Track {
     private int discNumber;
     private int durationSeconds;
     private long fileSizeBytes;
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JsonIgnore
     private Album album;
+    @JsonIgnore
+    private String lyrics;
 
     public Track() {
     }
 
     public Track(Long id, String hashId, String title, int trackNumber, int discNumber, int durationSeconds,
-            long fileSizeBytes) {
+            long fileSizeBytes, String lyrics) {
         this.id = id;
         this.hashId = hashId;
         this.title = title;
@@ -31,6 +33,7 @@ public class Track {
         this.discNumber = discNumber;
         this.durationSeconds = durationSeconds;
         this.fileSizeBytes = fileSizeBytes;
+        this.lyrics = lyrics;
     }
 
     public Long getId() {
@@ -95,6 +98,14 @@ public class Track {
 
     public void setAlbum(Album album) {
         this.album = album;
+    }
+
+    public String getLyrics() {
+        return lyrics;
+    }
+
+    public void setLyrics(String lyrics) {
+        this.lyrics = lyrics;
     }
 
 }
