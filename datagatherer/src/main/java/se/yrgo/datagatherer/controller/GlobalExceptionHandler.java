@@ -16,12 +16,14 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(EntityNotFoundException.class)
     public ResponseEntity<ErrorMessage> handleEntityNotFound(
             EntityNotFoundException ex) {
+        System.err.println(ex.getMessage());
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ErrorMessage("The requested item was not found in the database."));
     }
 
     @ExceptionHandler(IOException.class)
     public ResponseEntity<ErrorMessage> handleIOException(
             IOException ex) {
+        System.err.println(ex.getMessage());
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(new ErrorMessage("An internal server error occurred."));
     }
 }

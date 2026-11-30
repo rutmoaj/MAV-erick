@@ -2,7 +2,9 @@ package se.yrgo.datagatherer.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import lombok.Getter;
 
+@Getter
 @Entity
 public class TrackMetadata {
     @Id
@@ -61,64 +63,5 @@ public class TrackMetadata {
         this.coverPath = coverPath;
     }
 
-    public String getHashId() {
-        return hashId;
-    }
-
-    public String getPath() {
-        return path;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public String getArtist() {
-        return artist;
-    }
-
-    public String getGenre() {
-        return genre;
-    }
-
-    public String getAlbum() {
-        return album;
-    }
-
-    public String getLyrics() {
-        return lyrics;
-    }
-
-    public String getYear() {
-        return year;
-    }
-
-    public int getTrackNumber() {
-        return trackNumber;
-    }
-
-    public int getDiscNumber() {
-        return discNumber;
-    }
-
-    public int getDurationSeconds() {
-        return durationSeconds;
-    }
-
-    public long getFileSizeBytes() {
-        return fileSizeBytes;
-    }
-
-    public long getLastModified() {
-        return lastModified;
-    }
-
-    public String getCoverPath() {
-        return coverPath;
-    }
-
-    public String getCoverHashId() {
-        return coverHashId;
-    }
 }
 

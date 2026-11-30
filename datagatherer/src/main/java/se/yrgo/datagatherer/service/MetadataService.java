@@ -1,9 +1,7 @@
 package se.yrgo.datagatherer.service;
 
 import jakarta.transaction.Transactional;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 import se.yrgo.datagatherer.entity.TrackMetadata;
 import se.yrgo.datagatherer.repository.TrackMetaDataRepository;
 
