@@ -2,21 +2,18 @@ package se.yrgo.datagatherer.service;
 
 import jakarta.persistence.EntityNotFoundException;
 import net.coobird.thumbnailator.Thumbnails;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 import se.yrgo.datagatherer.repository.TrackMetaDataRepository;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 @Service
 public class FileService {
 
-    TrackMetaDataRepository trackMetaDataRepository;
+    private final TrackMetaDataRepository trackMetaDataRepository;
 
     private static final Path THUMBNAIL_DIR = Path.of("thumbnails");
 
@@ -24,45 +21,43 @@ public class FileService {
         this.trackMetaDataRepository = trackMetaDataRepository;
     }
 
-    public String getOrGenerateThumbnail(String coverHashId) throws IOException {
-        if(!Files.isDirectory(THUMBNAIL_DIR)) {
-            Files.createDirectory(THUMBNAIL_DIR);
+    public Path getOrGenerateThumbnail(String coverHashId) throws IOException {
+        Files.createDirectories(THUMBNAIL_DIR);
+        Path thumbnailPath = THUMBNAIL_DIR.resolve(coverHashId + ".jpg");
+
+        if (Files.isRegularFile(thumbnailPath)) {
+            return thumbnailPath;
         }
 
-        String thumbnailPath = THUMBNAIL_DIR + "/"  + coverHashId + ".jpg";
+        Path coverPath = getCoverPathById(coverHashId);
 
-        if(!thumbnailFileExists(coverHashId)){
-            String coverPath = getCoverPathById(coverHashId);
-            if(Files.notExists(Path.of(coverPath))){
-                throw new FileNotFoundException();
-            }
-
-            Thumbnails.of(coverPath)
-                    .width(200)
-                    .outputQuality(0.9)
-                    .outputFormat("jpg")
-                    .toFile(thumbnailPath);
-
-        }
+        Thumbnails.of(coverPath.toString())
+                .width(200)
+                .outputQuality(0.9)
+                .outputFormat("jpg")
+                .toFile(thumbnailPath.toString());
 
         return thumbnailPath;
     }
 
-    private boolean thumbnailFileExists(String hashId){
-        return Files.isRegularFile(Path.of(THUMBNAIL_DIR + "/" + hashId + ".jpg"));
-    }
-
-    public String getCoverPathById(String coverHashId) {
+    public Path getCoverPathById(String coverHashId) throws FileNotFoundException {
         var metadata = trackMetaDataRepository.findFirstByCoverHashId(coverHashId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+                .orElseThrow(() -> new EntityNotFoundException("No entry for cover: " + coverHashId));
 
-        return metadata.getCoverPath();
+        return validateFile(Path.of(metadata.getCoverPath()));
     }
 
-    public String getTrackPathById(String trackHashId) {
+    public Path getTrackPathById(String trackHashId) throws FileNotFoundException {
         var metadata = trackMetaDataRepository.findById(trackHashId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
-        return metadata.getPath();
+                .orElseThrow(() -> new EntityNotFoundException("No entry for track: " + trackHashId));
+        return validateFile(Path.of(metadata.getPath()));
+    }
+
+    private Path validateFile(Path path) throws FileNotFoundException {
+        if (!Files.isRegularFile(path)) {
+            throw new FileNotFoundException("File " + path + " not found");
+        }
+        return path;
     }
 
 }
