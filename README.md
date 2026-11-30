@@ -37,3 +37,11 @@
 `GET /tracks/search` - Search for tracks by name.
 
 `GET /tracks/$id/lyrics` - Fetch lyrics for a track by id.
+
+## User Service:
+
+`POST /user/register` - Register a new user
+
+`GET /user/me` - Returns the user that's currently logged in
+
+`PUT /user/change-password` - Change password of an existing user
