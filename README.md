@@ -17,13 +17,23 @@
 ## Meta Data Provider:
 
 `POST /sync` - Fetch metadata from Data Gatherer and persist to SQLite database.
+
 `GET /albums` - Fetch all albums.
+
 `GET /albums/{id}` - Fetch an album by id.
+
 `GET /albums/search` - Search for album by title.
+
 `GET /artists` - Fetch all artists.
+
 `GET /artists/$id` - Fetch an artist by id.
+
 `GET /artists/search` - Search for artists by name.
+
 `GET /tracks` - Fetch all tracks.
+
 `GET /tracks/$id` - Fetch a track by id.
+
 `GET /tracks/search` - Search for tracks by name.
+
 `GET /tracks/$id/lyrics` - Fetch lyrics for a track by id.
