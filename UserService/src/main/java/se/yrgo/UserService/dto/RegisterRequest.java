@@ -1,3 +1,9 @@
 package se.yrgo.UserService.dto;
 
-public record RegisterRequest(String name, String username, String password) {}
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public record RegisterRequest(
+    @NotBlank String name,
+    @NotBlank String username,
+    @NotBlank @Size(min = 8) String password) {}
