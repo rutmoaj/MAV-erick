@@ -10,10 +10,11 @@ public class Album {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
     private String title;
-    private String artist;
-    private String releaseYear;
+    @ManyToOne
+    private Artist artist;
+    private Integer releaseYear;
     private String genre;
-    private String coverHashId;
+    private String coverUrl;
     private boolean recommended;
 
     @OneToMany(mappedBy = "album")
@@ -22,14 +23,14 @@ public class Album {
     public Album() {
     }
 
-    public Album(Long id, String title, String artist, String releaseYear, String genre, String coverHashId,
+    public Album(Long id, String title, Artist artist, Integer releaseYear, String genre, String coverUrl,
             boolean recommended) {
         this.id = id;
         this.title = title;
         this.artist = artist;
         this.releaseYear = releaseYear;
         this.genre = genre;
-        this.coverHashId = coverHashId;
+        this.coverUrl = coverUrl;
         this.recommended = recommended;
     }
 
@@ -49,19 +50,19 @@ public class Album {
         this.title = title;
     }
 
-    public String getArtist() {
+    public Artist getArtist() {
         return artist;
     }
 
-    public void setArtist(String artist) {
+    public void setArtist(Artist artist) {
         this.artist = artist;
     }
 
-    public String getReleaseYear() {
+    public Integer getReleaseYear() {
         return releaseYear;
     }
 
-    public void setReleaseYear(String releaseYear) {
+    public void setReleaseYear(Integer releaseYear) {
         this.releaseYear = releaseYear;
     }
 
@@ -73,12 +74,12 @@ public class Album {
         this.genre = genre;
     }
 
-    public String getCoverHashId() {
-        return coverHashId;
+    public String getCoverUrl() {
+        return coverUrl;
     }
 
-    public void setCoverHashId(String coverHashId) {
-        this.coverHashId = coverHashId;
+    public void setCoverUrl(String coverHashId) {
+        this.coverUrl = coverHashId;
     }
 
     public boolean isRecommended() {
