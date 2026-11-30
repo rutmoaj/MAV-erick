@@ -7,8 +7,10 @@ import se.yrgo.datagatherer.repository.TrackMetaDataRepository;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 
 @Service
 public class FileService {
@@ -30,14 +32,7 @@ public class FileService {
         }
 
         Path coverPath = getCoverPathById(coverHashId);
-
-        Thumbnails.of(coverPath.toString())
-                .width(200)
-                .outputQuality(0.9)
-                .outputFormat("jpg")
-                .toFile(thumbnailPath.toString());
-
-        return thumbnailPath;
+        return generateThumbnail(coverPath, thumbnailPath);
     }
 
     public Path getCoverPathById(String coverHashId) throws FileNotFoundException {
@@ -58,6 +53,25 @@ public class FileService {
             throw new FileNotFoundException("File " + path + " not found");
         }
         return path;
+    }
+
+    private Path generateThumbnail(Path coverPath, Path thumbnailPath) throws IOException {
+        Path tempFile = Files.createTempFile(THUMBNAIL_DIR, "thumbnail-", ".jpg");
+
+        try {
+            Thumbnails.of(coverPath.toFile())
+                    .size(200, 200)
+                    .outputQuality(0.9)
+                    .outputFormat("jpg")
+                    .toFile(tempFile.toFile());
+            try {
+                return Files.move(tempFile, thumbnailPath);
+            } catch (FileAlreadyExistsException ex) {
+                return thumbnailPath;
+            }
+        } finally {
+            Files.deleteIfExists(tempFile);
+        }
     }
 
 }
