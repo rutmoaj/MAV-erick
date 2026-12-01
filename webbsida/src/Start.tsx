@@ -1,8 +1,13 @@
-import { useState } from "react";
+import {useEffect, useState} from "react";
 
 function Start(){
-    useState(() => {
+
+    const [tracks, setTracks] = useState<any[]>([]);
+
+    useEffect(() => {
         fetch("http://localhost:9000/metadata")
+            .then(res => res.json())
+            .then(setTracks);
     },[]);
 
     return (
@@ -14,6 +19,15 @@ function Start(){
                 <li><a href="#">Album 2</a></li>
                 <li><a href="#">Album 3</a></li>
             </ul>
+            {
+                tracks.map((track) => (
+                    <div>
+                        <p>{track.title}</p>
+                        <img style={{width: "200px", height: "200px"}} src={track.coverThumbnailUrl} alt=""/>
+                    </div>
+                ))
+
+            }
         </main>
     );
 }
