@@ -21,9 +21,10 @@ function Start(){
             </ul>
             {
                 tracks.map((track) => (
-                    <div>
+                    <div key={track.hashId}>
                         <p>{track.title}</p>
                         <img style={{width: "200px", height: "200px"}} src={track.coverThumbnailUrl} alt=""/>
+                        <audio controls={true} src={track.fileUrl}/>
                     </div>
                 ))
 
