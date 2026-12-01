@@ -1,0 +1,13 @@
+services:
+  datagatherer:
+    build:
+      context: ./datagatherer
+      dockerfile: Dockerfile
+    container_name: datagatherer
+    volumes:
+      - ./datagatherer/music:/app/music:ro
+      - ./datagatherer/data:/app/data
+      - ./datagatherer/thumbnails:/app/thumbnails
+    ports:
+      - "9000:9000"
+    restart: "no"
