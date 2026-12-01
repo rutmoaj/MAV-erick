@@ -1,15 +1,9 @@
 package se.yrgo.metadataprovider.service;
 
-import java.util.List;
-import java.util.Optional;
-
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestTemplate;
-
-import jakarta.transaction.Transactional;
 import se.yrgo.metadataprovider.repository.*;
 import se.yrgo.metadataprovider.entity.*;
 import se.yrgo.metadataprovider.dto.*;
@@ -20,17 +14,19 @@ public class CatalogSyncService {
     private final RestTemplate restTemplate;
     private final TrackRepository trackRepository;
     private final AlbumRepository albumRepository;
+    private final ArtistRepository artistRepository;
 
-    public CatalogSyncService(TrackRepository trackRepository, AlbumRepository albumRepository) {
-        this.restClient = RestClient.builder().baseUrl("http://localhost:8080").build();
+    public CatalogSyncService(TrackRepository trackRepository, AlbumRepository albumRepository,
+            ArtistRepository artistRepository) {
+        this.restClient = RestClient.builder().baseUrl("http://localhost:9000").build();
         this.restTemplate = new RestTemplate();
         this.trackRepository = trackRepository;
         this.albumRepository = albumRepository;
+        this.artistRepository = artistRepository;
     }
 
-    // @Transactional
     public void syncFromDataGatherer() {
-        ResponseEntity<IncomingTrack[]> response = restTemplate.postForEntity("http://localhost:8080/metadata", null,
+        ResponseEntity<IncomingTrack[]> response = restTemplate.getForEntity("http://localhost:9000/metadata",
                 IncomingTrack[].class);
 
         IncomingTrack[] incomingTracks = response.getBody();
@@ -42,12 +38,16 @@ public class CatalogSyncService {
             if (trackRepository.existsByHashId(dto.hashId())) {
                 continue;
             }
-
-            Album album = albumRepository.findByTitleAndArtist(dto.album(), dto.artist())
+            Artist artist = artistRepository.findByName(dto.artist())
+                    .orElseGet(() -> artistRepository.save(new Artist(dto.artist())));
+            Album album = albumRepository.findByTitleAndArtist(dto.album(), artist)
                     .orElseGet(() -> {
                         Album a = new Album();
                         a.setTitle(dto.album());
-                        a.setArtist(dto.artist());
+                        a.setArtist(artist);
+                        a.setGenre(dto.genre());
+                        a.setReleaseYear(parseYear(dto.year()));
+                        a.setCoverUrl(dto.coverUrl());
                         return albumRepository.save(a);
                     });
 
@@ -58,9 +58,24 @@ public class CatalogSyncService {
             track.setDiscNumber(dto.discNumber());
             track.setDurationSeconds(dto.durationSeconds());
             track.setFileSizeBytes(dto.fileSizeBytes());
+            track.setFileUrl(dto.fileUrl());
+            track.setCoverUrl(dto.coverUrl());
+            track.setCoverThumbnailUrl(dto.coverThumbnailUrl());
+            track.setLyrics(dto.lyrics());
             track.setAlbum(album);
             trackRepository.save(track);
+
+            album.getTracks().add(track);
+            album.setTrackCount(album.getTracks().size());
+            albumRepository.save(album);
         }
+    }
+
+    public Integer parseYear(String year) {
+        if (year == null || year.isBlank()) {
+            return null;
+        }
+        return Integer.valueOf(year.trim());
     }
 
 }

@@ -19,12 +19,13 @@ public class Album {
 
     @OneToMany(mappedBy = "album")
     private List<Track> tracks = new ArrayList<>();
+    private int trackCount;
 
     public Album() {
     }
 
     public Album(Long id, String title, Artist artist, Integer releaseYear, String genre, String coverUrl,
-            boolean recommended) {
+            boolean recommended, int trackCount) {
         this.id = id;
         this.title = title;
         this.artist = artist;
@@ -32,6 +33,7 @@ public class Album {
         this.genre = genre;
         this.coverUrl = coverUrl;
         this.recommended = recommended;
+        this.trackCount = trackCount;
     }
 
     public Long getId() {
@@ -96,6 +98,14 @@ public class Album {
 
     public void setTracks(List<Track> tracks) {
         this.tracks = tracks;
+    }
+
+    public int getTrackCount() {
+        return trackCount;
+    }
+
+    public void setTrackCount(int trackCount) {
+        this.trackCount = trackCount;
     }
 
 }
