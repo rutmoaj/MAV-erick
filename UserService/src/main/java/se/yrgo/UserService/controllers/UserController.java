@@ -1,5 +1,7 @@
 package se.yrgo.UserService.controllers;
 
+import java.util.Set;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
@@ -7,6 +9,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestAttribute;
@@ -20,6 +23,7 @@ import jakarta.validation.Valid;
 import se.yrgo.UserService.data.UserRepository;
 import se.yrgo.UserService.domain.User;
 import se.yrgo.UserService.dto.ChangePasswordRequest;
+import se.yrgo.UserService.dto.FavouriteSongsDto;
 import se.yrgo.UserService.dto.RegisterRequest;
 import se.yrgo.UserService.dto.UserDto;
 
@@ -53,6 +57,7 @@ public class UserController {
         return data.findById(userId)
                 .map(u -> ResponseEntity.ok(UserDto.createUserDto(u)))
                 .orElse(ResponseEntity.status(HttpStatus.UNAUTHORIZED).build());
+                //unauthorized exception kasta
     }
 
     @PutMapping("/change-password")
@@ -67,5 +72,25 @@ public class UserController {
         data.save(user);
 
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/favourite-songs")
+    public ResponseEntity<Set<String>> showFavouriteSongs(@RequestAttribute("userId") Long userId){
+        User user = data.findById(userId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
+
+        return ResponseEntity.ok(user.getFavouriteSongs());
+    }
+
+    @PostMapping("/favourite-songs/{songId}")
+    public ResponseEntity<UserDto> addFavouriteSong(@RequestAttribute("userId") Long userId, @PathVariable String songId){
+        User user = data.findById(userId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
+
+        user.getFavouriteSongs().add(songId);
+
+        data.save(user);
+
+        return ResponseEntity.ok(UserDto.createUserDto(user));
     }
 }

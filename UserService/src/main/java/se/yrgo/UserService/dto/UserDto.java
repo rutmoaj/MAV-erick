@@ -1,6 +1,7 @@
 package se.yrgo.UserService.dto;
 
 import java.util.List;
+import java.util.Set;
 
 import se.yrgo.UserService.domain.User;
 
@@ -8,7 +9,7 @@ public record UserDto (
     Long id,
     String name,
     String username,
-    List<String> favouriteSongs) {
+    Set<String> favouriteSongs) {
     
     public static UserDto createUserDto(User u){
         return new UserDto(

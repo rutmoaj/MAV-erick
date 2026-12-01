@@ -1,6 +1,9 @@
 package se.yrgo.UserService.domain;
 
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;
@@ -21,9 +24,15 @@ public class User {
     private String username;
     private String password;
     @ElementCollection
-    private List<String> favouriteSongs;
+    private Set<String> favouriteSongs = new HashSet<>();
 
     public User(){}
+
+    public User(String name, String username, String password) {
+        this.name = name;
+        this.username = username;
+        this.password = password;
+    }
 
     public Long getId() {
         return id;
@@ -57,11 +66,11 @@ public class User {
         this.password = password;
     }
 
-    public List<String> getFavouriteSongs() {
+    public Set<String> getFavouriteSongs() {
         return favouriteSongs;
     }
 
-    public void setFavouriteSongs(List<String> favouriteSongs) {
+    public void setFavouriteSongs(Set<String> favouriteSongs) {
         this.favouriteSongs = favouriteSongs;
     }
 }

@@ -45,3 +45,7 @@
 `GET /user/me` - Returns the user that's currently logged in
 
 `PUT /user/change-password` - Change password of an existing user
+
+`POST /user/favourite-songs` - Add favourite songs to user
+
+`GET /user/favourite-songs` - See a set of strings of the user's favourite songs
