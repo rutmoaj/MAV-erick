@@ -112,7 +112,7 @@ public class MetadataExtractor {
         Tag tag = audioFile.getTag();
 
         int discNumber = tag.getFirst(FieldKey.DISC_NO).isEmpty() ? 1 :
-                Integer.parseInt(tag.getFirst(FieldKey.DISC_NO));
+                parseNumber(tag.getFirst(FieldKey.DISC_NO));
 
         Cover cover = resolveCover(path, covers);
 
@@ -125,7 +125,7 @@ public class MetadataExtractor {
                 tag.getFirst(FieldKey.ALBUM),
                 tag.getFirst(FieldKey.LYRICS),
                 tag.getFirst(FieldKey.YEAR),
-                parseTrackNumber(tag.getFirst(FieldKey.TRACK)),
+                parseNumber(tag.getFirst(FieldKey.TRACK)),
                 discNumber,
                 audioFile.getAudioHeader().getTrackLength(),
                 Files.size(path),
@@ -136,11 +136,11 @@ public class MetadataExtractor {
     }
 
     /**
-     * Parses a track number string to int.
+     * Parses a number string to int.
      * @param trackNumber A string such as "03".
      * @return an int of the number, or 0 if it fails.
      */
-    private static int parseTrackNumber(String trackNumber) {
+    private static int parseNumber(String trackNumber) {
         try {
             return Integer.parseInt(trackNumber);
         } catch (NumberFormatException e) {
