@@ -22,6 +22,7 @@ function FrontPage() {
     return (
         <main className="main">
             <h1>Hello</h1>
+            <p>selected track = {selectedTrack?.title ?? "null"}</p>
             <div className="container">
                 {resolveTab()}
 

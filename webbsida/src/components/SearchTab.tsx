@@ -1,6 +1,7 @@
 import type {Album, Track} from "../util/types.ts";
 import {useEffect, useState} from "react";
 import {convertTracksToAlbums} from "../util/trackToAlbum.ts";
+import AlbumResult from "./AlbumResult.tsx";
 
 type SearchTabProps = {
     setSelectedTrack: (track: Track) => void;
@@ -23,7 +24,7 @@ function SearchTab({setSelectedTrack}: SearchTabProps) {
             <h1>{albums.length} Albums!</h1>
             <div className="results">
                 {albums.map((album: Album, index: number) =>
-                    <p key={index}>{album.title}</p>
+                    <AlbumResult key={index} album={album} setSelectedTrack={setSelectedTrack} />
                 )}
             </div>
         </div>
