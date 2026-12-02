@@ -1,0 +1,33 @@
+import {useFrontPage} from "./hooks/useFrontPage.ts";
+import SearchTab from "./SearchTab.tsx";
+
+function FrontPage() {
+
+    const {
+        currentTab,
+        setCurrentTab,
+        selectedTrack,
+        setSelectedTrack
+    } = useFrontPage();
+
+
+    function resolveTab(){
+        if(currentTab === "search"){
+            return <SearchTab setSelectedTrack={setSelectedTrack}/>;
+        }
+        return <p>Uh oh!</p>
+    }
+
+
+    return (
+        <main className="main">
+            <h1>Hello</h1>
+            <div className="container">
+                {resolveTab()}
+
+            </div>
+        </main>
+    );
+}
+
+export default FrontPage;

@@ -1,0 +1,34 @@
+import type {Album, Track} from "../util/types.ts";
+import {useEffect, useState} from "react";
+import {convertTracksToAlbums} from "../util/trackToAlbum.ts";
+
+type SearchTabProps = {
+    setSelectedTrack: (track: Track) => void;
+}
+
+function SearchTab({setSelectedTrack}: SearchTabProps) {
+
+    const [albums, setAlbums] = useState<Album[]>([]);
+
+    useEffect(() => {
+        fetch("http://localhost:9000/metadata")
+            .then(res => res.json())
+            .then(data => {
+                setAlbums(convertTracksToAlbums(data).sort((a,b) => a.artist.localeCompare(b.artist)));
+            })
+    }, [])
+
+    return (
+        <div className="search-tab">
+            <h1>{albums.length} Albums!</h1>
+            <div className="results">
+                {albums.map((album: Album, index: number) =>
+                    <p key={index}>{album.title}</p>
+                )}
+            </div>
+        </div>
+    )
+
+}
+
+export default SearchTab;
