@@ -1,5 +1,6 @@
 import {useFrontPage} from "./hooks/useFrontPage.ts";
 import SearchTab from "./SearchTab.tsx";
+import AudioPlayer from "./audioplayer/AudioPlayer.tsx";
 
 function FrontPage() {
 
@@ -20,6 +21,7 @@ function FrontPage() {
 
 
     return (
+        <>
         <main className="main">
             <h1>Hello</h1>
             <p>selected track = {selectedTrack?.title ?? "null"}</p>
@@ -28,6 +30,10 @@ function FrontPage() {
 
             </div>
         </main>
+            {selectedTrack &&
+                <AudioPlayer selectedTrack={selectedTrack}/>
+            }
+        </>
     );
 }
 

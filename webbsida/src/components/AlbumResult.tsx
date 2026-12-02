@@ -68,7 +68,7 @@ function AlbumResult({album, setSelectedTrack, selectedTrack}: AlbumResultProps)
             <div className="album-introduction">
 
                 <img
-                    className={`album-cover ${albumIsSelected(selectedTrack, album.tracks) ? "disc spinner" : ""}`}
+                    className={`album-cover ${albumIsSelected(selectedTrack, album.tracks) ? "disc spinner disc-wrapper" : ""}`}
                     src={album.coverThumbnailUrl}
                     alt={album.artist}
                 />
