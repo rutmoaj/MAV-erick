@@ -10,10 +10,10 @@ function albumIsMultiDisc(album: Album): boolean {
     return album.tracks.some(t => t.discNumber > 1);
 }
 
-function listTracks(album: Album, setSelectedTrack: (selectedTrack: Track) => void) {
+function listTracks(tracks: Track[], setSelectedTrack: (selectedTrack: Track) => void) {
     return (
         <div className="album-tracks">
-            {album.tracks.map(track =>
+            {tracks.map(track =>
                 <p onClick={() => setSelectedTrack(track)}>{track.trackNumber}. {track.title}</p>
             )}
         </div>
@@ -42,11 +42,11 @@ function AlbumResult({album, setSelectedTrack}: AlbumResultProps) {
             return Object.entries(tracksByDisc).map(([trackNumber, tracks]) =>
                 <div className="multi-disc-track-panel">
                     <p>Disc {trackNumber}</p>
-                    {listTracks(album, setSelectedTrack)}
+                    {listTracks(tracks, setSelectedTrack)}
                 </div>
             );
         }
-        return listTracks(album, setSelectedTrack);
+        return listTracks(album.tracks, setSelectedTrack);
     }
 
 
