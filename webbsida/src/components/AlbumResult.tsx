@@ -24,8 +24,8 @@ function listTracks(album: Album, tracks: Track[], trackPlaylist: TrackPlaylist 
             {tracks.map((track, index) =>
                 <p
                     key={track.hashId}
-                    className={`no-select track-item ${trackPlaylist && trackPlaylist.currentIndex === index && trackPlaylist.album === album.title ? "selected" : ""}`}
-                    onClick={() => setTrackPlaylist(createTrackPlaylist(album, index))}>
+                    className={`no-select track-item ${trackPlaylist && trackPlaylist.tracks[trackPlaylist.currentIndex].hashId === track.hashId ? "selected" : ""}`}
+                    onClick={() => setTrackPlaylist(createTrackPlaylist(album, track))}>
                     {track.trackNumber}. {track.title}
                 </p>
             )}
@@ -34,7 +34,11 @@ function listTracks(album: Album, tracks: Track[], trackPlaylist: TrackPlaylist 
 }
 
 
-function createTrackPlaylist(album: Album, chosenTrackIndex: number): TrackPlaylist {
+function createTrackPlaylist(album: Album, chosenTrack: Track): TrackPlaylist {
+    const chosenTrackIndex = album.tracks.findIndex(t => t.hashId === chosenTrack.hashId);
+    if (chosenTrackIndex === -1) {
+        throw new Error(`No track found with id ${chosenTrack.hashId}`);
+    }
     return {
         artist: album.artist,
         album: album.title,
@@ -76,12 +80,16 @@ function AlbumResult({album, trackPlaylist, setTrackPlaylist}: AlbumResultProps)
     return (
         <div className="album-box">
             <div className="album-introduction">
-
-                <img
-                    className={`album-cover ${albumIsSelected(trackPlaylist, album) ? "disc spinner disc-wrapper" : ""}`}
-                    src={album.coverThumbnailUrl}
-                    alt={album.artist}
-                />
+                <div className={`disc-container ${albumIsSelected(trackPlaylist, album) ? "selected" : ""}`}>
+                    <div className="spinner">
+                        <img
+                            onClick={() => album.tracks.length && setTrackPlaylist(createTrackPlaylist(album, album.tracks[0]))}
+                            className="album-cover disc"
+                            src={album.coverThumbnailUrl}
+                            alt={album.artist}
+                        />
+                    </div>
+                </div>
                 <div className="album-metadata">
                     <h2>{album.title}</h2>
                     <dl>

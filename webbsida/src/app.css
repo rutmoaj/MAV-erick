@@ -119,10 +119,7 @@ p {
     border: 1px solid rgb(0 0 0 / 0);
     height: 100%;
     box-shadow: 0 4px 16px rgb(0 0 0 / .25);
-
-    &:not(.disc){
-        border-radius: 20px;
-    }
+    cursor: pointer;
 }
 
 .hide-icon-and-album-tracks-container{
@@ -150,20 +147,21 @@ p {
     }
 }
 
-.album-tracks{
+.album-tracks {
     columns: 2;
     column-gap: 1rem;
     margin-bottom: 20px;
+
     p {
-        overflow-x: hidden;
         white-space: nowrap;
+        overflow: hidden;
         text-overflow: ellipsis;
-        break-inside: avoid;
-        width: fit-content;
     }
 }
 
 .track-item{
+    width: fit-content;
+    max-width: 500px;
     cursor: pointer;
     transition: 50ms ease;
     &.selected{
@@ -204,35 +202,49 @@ dd {
 /*================================================*/
 /*================= DISC SPINNER =================*/
 /*================================================*/
-.spinner {
-    animation: rotate 3s linear infinite;
+@property --hole {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: -1%;
 }
 
-@keyframes rotate {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.disc-container {
+    perspective: 1000px;
+    width: fit-content;
+}
+
+.spinner {
+    transition: transform 1000ms ease-in-out;
 }
 
 .disc {
+    display: block;
+    aspect-ratio: 1;
     object-fit: cover;
-    border-radius: 50%;
-    border: 1px solid black;
-    /* Cut out center hole */
+    border-radius: 0;
+    cursor: pointer;
     mask: radial-gradient(
             circle,
-            transparent 0 8%,
-            #16171d 8.5%
+            transparent 0 var(--hole),
+            black calc(var(--hole) + 0.5%)
     );
+    transition: border-radius 400ms ease-in-out, --hole 600ms ease-in-out;
+}
 
-    transition: 400ms ease-in-out;
-    cursor: pointer;
-    &:hover {
-        transform: scale(1.1);
+/* selected state */
+.selected .spinner {
+    transform: rotateX(60deg);
+}
 
+.selected .disc {
+    --hole: 8%;
+    border-radius: 50%;
+    animation: spin 3s linear 10ms infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
     }
 }
 
@@ -258,12 +270,10 @@ dd {
     left: 0;
 }
 
-.headbanging{
+.overlay-gif{
     position: fixed;
-    z-index: 150;
-    bottom: -10px;
-    right: 50px;
-    height: 500px;
+    z-index: 50;
+    filter: drop-shadow(15px 15px 15px rgb(0 0 0 / 0.6));
 }
 
 
@@ -490,13 +500,6 @@ dd {
 .lyrics-row-empty {
     padding: 35px;
     cursor: default;
-}
-
-.cover-image {
-    height: 60px;
-    max-width: 100%;
-    object-fit: contain;
-    border-radius: 10px;
 }
 
 .lyrics-player {
