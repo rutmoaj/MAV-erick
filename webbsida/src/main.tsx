@@ -5,7 +5,5 @@ import './app.css'
 import FrontPage from "./components/FrontPage.tsx";
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode>
     <FrontPage />
-  </StrictMode>,
 )

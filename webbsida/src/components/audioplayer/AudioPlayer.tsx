@@ -6,9 +6,10 @@ import {useEffect, useState} from "react";
 
 type AudioPlayerProps = {
     selectedTrack: Track;
+    disableTrack: () => void;
 }
 
-function AudioPlayer({selectedTrack}: AudioPlayerProps) {
+function AudioPlayer({selectedTrack,disableTrack}: AudioPlayerProps) {
 
     const[lyricsOn, setLyricsOn] = useState<boolean>(false);
     const[lyrics, setLyrics] = useState<string | null>(null);
@@ -28,7 +29,7 @@ function AudioPlayer({selectedTrack}: AudioPlayerProps) {
         isPlaying,
         changeCurrentTime,
         togglePause
-    } = useAudioPlayer(selectedTrack);
+    } = useAudioPlayer(selectedTrack, disableTrack);
 
     return (
         <>

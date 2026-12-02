@@ -46,7 +46,7 @@ function AudioPlayerBar({
                     <SvgIcon icon={visible ? downIcon : upIcon} label={"show/hide"} onClick={() => setVisible(!visible)} />
                 </div>
 
-                <div className={`audioplayer-bar ${visible ? "" : "disabled"}`}>
+                <div className={`audioplayer-bar ${visible ? "" : "hidden"}`}>
                     <div className="top-bar">
                         <span className="time-indicator">{`${parseTime(currentTime)} / ${parseTime(duration)}`}</span>
 

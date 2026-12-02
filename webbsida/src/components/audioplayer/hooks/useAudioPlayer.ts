@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type {Track} from "../../../util/types.ts";
 
 
-export function useAudioPlayer(selectedTrack: Track) {
+export function useAudioPlayer(selectedTrack: Track, disableTrack: () => void) {
     const audioRef = useRef<HTMLAudioElement | null>(null);
 
     const [currentTime, setCurrentTime] = useState(0);
@@ -33,6 +33,7 @@ export function useAudioPlayer(selectedTrack: Track) {
 
         audio.addEventListener("ended", () => {
             setIsPlaying(false);
+            disableTrack();
         });
 
         audio.play().catch(console.error);
