@@ -1,7 +1,7 @@
 import {useFrontPage} from "./hooks/useFrontPage.ts";
 import SearchTab from "./SearchTab.tsx";
 import AudioPlayer from "./audioplayer/AudioPlayer.tsx";
-import headbang from "../assets/headbang.gif"
+import {resolveGif} from "../util/gifMaker.tsx";
 
 function FrontPage() {
 
@@ -16,8 +16,8 @@ function FrontPage() {
     } = useFrontPage();
 
 
-    function resolveTab(){
-        if(currentTab === "search"){
+    function resolveTab() {
+        if (currentTab === "search") {
             return <SearchTab
                 trackPlaylist={trackPlaylist}
                 setTrackPlaylist={setTrackPlaylist}
@@ -29,14 +29,14 @@ function FrontPage() {
 
     return (
         <>
-        <main className="main">
-            <h1>Hello</h1>
-            <p>selected track = {trackPlaylist?.tracks[trackPlaylist.currentIndex].title ?? "null"}</p>
-            <div className="container">
-                {resolveTab()}
+            <main className="main">
+                <h1>Hello</h1>
+                <p>selected track = {trackPlaylist?.tracks[trackPlaylist.currentIndex].title ?? "null"}</p>
+                <div className="container">
+                    {resolveTab()}
 
-            </div>
-        </main>
+                </div>
+            </main>
             {trackPlaylist &&
                 <AudioPlayer
                     trackPlaylist={trackPlaylist}
@@ -45,11 +45,10 @@ function FrontPage() {
                     disablePlaylist={disablePlaylist}
                 />
             }
-            {trackPlaylist?.artist === "Blink-182" &&
-                <img className="headbanging" src={headbang} alt="headbang"/>
-            }
+            {resolveGif(trackPlaylist?.artist)}
         </>
     );
 }
+
 
 export default FrontPage;

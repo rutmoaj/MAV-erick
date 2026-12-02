@@ -56,8 +56,7 @@ function AudioPlayer({trackPlaylist,nextTrack, prevTrack, disablePlaylist}: Audi
                 />
             }
         </>
-    )
-        ;
+    );
 }
 
 export default AudioPlayer;

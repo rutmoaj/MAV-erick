@@ -41,6 +41,7 @@ function SearchTab({trackPlaylist, setTrackPlaylist}: SearchTabProps) {
         for (let i = 0; i < albums.length; i++) {
             if (!q) {
                 matches.push(i);
+                continue;
             }
             const album = albums[i];
             if (album.title.toLowerCase().includes(q) ||
@@ -70,7 +71,7 @@ function SearchTab({trackPlaylist, setTrackPlaylist}: SearchTabProps) {
             <div className="results">
                 {albums.filter((_, i) => results.includes(i)).map((album: Album, index: number) =>
                     <AlbumResult
-                        key={index}
+                        key={album.coverThumbnailUrl}
                         album={album}
                         trackPlaylist={trackPlaylist}
                         setTrackPlaylist={setTrackPlaylist}
