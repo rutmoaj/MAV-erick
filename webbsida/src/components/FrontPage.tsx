@@ -13,7 +13,7 @@ function FrontPage() {
 
     function resolveTab(){
         if(currentTab === "search"){
-            return <SearchTab setSelectedTrack={setSelectedTrack}/>;
+            return <SearchTab setSelectedTrack={setSelectedTrack} selectedTrack={selectedTrack}/>;
         }
         return <p>Uh oh!</p>
     }

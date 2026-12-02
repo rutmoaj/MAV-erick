@@ -5,9 +5,10 @@ import AlbumResult from "./AlbumResult.tsx";
 
 type SearchTabProps = {
     setSelectedTrack: (track: Track) => void;
+    selectedTrack: Track | null;
 }
 
-function SearchTab({setSelectedTrack}: SearchTabProps) {
+function SearchTab({setSelectedTrack, selectedTrack}: SearchTabProps) {
 
     const [albums, setAlbums] = useState<Album[]>([]);
 
@@ -24,7 +25,7 @@ function SearchTab({setSelectedTrack}: SearchTabProps) {
             <h1>{albums.length} Albums!</h1>
             <div className="results">
                 {albums.map((album: Album, index: number) =>
-                    <AlbumResult key={index} album={album} setSelectedTrack={setSelectedTrack} />
+                    <AlbumResult key={index} album={album} setSelectedTrack={setSelectedTrack} selectedTrack={selectedTrack}/>
                 )}
             </div>
         </div>

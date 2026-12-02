@@ -4,23 +4,36 @@ import {Fragment, useState} from "react";
 type AlbumResultProps = {
     album: Album;
     setSelectedTrack: (selectedTrack: Track) => void;
+    selectedTrack: Track | null;
 }
 
 function albumIsMultiDisc(album: Album): boolean {
     return album.tracks.some(t => t.discNumber > 1);
 }
 
-function listTracks(tracks: Track[], setSelectedTrack: (selectedTrack: Track) => void) {
+function albumIsSelected(selectedTrack:Track | null, tracks: Track[]) {
+    if (!selectedTrack) {
+        return false;
+    }
+    return tracks.some(t => t.hashId === selectedTrack.hashId);
+}
+
+function listTracks(tracks: Track[], selectedTrack: Track | null, setSelectedTrack: (selectedTrack: Track) => void) {
     return (
         <div className="album-tracks">
             {tracks.map(track =>
-                <p onClick={() => setSelectedTrack(track)}>{track.trackNumber}. {track.title}</p>
+                <p
+                    key={track.hashId}
+                    className={`no-select track-item ${selectedTrack && track.hashId === selectedTrack.hashId ? "selected" : ""}`}
+                    onClick={() => setSelectedTrack(track)}>
+                    {track.trackNumber}. {track.title}
+                </p>
             )}
         </div>
     );
 }
 
-function AlbumResult({album, setSelectedTrack}: AlbumResultProps) {
+function AlbumResult({album, setSelectedTrack, selectedTrack}: AlbumResultProps) {
 
     const [tracksOpen, setTracksOpen] = useState(false);
 
@@ -40,13 +53,13 @@ function AlbumResult({album, setSelectedTrack}: AlbumResultProps) {
             }, {} as Record<number, Track[]>);
 
             return Object.entries(tracksByDisc).map(([trackNumber, tracks]) =>
-                <div className="multi-disc-track-panel">
+                <div key={trackNumber} className="multi-disc-track-panel">
                     <p>Disc {trackNumber}</p>
-                    {listTracks(tracks, setSelectedTrack)}
+                    {listTracks(tracks, selectedTrack, setSelectedTrack)}
                 </div>
             );
         }
-        return listTracks(album.tracks, setSelectedTrack);
+        return listTracks(album.tracks, selectedTrack, setSelectedTrack);
     }
 
 
@@ -54,7 +67,11 @@ function AlbumResult({album, setSelectedTrack}: AlbumResultProps) {
         <div onClick={() => setTracksOpen(!tracksOpen)} className="album-box">
             <div className="album-introduction">
 
-                <img className="album-cover" src={album.coverThumbnailUrl} alt={album.artist}/>
+                <img
+                    className={`album-cover ${albumIsSelected(selectedTrack, album.tracks) ? "disc spinner" : ""}`}
+                    src={album.coverThumbnailUrl}
+                    alt={album.artist}
+                />
                 <div className="album-metadata">
                     <h2>{album.title}</h2>
                     <dl>

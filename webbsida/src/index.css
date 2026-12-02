@@ -94,3 +94,45 @@ h2 {
 p {
     margin: 0;
 }
+
+.no-select {
+    -webkit-touch-callout: none; /* iOS Safari */
+    -webkit-user-select: none; /* Safari */
+    -khtml-user-select: none; /* Konqueror HTML */
+    -moz-user-select: none; /* Old versions of Firefox */
+    -ms-user-select: none; /* Internet Explorer/Edge */
+    user-select: none; /* Non-prefixed version, currently
+                                  supported by Chrome, Edge, Opera and Firefox */
+}
+
+.spinner {
+    animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.disc {
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid black;
+    /* Cut out center hole */
+    mask: radial-gradient(
+            circle,
+            transparent 0 8%,
+            #16171d 8.5%
+    );
+
+    transition: 200ms ease-in-out;
+    cursor: pointer;
+    &:hover {
+        transform: scale(1.1);
+
+    }
+}
