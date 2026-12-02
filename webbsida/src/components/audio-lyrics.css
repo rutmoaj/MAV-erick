@@ -1,0 +1,275 @@
+/** AUDIO PLAYER **/
+
+:root {
+    --audioplayer-offset: 120px; /* space the bar occupies at the bottom */
+}
+
+/* when the bar is hidden, only the small "show" toggle remains */
+:root:has(.audioplayer-bar.disabled) {
+    --audioplayer-offset: 45px;
+}
+
+.audioplayer-bar-overlay {
+    position: fixed;
+    z-index: 200;
+
+    width: 100%;
+    bottom: 0;
+    left: 0;
+}
+
+
+.audioplayer-bar-container {
+    margin: auto;
+    height: 100%;
+    width: 100%;
+    max-width: 1400px;
+
+
+    .hide-audioplayer-bar{
+        width: 95%;
+        margin: auto;
+        text-align: left;
+        font-size: 35px;
+    }
+}
+
+.audioplayer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 10px;
+    box-sizing: border-box;
+    height: var(--audioplayer-offset);
+
+    background: #171616;
+    border-top: 2px solid #3e3e3e;
+    border-left: 2px solid #3e3e3e;
+    border-top-left-radius: 50px;
+    border-top-right-radius: 50px;
+    width: 100%;
+
+    &.audioplayer-bar.disabled{
+        display: none;
+    }
+}
+
+
+.top-bar{
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    *{
+        align-self: flex-end;
+    }
+
+}
+
+.audioplayer-controls {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 10px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.audio-seeker{
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    width: 90%;
+
+}
+
+.audio-seeker-range{
+    width: 100%;
+    cursor: pointer;
+}
+
+
+
+
+.icon.clickable {
+    transition: 100ms ease-in-out;
+    cursor: pointer;
+    &:active {
+        transform: scale(0.9);
+    }
+}
+
+
+.icon {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    background-color: white;
+
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+}
+
+
+/** LYRICS **/
+
+.lyrics-player-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: rgb(0 0 0 / 0.5);
+    z-index: 100;
+    box-sizing: border-box;
+    padding-bottom: calc(1.25rem + var(--audioplayer-offset, 0px));
+}
+
+.lyrics-player-panel {
+    margin-top: 50px;
+    box-sizing: border-box;
+    background-color: black;
+    color: white;
+    text-align: center;
+
+    max-height: min(75vh, calc(100dvh - 2.5rem - 50px - var(--audioplayer-offset, 0px)));
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+    box-shadow: 0 0 20px black;
+
+    --panel-height: min(
+            calc(90vw * 3 / 4),
+            calc(100dvh - 2.5rem - 50px - var(--audioplayer-offset, 0px))
+    );
+    height: var(--panel-height);
+    width: calc(var(--panel-height) * 4 / 3);
+
+    & h1 {
+        margin: 0;
+        flex-shrink: 0;
+    }
+}
+
+.lyrics-container {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+
+    overflow-y: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+.lyrics-row {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 20px;
+
+    font-size: clamp(20px, 3vw, 35px);
+    width: fit-content;
+    max-width: 100%;
+
+    overflow-wrap: anywhere;
+
+    transition: ease 300ms;
+    cursor: pointer;
+
+    font-family: "Noto Sans", sans-serif;
+    font-weight: bold;
+    scale: 0.9;
+}
+
+.lyrics-row-active {
+    scale: 1;
+}
+
+.lyrics-row:hover {
+    opacity: 0.8;
+}
+
+.lyrics-row-active:hover {
+    opacity: 1;
+}
+
+.lyrics-row-three-apart {
+    opacity: 0.2;
+}
+
+.lyrics-row-two-apart {
+    opacity: 0.4;
+}
+
+.lyrics-row-one-apart {
+    opacity: 0.6;
+}
+
+.lyrics-row-inactive,
+.lyrics-row-inactive:hover {
+    opacity: 0;
+}
+
+.lyrics-row-empty {
+    padding: 35px;
+    cursor: default;
+}
+
+.cover-image {
+    height: 60px;
+    max-width: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.lyrics-player {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.no-timed-lyrics-text {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.no-timed-lyrics-text p,
+.no-timed-lyrics-text pre {
+    margin: auto;       /* centers both ways, safely */
+    flex-shrink: 0;     /* overflow and scroll rather than squash */
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.no-timed-lyrics-text p {
+    font-size: clamp(20px, 3vw, 35px);
+}
+
+.no-timed-lyrics-text pre {
+    font-size: 20px;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    text-align: center;
+    padding: 20px;
+}

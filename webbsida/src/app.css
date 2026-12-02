@@ -1,0 +1,102 @@
+/*================== SEARCH TAB ==================*/
+
+.search-tab{
+    padding: 20px;
+    margin-bottom: 100px;
+}
+
+.album-box{
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.album-introduction{
+    background-color: #1f2028;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.album-cover{
+    border: 1px solid rgb(0 0 0 / 0);
+    height: 100%;
+
+    &:not(.disc){
+        border-radius: 20px;
+    }
+}
+
+.hide-icon-and-album-tracks-container{
+    background-color: #262632;
+}
+
+
+.album-tracks-container {
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    max-height: 1000px;
+    opacity: 1;
+    overflow: hidden;
+
+    transition: max-height 300ms ease-in-out, opacity 200ms ease-in-out;
+    &.hidden{
+        max-height: 0;
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
+.album-tracks{
+    columns: 2;
+    column-gap: 1rem;
+    margin-bottom: 20px;
+    p {
+        overflow-x: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        break-inside: avoid;
+        width: fit-content;
+    }
+}
+
+.track-item{
+    cursor: pointer;
+    transition: 50ms ease;
+    &.selected{
+        color: #35e835;
+    }
+
+    &:active{
+        transform: scale(0.95);
+    }
+}
+
+dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0 24px;
+    margin: 20px 0 0;
+    border-top: 1px solid var(--border);
+}
+
+dt, dd {
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+dt {
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    font-size: .8rem;
+    padding-top: 8px;
+}
+
+dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/*===============================================*/
