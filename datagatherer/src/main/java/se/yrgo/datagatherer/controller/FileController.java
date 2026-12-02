@@ -2,6 +2,7 @@ package se.yrgo.datagatherer.controller;
 
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -39,11 +40,11 @@ public class FileController {
         return serveFile(thumbnailPath, MediaType.IMAGE_JPEG);
     }
 
-    private ResponseEntity<Resource> serveFile(Path path, MediaType contentType) throws IOException {
+    private ResponseEntity<Resource> serveFile(Path path, MediaType contentType) {
         Resource resource = new FileSystemResource(path);
         return ResponseEntity.ok()
+                .header(HttpHeaders.ACCEPT_RANGES, "bytes")
                 .contentType(contentType)
-                .contentLength(resource.contentLength())
                 .body(resource);
     }
 }
