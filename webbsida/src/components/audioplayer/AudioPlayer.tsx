@@ -1,15 +1,17 @@
 import {useAudioPlayer} from "./hooks/useAudioPlayer.ts";
 import AudioPlayerBar from "./AudioPlayerBar.tsx";
 import LyricsPlayer from "../lyrics/LyricsPlayer.tsx";
-import type {Track} from "../../util/types.ts";
+import type {TrackPlaylist} from "../../util/types.ts";
 import {useEffect, useState} from "react";
 
 type AudioPlayerProps = {
-    selectedTrack: Track;
-    disableTrack: () => void;
+    trackPlaylist: TrackPlaylist;
+    nextTrack : () => void;
+    prevTrack : () => void;
+    disablePlaylist : () => void;
 }
 
-function AudioPlayer({selectedTrack,disableTrack}: AudioPlayerProps) {
+function AudioPlayer({trackPlaylist,nextTrack, prevTrack, disablePlaylist}: AudioPlayerProps) {
 
     const[lyricsOn, setLyricsOn] = useState<boolean>(false);
     const[lyrics, setLyrics] = useState<string | null>(null);
@@ -17,11 +19,11 @@ function AudioPlayer({selectedTrack,disableTrack}: AudioPlayerProps) {
     // This is to simulate lyrics fetching from the API. The final Track object will not include lyrics
     useEffect(() => {
         setTimeout(() => {
-            setLyrics(selectedTrack.lyrics)
+            setLyrics(trackPlaylist.tracks[trackPlaylist.currentIndex].lyrics)
         }, 1000);
 
         return () => {setLyrics(null)}
-    },[selectedTrack]);
+    },[trackPlaylist]);
 
     const {
         currentTime,
@@ -29,7 +31,7 @@ function AudioPlayer({selectedTrack,disableTrack}: AudioPlayerProps) {
         isPlaying,
         changeCurrentTime,
         togglePause
-    } = useAudioPlayer(selectedTrack, disableTrack);
+    } = useAudioPlayer(trackPlaylist, nextTrack, disablePlaylist);
 
     return (
         <>
@@ -40,12 +42,14 @@ function AudioPlayer({selectedTrack,disableTrack}: AudioPlayerProps) {
                 toggleLyricsMode={lyrics ? () => setLyricsOn(!lyricsOn) : null}
                 isPlaying={isPlaying}
                 togglePause={togglePause}
+                nextTrack={nextTrack}
+                prevTrack={prevTrack}
             />
             {
                 lyricsOn && lyrics &&
                 <LyricsPlayer
                     lyrics={lyrics}
-                    imageSrc={selectedTrack.coverUrl}
+                    imageSrc={trackPlaylist.tracks.length ? trackPlaylist.tracks[0].coverUrl : "#"}
                     currentTimeSeconds={currentTime}
                     setCurrentTimeSeconds={changeCurrentTime}
                     disableLyricsOverlay={() => setLyricsOn(false)}

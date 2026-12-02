@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from "react";
-import type {Track} from "../../../util/types.ts";
+import {useEffect, useRef, useState} from "react";
+import type {TrackPlaylist} from "../../../util/types.ts";
 
 
-export function useAudioPlayer(selectedTrack: Track, disableTrack: () => void) {
+export function useAudioPlayer(trackPlaylist: TrackPlaylist, nextTrack: () => void, disablePlaylist: () => void) {
     const audioRef = useRef<HTMLAudioElement | null>(null);
 
     const [currentTime, setCurrentTime] = useState(0);
@@ -10,9 +10,9 @@ export function useAudioPlayer(selectedTrack: Track, disableTrack: () => void) {
     const [duration, setDuration] = useState(0);
 
     useEffect(() => {
-        if (!selectedTrack) return;
+        if (!trackPlaylist || !trackPlaylist.tracks.length) return;
 
-        const audio = new Audio(selectedTrack.fileUrl);
+        const audio = new Audio(trackPlaylist.tracks[trackPlaylist.currentIndex].fileUrl);
         audioRef.current = audio;
 
         audio.addEventListener("timeupdate", () => {
@@ -32,18 +32,22 @@ export function useAudioPlayer(selectedTrack: Track, disableTrack: () => void) {
         });
 
         audio.addEventListener("ended", () => {
-            setIsPlaying(false);
-            disableTrack();
+            if (trackPlaylist.currentIndex >= trackPlaylist.tracks.length - 1) {
+                disablePlaylist();
+            } else {
+                nextTrack();
+            }
+
         });
 
-        audio.play().catch(console.error);
+        audio.play().catch(() => console.error());
 
         return () => {
             audio.pause();
             audio.src = "";
             audioRef.current = null;
         };
-    }, [selectedTrack]);
+    }, [trackPlaylist]);
 
     function changeCurrentTime(newTime: number) {
         const audio = audioRef.current;

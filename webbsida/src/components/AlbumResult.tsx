@@ -1,4 +1,4 @@
-import type {Album, Track} from "../util/types.ts";
+import type {Album, Track, TrackPlaylist} from "../util/types.ts";
 import {Fragment, useState} from "react";
 import SvgIcon from "./audioplayer/SvgIcon.tsx";
 import showIcon from "../assets/down.svg";
@@ -6,29 +6,26 @@ import hideIcon from "../assets/up.svg";
 
 type AlbumResultProps = {
     album: Album;
-    setSelectedTrack: (selectedTrack: Track) => void;
-    selectedTrack: Track | null;
+    trackPlaylist: TrackPlaylist | null;
+    setTrackPlaylist: (pl: TrackPlaylist) => void;
 }
 
 function albumIsMultiDisc(album: Album): boolean {
     return album.tracks.some(t => t.discNumber > 1);
 }
 
-function albumIsSelected(selectedTrack: Track | null, tracks: Track[]) {
-    if (!selectedTrack) {
-        return false;
-    }
-    return tracks.some(t => t.hashId === selectedTrack.hashId);
+function albumIsSelected(trackPlaylist: TrackPlaylist | null, album: Album) {
+    return trackPlaylist?.album === album.title;
 }
 
-function listTracks(tracks: Track[], selectedTrack: Track | null, setSelectedTrack: (selectedTrack: Track) => void) {
+function listTracks(album: Album, tracks: Track[], trackPlaylist: TrackPlaylist | null, setTrackPlaylist: (pl: TrackPlaylist) => void) {
     return (
         <div className="album-tracks">
-            {tracks.map(track =>
+            {tracks.map((track, index) =>
                 <p
                     key={track.hashId}
-                    className={`no-select track-item ${selectedTrack && track.hashId === selectedTrack.hashId ? "selected" : ""}`}
-                    onClick={() => setSelectedTrack(track)}>
+                    className={`no-select track-item ${trackPlaylist && trackPlaylist.currentIndex === index && trackPlaylist.album === album.title ? "selected" : ""}`}
+                    onClick={() => setTrackPlaylist(createTrackPlaylist(album, index))}>
                     {track.trackNumber}. {track.title}
                 </p>
             )}
@@ -36,7 +33,18 @@ function listTracks(tracks: Track[], selectedTrack: Track | null, setSelectedTra
     );
 }
 
-function AlbumResult({album, setSelectedTrack, selectedTrack}: AlbumResultProps) {
+
+function createTrackPlaylist(album: Album, chosenTrackIndex: number): TrackPlaylist {
+    return {
+        artist: album.artist,
+        album: album.title,
+        tracks: album.tracks,
+        currentIndex: chosenTrackIndex
+    }
+
+}
+
+function AlbumResult({album, trackPlaylist, setTrackPlaylist}: AlbumResultProps) {
 
     const [tracksOpen, setTracksOpen] = useState(false);
 
@@ -47,7 +55,6 @@ function AlbumResult({album, setSelectedTrack, selectedTrack}: AlbumResultProps)
         ["Tracks", `${album.tracks.length} tracks`]
     ]
 
-
     function resolveTrackMenu() {
         if (albumIsMultiDisc(album)) {
             const tracksByDisc = album.tracks.reduce((groups, track) => {
@@ -57,12 +64,12 @@ function AlbumResult({album, setSelectedTrack, selectedTrack}: AlbumResultProps)
 
             return Object.entries(tracksByDisc).map(([trackNumber, tracks]) =>
                 <div key={trackNumber} className="multi-disc-track-panel">
-                    <p style={{fontStyle:"italic"}}>Disc {trackNumber}</p>
-                    {listTracks(tracks, selectedTrack, setSelectedTrack)}
+                    <p style={{fontStyle: "italic"}}>Disc {trackNumber}</p>
+                    {listTracks(album, tracks, trackPlaylist, setTrackPlaylist)}
                 </div>
             );
         }
-        return listTracks(album.tracks, selectedTrack, setSelectedTrack);
+        return listTracks(album, album.tracks, trackPlaylist, setTrackPlaylist);
     }
 
 
@@ -71,7 +78,7 @@ function AlbumResult({album, setSelectedTrack, selectedTrack}: AlbumResultProps)
             <div className="album-introduction">
 
                 <img
-                    className={`album-cover ${albumIsSelected(selectedTrack, album.tracks) ? "disc spinner disc-wrapper" : ""}`}
+                    className={`album-cover ${albumIsSelected(trackPlaylist, album) ? "disc spinner disc-wrapper" : ""}`}
                     src={album.coverThumbnailUrl}
                     alt={album.artist}
                 />

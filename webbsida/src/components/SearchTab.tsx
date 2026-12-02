@@ -1,15 +1,14 @@
-import type {Album, Track} from "../util/types.ts";
+import type {Album, TrackPlaylist} from "../util/types.ts";
 import {useEffect, useRef, useState} from "react";
 import {convertTracksToAlbums} from "../util/trackToAlbum.ts";
 import AlbumResult from "./AlbumResult.tsx";
-import albumResult from "./AlbumResult.tsx";
 
 type SearchTabProps = {
-    setSelectedTrack: (track: Track) => void;
-    selectedTrack: Track | null;
+    trackPlaylist: TrackPlaylist | null;
+    setTrackPlaylist: (pl: TrackPlaylist) => void;
 }
 
-function SearchTab({setSelectedTrack, selectedTrack}: SearchTabProps) {
+function SearchTab({trackPlaylist, setTrackPlaylist}: SearchTabProps) {
 
     const [albums, setAlbums] = useState<Album[]>([]);
     const [results, setResults] = useState<number[]>([]);
@@ -70,8 +69,12 @@ function SearchTab({setSelectedTrack, selectedTrack}: SearchTabProps) {
 
             <div className="results">
                 {albums.filter((_, i) => results.includes(i)).map((album: Album, index: number) =>
-                    <AlbumResult key={index} album={album} setSelectedTrack={setSelectedTrack}
-                                 selectedTrack={selectedTrack}/>
+                    <AlbumResult
+                        key={index}
+                        album={album}
+                        trackPlaylist={trackPlaylist}
+                        setTrackPlaylist={setTrackPlaylist}
+                    />
                 )}
             </div>
         </div>

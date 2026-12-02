@@ -25,6 +25,8 @@ type AudioPlayerBarProps = {
     changeCurrentTime: (newTime: number) => void,
     duration: number
     toggleLyricsMode: (() => void) | null
+    prevTrack : () => void;
+    nextTrack : () => void;
 }
 
 function AudioPlayerBar({
@@ -33,7 +35,9 @@ function AudioPlayerBar({
                             currentTime,
                             changeCurrentTime,
                             duration,
-                            toggleLyricsMode
+                            toggleLyricsMode,
+                            prevTrack,
+                            nextTrack
                         }: AudioPlayerBarProps) {
 
     const [visible, setVisible] = useState(true);
@@ -51,10 +55,10 @@ function AudioPlayerBar({
                         <span className="time-indicator">{`${parseTime(currentTime)} / ${parseTime(duration)}`}</span>
 
                         <div className="audioplayer-controls">
-                            <SvgIcon disabled={true} onClick={null} label={"toggle-pause"} icon={previousIcon}/>
+                            <SvgIcon onClick={prevTrack} label={"toggle-pause"} icon={previousIcon}/>
                             <SvgIcon iconScale={1.5} onClick={() => togglePause()} label={"toggle-pause"}
                                      icon={isPlaying ? pauseButton : playButton}/>
-                            <SvgIcon disabled={true} onClick={null} label={"toggle-pause"} icon={nextIcon}/>
+                            <SvgIcon onClick={nextTrack} label={"toggle-pause"} icon={nextIcon}/>
                         </div>
 
 

@@ -24,3 +24,10 @@ export interface Track {
     coverUrl: string
     coverThumbnailUrl: string
 }
+
+export interface TrackPlaylist {
+    currentIndex: number;
+    album: string;
+    artist: string;
+    tracks: Track[];
+}

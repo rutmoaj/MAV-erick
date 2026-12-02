@@ -7,15 +7,21 @@ function FrontPage() {
 
     const {
         currentTab,
-        setCurrentTab,
-        selectedTrack,
-        setSelectedTrack
+        //setCurrentTab,
+        trackPlaylist,
+        nextTrack,
+        prevTrack,
+        disablePlaylist,
+        setTrackPlaylist
     } = useFrontPage();
 
 
     function resolveTab(){
         if(currentTab === "search"){
-            return <SearchTab setSelectedTrack={setSelectedTrack} selectedTrack={selectedTrack}/>;
+            return <SearchTab
+                trackPlaylist={trackPlaylist}
+                setTrackPlaylist={setTrackPlaylist}
+            />;
         }
         return <p>Uh oh!</p>
     }
@@ -25,16 +31,21 @@ function FrontPage() {
         <>
         <main className="main">
             <h1>Hello</h1>
-            <p>selected track = {selectedTrack?.title ?? "null"}</p>
+            <p>selected track = {trackPlaylist?.tracks[trackPlaylist.currentIndex].title ?? "null"}</p>
             <div className="container">
                 {resolveTab()}
 
             </div>
         </main>
-            {selectedTrack &&
-                <AudioPlayer selectedTrack={selectedTrack} disableTrack={() => setSelectedTrack(null)}/>
+            {trackPlaylist &&
+                <AudioPlayer
+                    trackPlaylist={trackPlaylist}
+                    nextTrack={nextTrack}
+                    prevTrack={prevTrack}
+                    disablePlaylist={disablePlaylist}
+                />
             }
-            {selectedTrack?.artist === "Blink-182" &&
+            {trackPlaylist?.artist === "Blink-182" &&
                 <img className="headbanging" src={headbang} alt="headbang"/>
             }
         </>
