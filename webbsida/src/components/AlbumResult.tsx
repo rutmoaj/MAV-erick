@@ -1,5 +1,8 @@
 import type {Album, Track} from "../util/types.ts";
 import {Fragment, useState} from "react";
+import SvgIcon from "./audioplayer/SvgIcon.tsx";
+import showIcon from "../assets/down.svg";
+import hideIcon from "../assets/up.svg";
 
 type AlbumResultProps = {
     album: Album;
@@ -11,7 +14,7 @@ function albumIsMultiDisc(album: Album): boolean {
     return album.tracks.some(t => t.discNumber > 1);
 }
 
-function albumIsSelected(selectedTrack:Track | null, tracks: Track[]) {
+function albumIsSelected(selectedTrack: Track | null, tracks: Track[]) {
     if (!selectedTrack) {
         return false;
     }
@@ -54,7 +57,7 @@ function AlbumResult({album, setSelectedTrack, selectedTrack}: AlbumResultProps)
 
             return Object.entries(tracksByDisc).map(([trackNumber, tracks]) =>
                 <div key={trackNumber} className="multi-disc-track-panel">
-                    <p>Disc {trackNumber}</p>
+                    <p style={{fontStyle:"italic"}}>Disc {trackNumber}</p>
                     {listTracks(tracks, selectedTrack, setSelectedTrack)}
                 </div>
             );
@@ -64,7 +67,7 @@ function AlbumResult({album, setSelectedTrack, selectedTrack}: AlbumResultProps)
 
 
     return (
-        <div onClick={() => setTracksOpen(!tracksOpen)} className="album-box">
+        <div className="album-box">
             <div className="album-introduction">
 
                 <img
@@ -86,9 +89,19 @@ function AlbumResult({album, setSelectedTrack, selectedTrack}: AlbumResultProps)
 
             </div>
 
-            <div className="album-tracks-container">
-                {resolveTrackMenu()}
+            <div className="hide-icon-and-album-tracks-container">
+                <div style={{textAlign: "center"}}>
+                    <SvgIcon
+                        label={"show/hide"}
+                        icon={tracksOpen ? hideIcon : showIcon}
+                        onClick={() => setTracksOpen(!tracksOpen)}/>
+                </div>
+                <div className={`album-tracks-container ${tracksOpen ? "" : "hidden"}`}>
+
+                    {resolveTrackMenu()}
+                </div>
             </div>
+
         </div>
     )
 

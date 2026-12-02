@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import type { Track } from "../../App.tsx";
+import type {Track} from "../../../util/types.ts";
+
 
 export function useAudioPlayer(selectedTrack: Track) {
     const audioRef = useRef<HTMLAudioElement | null>(null);

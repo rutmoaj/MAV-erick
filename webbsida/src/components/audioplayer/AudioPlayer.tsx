@@ -2,7 +2,7 @@ import {useAudioPlayer} from "./hooks/useAudioPlayer.ts";
 import AudioPlayerBar from "./AudioPlayerBar.tsx";
 import LyricsPlayer from "../lyrics/LyricsPlayer.tsx";
 import type {Track} from "../../util/types.ts";
-import {useState} from "react";
+import {useEffect, useState} from "react";
 
 type AudioPlayerProps = {
     selectedTrack: Track;
@@ -11,6 +11,16 @@ type AudioPlayerProps = {
 function AudioPlayer({selectedTrack}: AudioPlayerProps) {
 
     const[lyricsOn, setLyricsOn] = useState<boolean>(false);
+    const[lyrics, setLyrics] = useState<string | null>(null);
+
+    // This is to simulate lyrics fetching from the API. The final Track object will not include lyrics
+    useEffect(() => {
+        setTimeout(() => {
+            setLyrics(selectedTrack.lyrics)
+        }, 1000);
+
+        return () => {setLyrics(null)}
+    },[selectedTrack]);
 
     const {
         currentTime,
@@ -26,14 +36,14 @@ function AudioPlayer({selectedTrack}: AudioPlayerProps) {
                 changeCurrentTime={changeCurrentTime}
                 duration={duration}
                 currentTime={currentTime}
-                toggleLyricsMode={setLyricsOn ? () => setLyricsOn(!lyricsOn) : null}
+                toggleLyricsMode={lyrics ? () => setLyricsOn(!lyricsOn) : null}
                 isPlaying={isPlaying}
                 togglePause={togglePause}
             />
             {
-                lyricsOn && setLyricsOn &&
+                lyricsOn && lyrics &&
                 <LyricsPlayer
-                    lyrics={selectedTrack.lyrics}
+                    lyrics={lyrics}
                     imageSrc={selectedTrack.coverUrl}
                     currentTimeSeconds={currentTime}
                     setCurrentTimeSeconds={changeCurrentTime}
