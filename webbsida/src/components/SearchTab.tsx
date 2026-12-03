@@ -77,7 +77,7 @@ function SearchTab({trackPlaylist, setTrackPlaylist}: SearchTabProps) {
             </form>
 
             <div className="results">
-                {results.map(i => albums[i]).map((album: Album, index: number) =>
+                {results.map(i => albums[i]).map((album:Album) =>
                     <AlbumResult
                         key={album.coverThumbnailUrl}
                         album={album}

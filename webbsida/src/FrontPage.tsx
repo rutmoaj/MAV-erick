@@ -1,7 +1,7 @@
-import {useFrontPage} from "../hooks/useFrontPage.ts";
-import SearchTab from "./SearchTab.tsx";
-import AudioPlayer from "./AudioPlayer.tsx";
-import {resolveGif} from "../util/gifMaker.tsx";
+import {useFrontPage} from "./hooks/useFrontPage.ts";
+import SearchTab from "./components/SearchTab.tsx";
+import AudioPlayer from "./components/AudioPlayer.tsx";
+import {resolveGif} from "./util/gifMaker.tsx";
 
 function FrontPage() {
 
