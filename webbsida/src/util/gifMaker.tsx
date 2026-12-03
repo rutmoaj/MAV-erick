@@ -1,27 +1,34 @@
-import headbang from "../assets/headbang.gif"
-import johnnyCash from "../assets/johnnycash.gif"
-import kiss from "../assets/kiss.gif"
-import blink from "../assets/blink.gif"
-import mcr from "../assets/mychemicalromance.gif"
+import {type CSSProperties, useState} from "react";
 
-interface Config {
-    src: any,
-    style: any
+const DEFAULT_STYLE: CSSProperties = {bottom: 0, right: "50px", height: "500px"};
+
+const STYLE_OVERRIDES: Record<string, CSSProperties> = {
+    "johnny-cash": {left: 0, right: "auto"},
+};
+
+export function ArtistGif({artist}: { artist: string | undefined }) {
+    if (!artist) {
+        return null;
+    }
+
+    const cleanedArtist = artist
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-");
+
+    return <GifImage key={cleanedArtist} artist={cleanedArtist}/>;
 }
 
-const DEFAULT_STYLE = {bottom: 0, right: "50px", height: "500px",};
+function GifImage({artist}: { artist: string }) {
+    const [failed, setFailed] = useState(false);
+    if (failed) return null;
 
-const artistGifs: Record<string, Config> = {
-    "blink-182": {src: blink, style: DEFAULT_STYLE,},
-    "johnny cash": {src: johnnyCash, style: {bottom: 0, left: 0, height: "500px"}},
-    "kiss": {src: kiss, style: DEFAULT_STYLE},
-    "ac-dc": {src: headbang, style: DEFAULT_STYLE},
-    "my chemical romance": {src: mcr, style: DEFAULT_STYLE}
-} as const;
-
-export function resolveGif(artist: string | undefined) {
-    if (!artist) return null;
-    const config = artistGifs[artist.toLowerCase()];
-    if (!config) return null;
-    return <img className="overlay-gif" src={config.src} alt="flavor gif" style={config.style}/>;
+    return (
+        <img
+            className="overlay-gif"
+            src={`/gifs/${artist}.gif`}
+            alt="flavor gif"
+            style={{...DEFAULT_STYLE, ...STYLE_OVERRIDES[artist]}}
+            onError={() => setFailed(true)}
+        />
+    );
 }

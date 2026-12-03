@@ -1,9 +1,14 @@
 import {useFrontPage} from "./hooks/useFrontPage.ts";
 import SearchTab from "./components/SearchTab.tsx";
 import AudioPlayer from "./components/AudioPlayer.tsx";
-import {resolveGif} from "./util/gifMaker.tsx";
+import {ArtistGif} from "./util/gifMaker.tsx";
+import gifIcon from "./assets/gif.svg"
+import SvgIcon from "./components/SvgIcon.tsx";
+import {useState} from "react";
 
 function FrontPage() {
+
+    const [gifsEnabled, setGifsEnabled] = useState(true);
 
     const {
         currentTab,
@@ -31,7 +36,9 @@ function FrontPage() {
     return (
         <>
             <main className="main">
+
                 <h1>Hello</h1>
+                <SvgIcon label={"toggle-gif"} icon={gifIcon} onClick={() => setGifsEnabled(!gifsEnabled)} active={gifsEnabled} iconScale={2}/>
                 <p>selected track = {trackPlaylist?.tracks[trackPlaylist.currentIndex].title ?? "null"}</p>
                 <div className="container">
                     {resolveTab()}
@@ -47,7 +54,8 @@ function FrontPage() {
                     disablePlaylist={disablePlaylist}
                 />
             }
-            {resolveGif(trackPlaylist?.artist)}
+
+            {gifsEnabled && <ArtistGif artist={trackPlaylist?.artist} />}
         </>
     );
 }

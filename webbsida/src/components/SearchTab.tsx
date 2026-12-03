@@ -79,7 +79,7 @@ function SearchTab({trackPlaylist, setTrackPlaylist}: SearchTabProps) {
             <div className="results">
                 {results.map(i => albums[i]).map((album:Album) =>
                     <AlbumResult
-                        key={album.coverThumbnailUrl}
+                        key={album.artist + album.title}
                         album={album}
                         selectedTrackId={album === playingAlbum ? currentTrackId : null}
                         setTrackPlaylist={setTrackPlaylist}

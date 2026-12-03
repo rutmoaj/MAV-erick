@@ -3,6 +3,7 @@ import {Fragment, memo, useState} from "react";
 import SvgIcon from "./SvgIcon.tsx";
 import showIcon from "../assets/down.svg";
 import hideIcon from "../assets/up.svg";
+import fallbackCover from "../assets/fallback-album.png"
 
 type AlbumResultProps = {
     album: Album;
@@ -45,6 +46,7 @@ function createTrackPlaylist(album: Album, chosenTrack: Track): TrackPlaylist {
 
 function AlbumResult({album, selectedTrackId, setTrackPlaylist}: AlbumResultProps) {
 
+    const [cover, setCover] = useState(album.coverThumbnailUrl ?? fallbackCover);
     const [tracksOpen, setTracksOpen] = useState(false);
     const [tracksMounted, setTracksMounted] = useState(false);
 
@@ -90,8 +92,9 @@ function AlbumResult({album, selectedTrackId, setTrackPlaylist}: AlbumResultProp
                                 }
                             }}
                             className="album-cover disc"
-                            src={album.coverThumbnailUrl}
+                            src={cover}
                             alt={album.artist}
+                            onError={() => setCover(fallbackCover)}
                         />
                     </div>
                 </div>

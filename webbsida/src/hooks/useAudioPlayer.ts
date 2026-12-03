@@ -44,7 +44,8 @@ export function useAudioPlayer(trackPlaylist: TrackPlaylist, nextTrack: () => vo
 
         return () => {
             audio.pause();
-            audio.src = "";
+            audio.removeAttribute("src");
+            audio.load();
             audioRef.current = null;
         };
     }, [trackPlaylist]);
