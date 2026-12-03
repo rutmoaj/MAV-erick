@@ -25,17 +25,16 @@ function AudioPlayer({trackPlaylist,nextTrack, prevTrack, randomTrack, disablePl
     // This is to simulate lyrics fetching from the API. The final Track object will not include lyrics
     useEffect(() => {
         setTimeout(() => {
-            setLyrics(trackPlaylist.tracks[trackPlaylist.currentIndex].lyrics)
+            const fetchedLyrics = trackPlaylist.tracks[trackPlaylist.currentIndex].lyrics;
+            if(!fetchedLyrics){
+                setLyricsOn(false);
+            }
+            setLyrics(fetchedLyrics);
         }, 1000);
 
         return () => {setLyrics(null)}
     },[trackPlaylist]);
 
-    useEffect(() => {
-        if(!lyrics){
-            setLyricsOn(false);
-        }
-    }, [lyrics]);
 
     const {
         currentTime,
