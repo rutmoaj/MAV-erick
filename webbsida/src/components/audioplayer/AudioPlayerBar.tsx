@@ -6,6 +6,8 @@ import previousIcon from "../../assets/previous-icon.svg"
 import lyricsIcon from "../../assets/lyrics-icon.svg"
 import upIcon from "../../assets/up.svg";
 import downIcon from "../../assets/down.svg"
+import shuffleIcon from "../../assets/shuffle.svg"
+import stopIcon from "../../assets/stop.svg"
 import AudioSeeker from "./AudioSeeker.tsx";
 import {useState} from "react";
 
@@ -25,8 +27,14 @@ type AudioPlayerBarProps = {
     changeCurrentTime: (newTime: number) => void,
     duration: number
     toggleLyricsMode: (() => void) | null
+    lyricsOn: boolean
     prevTrack : () => void;
     nextTrack : () => void;
+    shuffle: {
+        shuffleOn: boolean,
+        toggleShuffle: () => void,
+    }
+    disablePlaylist : () => void;
 }
 
 function AudioPlayerBar({
@@ -36,8 +44,11 @@ function AudioPlayerBar({
                             changeCurrentTime,
                             duration,
                             toggleLyricsMode,
+                            lyricsOn,
                             prevTrack,
-                            nextTrack
+                            nextTrack,
+                            shuffle,
+                            disablePlaylist
                         }: AudioPlayerBarProps) {
 
     const [visible, setVisible] = useState(true);
@@ -55,10 +66,13 @@ function AudioPlayerBar({
                         <span className="time-indicator">{`${parseTime(currentTime)} / ${parseTime(duration)}`}</span>
 
                         <div className="audioplayer-controls">
+                            <SvgIcon iconScale={0.8} onClick={disablePlaylist} label={"stop"} icon={stopIcon}/>
                             <SvgIcon onClick={prevTrack} label={"toggle-pause"} icon={previousIcon}/>
                             <SvgIcon iconScale={1.5} onClick={() => togglePause()} label={"toggle-pause"}
                                      icon={isPlaying ? pauseButton : playButton}/>
                             <SvgIcon onClick={nextTrack} label={"toggle-pause"} icon={nextIcon}/>
+                            <SvgIcon label={"shuffle"} icon={shuffleIcon} onClick={shuffle.toggleShuffle} active={shuffle.shuffleOn}/>
+
                         </div>
 
 
@@ -67,6 +81,7 @@ function AudioPlayerBar({
                             icon={lyricsIcon}
                             label={"lyrics"}
                             disabled={toggleLyricsMode === null}
+                            active={lyricsOn}
                         />
                     </div>
 

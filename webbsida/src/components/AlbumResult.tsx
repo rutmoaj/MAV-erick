@@ -84,7 +84,11 @@ function AlbumResult({album, selectedTrackId, setTrackPlaylist}: AlbumResultProp
                 <div className={`disc-container ${selectedTrackId !== null ? "selected" : ""}`}>
                     <div className="spinner">
                         <img
-                            onClick={() => album.tracks.length && setTrackPlaylist(createTrackPlaylist(album, album.tracks[0]))}
+                            onClick={() => {
+                                if (album.tracks.length && !selectedTrackId) {
+                                    setTrackPlaylist(createTrackPlaylist(album, album.tracks[0]))
+                                }
+                            }}
                             className="album-cover disc"
                             src={album.coverThumbnailUrl}
                             alt={album.artist}

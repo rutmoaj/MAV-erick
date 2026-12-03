@@ -1,5 +1,6 @@
 import {useState} from "react";
 import type {TrackPlaylist} from "../../util/types.ts";
+import {randomInclusive} from "../../util/generalUtils.ts";
 
 export type Tab = "search" | "about";
 
@@ -42,6 +43,25 @@ export function useFrontPage() {
         });
     }
 
+    function randomTrack() {
+        if (!trackPlaylist || !trackPlaylist.tracks.length) {
+            return;
+        }
+        const max = trackPlaylist.tracks.length - 1;
+        const randomIndex = randomInclusive(0, max);
+
+        setTrackPlaylist(prev => {
+            if (!prev){
+                return null;
+            }
+            return {
+                ...prev,
+                currentIndex: randomIndex
+            }
+        });
+
+    }
+
     function disablePlaylist() {
         setTrackPlaylist(null);
     }
@@ -54,6 +74,7 @@ export function useFrontPage() {
         trackPlaylist,
         nextTrack,
         prevTrack,
+        randomTrack,
         disablePlaylist,
         setTrackPlaylist
     }

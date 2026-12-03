@@ -363,9 +363,6 @@ dd {
     cursor: pointer;
 }
 
-
-
-
 .icon.clickable {
     transition: 100ms ease-in-out;
     cursor: pointer;
@@ -388,6 +385,15 @@ dd {
     mask-repeat: no-repeat;
     mask-position: center;
     mask-size: contain;
+
+    &.active{
+        background-color: #35e835;
+    }
+}
+
+.icon-selected{
+    background-color: #1f2028;
+    border-radius: 50%;
 }
 
 

@@ -11,6 +11,7 @@ function FrontPage() {
         trackPlaylist,
         nextTrack,
         prevTrack,
+        randomTrack,
         disablePlaylist,
         setTrackPlaylist
     } = useFrontPage();
@@ -42,6 +43,7 @@ function FrontPage() {
                     trackPlaylist={trackPlaylist}
                     nextTrack={nextTrack}
                     prevTrack={prevTrack}
+                    randomTrack={randomTrack}
                     disablePlaylist={disablePlaylist}
                 />
             }

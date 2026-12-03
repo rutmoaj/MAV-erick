@@ -8,13 +8,19 @@ type AudioPlayerProps = {
     trackPlaylist: TrackPlaylist;
     nextTrack : () => void;
     prevTrack : () => void;
+    randomTrack: () => void;
     disablePlaylist : () => void;
 }
 
-function AudioPlayer({trackPlaylist,nextTrack, prevTrack, disablePlaylist}: AudioPlayerProps) {
+function AudioPlayer({trackPlaylist,nextTrack, prevTrack, randomTrack, disablePlaylist}: AudioPlayerProps) {
 
     const[lyricsOn, setLyricsOn] = useState<boolean>(false);
     const[lyrics, setLyrics] = useState<string | null>(null);
+    const[shuffleOn, setShuffleOn] = useState<boolean>(false);
+
+    function toggleShuffle() {
+        setShuffleOn(!shuffleOn)
+    }
 
     // This is to simulate lyrics fetching from the API. The final Track object will not include lyrics
     useEffect(() => {
@@ -25,13 +31,19 @@ function AudioPlayer({trackPlaylist,nextTrack, prevTrack, disablePlaylist}: Audi
         return () => {setLyrics(null)}
     },[trackPlaylist]);
 
+    useEffect(() => {
+        if(!lyrics){
+            setLyricsOn(false);
+        }
+    }, [lyrics]);
+
     const {
         currentTime,
         duration,
         isPlaying,
         changeCurrentTime,
         togglePause
-    } = useAudioPlayer(trackPlaylist, nextTrack, disablePlaylist);
+    } = useAudioPlayer(trackPlaylist, shuffleOn ? randomTrack: nextTrack, shuffleOn ? randomTrack : disablePlaylist);
 
     return (
         <>
@@ -39,11 +51,14 @@ function AudioPlayer({trackPlaylist,nextTrack, prevTrack, disablePlaylist}: Audi
                 changeCurrentTime={changeCurrentTime}
                 duration={duration}
                 currentTime={currentTime}
+                lyricsOn={lyricsOn}
                 toggleLyricsMode={lyrics ? () => setLyricsOn(!lyricsOn) : null}
                 isPlaying={isPlaying}
                 togglePause={togglePause}
-                nextTrack={nextTrack}
+                nextTrack={shuffleOn ? randomTrack :  nextTrack}
                 prevTrack={prevTrack}
+                shuffle={{shuffleOn, toggleShuffle}}
+                disablePlaylist={disablePlaylist}
             />
             {
                 lyricsOn && lyrics &&

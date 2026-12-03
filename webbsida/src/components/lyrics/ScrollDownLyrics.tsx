@@ -36,7 +36,7 @@ function ScrollDownLyrics({parsedLyrics,currentTimeSeconds, changeCurrentTime}: 
                         changeCurrentTime(lyric.timestamp)
                     }}
                     ref={index === activeIndex ? currentLyricsRef : undefined}
-                    className={`lyrics-row ${resolveRowPosition(index)} ${!lyric.text && "lyrics-row-empty"}`}>
+                    className={`no-select lyrics-row ${resolveRowPosition(index)} ${!lyric.text && "lyrics-row-empty"}`}>
                         {lyric.text.length ? lyric.text : ""}
                     </span>
             ))}
