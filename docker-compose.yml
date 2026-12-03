@@ -11,3 +11,16 @@ services:
     ports:
       - "9000:9000"
     restart: "no"
+
+  # PORT 9001: Lägg metadata-provider här!
+
+  # PORT 9002: Lägg user-service här!
+
+  webbsida:
+    build:
+      context: ./webbsida
+      dockerfile: Dockerfile
+    container_name: webbsida
+    ports:
+      - "9003:80"
+    restart: "no"
