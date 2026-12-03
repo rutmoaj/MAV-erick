@@ -1,12 +1,12 @@
 import type {Album, Track, TrackPlaylist} from "../util/types.ts";
-import {Fragment, useState} from "react";
+import {Fragment, memo, useState} from "react";
 import SvgIcon from "./audioplayer/SvgIcon.tsx";
 import showIcon from "../assets/down.svg";
 import hideIcon from "../assets/up.svg";
 
 type AlbumResultProps = {
     album: Album;
-    trackPlaylist: TrackPlaylist | null;
+    selectedTrackId: string | null;
     setTrackPlaylist: (pl: TrackPlaylist) => void;
 }
 
@@ -14,18 +14,13 @@ function albumIsMultiDisc(album: Album): boolean {
     return album.tracks.some(t => t.discNumber > 1);
 }
 
-function albumIsSelected(trackPlaylist: TrackPlaylist | null, album: Album) {
-    return trackPlaylist?.album === album.title;
-}
-
-function listTracks(album: Album, tracks: Track[], trackPlaylist: TrackPlaylist | null, setTrackPlaylist: (pl: TrackPlaylist) => void) {
+function listTracks(album: Album, tracks: Track[], selectedTrackId: string | null, setTrackPlaylist: (pl: TrackPlaylist) => void) {
     return (
         <div className="album-tracks">
-            {tracks.map((track, index) =>
-                <p
-                    key={track.hashId}
-                    className={`no-select track-item ${trackPlaylist && trackPlaylist.tracks[trackPlaylist.currentIndex].hashId === track.hashId ? "selected" : ""}`}
-                    onClick={() => setTrackPlaylist(createTrackPlaylist(album, track))}>
+            {tracks.map(track =>
+                <p key={track.hashId}
+                   className={`no-select track-item ${track.hashId === selectedTrackId ? "selected" : ""}`}
+                   onClick={() => setTrackPlaylist(createTrackPlaylist(album, track))}>
                     {track.trackNumber}. {track.title}
                 </p>
             )}
@@ -48,9 +43,15 @@ function createTrackPlaylist(album: Album, chosenTrack: Track): TrackPlaylist {
 
 }
 
-function AlbumResult({album, trackPlaylist, setTrackPlaylist}: AlbumResultProps) {
+function AlbumResult({album, selectedTrackId, setTrackPlaylist}: AlbumResultProps) {
 
     const [tracksOpen, setTracksOpen] = useState(false);
+    const [tracksMounted, setTracksMounted] = useState(false);
+
+    function toggleTracks() {
+        setTracksMounted(true);
+        setTracksOpen(open => !open);
+    }
 
     const tags: [string, string][] = [
         ["Artist", album.artist],
@@ -69,18 +70,18 @@ function AlbumResult({album, trackPlaylist, setTrackPlaylist}: AlbumResultProps)
             return Object.entries(tracksByDisc).map(([trackNumber, tracks]) =>
                 <div key={trackNumber} className="multi-disc-track-panel">
                     <p style={{fontStyle: "italic"}}>Disc {trackNumber}</p>
-                    {listTracks(album, tracks, trackPlaylist, setTrackPlaylist)}
+                    {listTracks(album, tracks, selectedTrackId, setTrackPlaylist)}
                 </div>
             );
         }
-        return listTracks(album, album.tracks, trackPlaylist, setTrackPlaylist);
+        return listTracks(album, album.tracks, selectedTrackId, setTrackPlaylist);
     }
 
 
     return (
         <div className="album-box">
             <div className="album-introduction">
-                <div className={`disc-container ${albumIsSelected(trackPlaylist, album) ? "selected" : ""}`}>
+                <div className={`disc-container ${selectedTrackId !== null ? "selected" : ""}`}>
                     <div className="spinner">
                         <img
                             onClick={() => album.tracks.length && setTrackPlaylist(createTrackPlaylist(album, album.tracks[0]))}
@@ -109,11 +110,10 @@ function AlbumResult({album, trackPlaylist, setTrackPlaylist}: AlbumResultProps)
                     <SvgIcon
                         label={"show/hide"}
                         icon={tracksOpen ? hideIcon : showIcon}
-                        onClick={() => setTracksOpen(!tracksOpen)}/>
+                        onClick={toggleTracks}/>
                 </div>
                 <div className={`album-tracks-container ${tracksOpen ? "" : "hidden"}`}>
-
-                    {resolveTrackMenu()}
+                    {tracksMounted && resolveTrackMenu()}
                 </div>
             </div>
 
@@ -122,4 +122,4 @@ function AlbumResult({album, trackPlaylist, setTrackPlaylist}: AlbumResultProps)
 
 }
 
-export default AlbumResult;
+export default memo(AlbumResult);
