@@ -1,6 +1,6 @@
 import type {Album, Track, TrackPlaylist} from "../util/types.ts";
 import {Fragment, memo, useState} from "react";
-import SvgIcon from "./audioplayer/SvgIcon.tsx";
+import SvgIcon from "./SvgIcon.tsx";
 import showIcon from "../assets/down.svg";
 import hideIcon from "../assets/up.svg";
 

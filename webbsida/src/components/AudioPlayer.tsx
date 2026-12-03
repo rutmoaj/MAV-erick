@@ -1,7 +1,7 @@
-import {useAudioPlayer} from "./hooks/useAudioPlayer.ts";
+import {useAudioPlayer} from "../hooks/useAudioPlayer.ts";
 import AudioPlayerBar from "./AudioPlayerBar.tsx";
-import LyricsPlayer from "../lyrics/LyricsPlayer.tsx";
-import type {TrackPlaylist} from "../../util/types.ts";
+import LyricsPlayer from "./LyricsPlayer.tsx";
+import type {TrackPlaylist} from "../util/types.ts";
 import {useEffect, useState} from "react";
 
 type AudioPlayerProps = {

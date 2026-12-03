@@ -31,3 +31,8 @@ export interface TrackPlaylist {
     artist: string;
     tracks: Track[];
 }
+
+export interface LyricRow {
+    timestamp: number;
+    text: string;
+}

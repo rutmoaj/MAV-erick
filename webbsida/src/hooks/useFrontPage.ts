@@ -1,6 +1,6 @@
 import {useState} from "react";
-import type {TrackPlaylist} from "../../util/types.ts";
-import {randomInclusive} from "../../util/generalUtils.ts";
+import type {TrackPlaylist} from "../util/types.ts";
+import {randomInclusive} from "../util/generalUtils.ts";
 
 export type Tab = "search" | "about";
 

@@ -1,5 +1,5 @@
 import {useEffect, useRef, useState} from "react";
-import type {TrackPlaylist} from "../../../util/types.ts";
+import type {TrackPlaylist} from "../util/types.ts";
 
 
 export function useAudioPlayer(trackPlaylist: TrackPlaylist, nextTrack: () => void, disablePlaylist: () => void) {

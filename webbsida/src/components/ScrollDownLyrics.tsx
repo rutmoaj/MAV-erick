@@ -1,5 +1,5 @@
-import type {LyricRow} from "./utils/types.ts";
-import {useLyricsPlayer} from "./hooks/useLyricsPlayer.ts";
+import type {LyricRow} from "./lyrics/utils/types.ts";
+import {useLyricsPlayer} from "../hooks/useLyricsPlayer.ts";
 
 type ScrollDownLyricsProps = {
     parsedLyrics: LyricRow[],

@@ -1,7 +1,8 @@
 import ScrollDownLyrics from "./ScrollDownLyrics.tsx";
 import {useMemo} from "react";
-import {parseLyrics} from "./utils/LyricsParser.ts";
-import type {LyricRow} from "./utils/types.ts";
+import {parseLyrics} from "../util/LyricsParser.ts";
+import type {LyricRow} from "../util/types.ts";
+
 
 type LyricsPlayerProps = {
     lyrics: string;

@@ -1,5 +1,5 @@
 import {useEffect, useMemo, useRef} from "react";
-import type {LyricRow} from "../utils/types.ts";
+import type {LyricRow} from "../util/types.ts";
 
 
 export function useLyricsPlayer(currentTime: number, lyrics: LyricRow[]) {
