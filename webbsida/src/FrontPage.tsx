@@ -28,7 +28,7 @@ function FrontPage() {
 
 
     function resolveTab() {
-        if (currentTab === "search") {
+        if (currentTab === "Search") {
             return <SearchTab
                 trackPlaylist={trackPlaylist}
                 setTrackPlaylist={setTrackPlaylist}
@@ -42,13 +42,21 @@ function FrontPage() {
         <>
             <main className="main">
                 <h1>MAVerick</h1>
-                <div className="tabs">
 
+                <div className="tabs">
+                    {tabs.map((tab) =>
+                        <div
+                            key={tab}
+                            className="no-select tab-button"
+                            onClick={() => setCurrentTab(tab)}
+                        >{tab}</div>
+                    )}
                 </div>
+
                 <div className="container">
                     {resolveTab()}
                 </div>
-                <SvgIcon label={"toggle-gif"} icon={gifIcon} onClick={() => setGifsEnabled(!gifsEnabled)} active={gifsEnabled} iconScale={2}/>
+                <SvgIcon label={"toggle-gif"} icon={gifIcon} onClick={() => setGifsEnabled(!gifsEnabled)} active={gifsEnabled} iconScale={1}/>
             </main>
             {trackPlaylist &&
                 <AudioPlayer

@@ -37,7 +37,6 @@
     max-width: 100%;
     margin: 0 auto;
     text-align: center;
-    border-inline: 1px solid var(--border);
     min-height: 100svh;
     display: flex;
     flex-direction: column;
@@ -91,6 +90,40 @@ p {
 }
 
 
+/*================================================*/
+/*================== TABS STYLE ==================*/
+/*================================================*/
+
+.tabs{
+    padding: 0 40px;
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    font-size: 30px;
+}
+
+.tab-button{
+    background-color: black;
+    color: white;
+
+    padding: 10px;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    width: 100%;
+
+    cursor: pointer;
+
+    transition: 100ms ease-in-out;
+    &:hover{
+        background-color: #272727;
+    }
+}
+
+.container{
+    background-color: #191919;
+    border: 2px solid black;
+    border-radius: 5px;
+}
 
 /*================================================*/
 /*================== SEARCH TAB ==================*/
