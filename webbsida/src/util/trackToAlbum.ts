@@ -10,6 +10,7 @@ export function convertTracksToAlbums(tracks: Track[]): Album[] {
 
         if (!album) {
             album = {
+                id: key,
                 title: track.album,
                 artist: track.artist,
                 genre: track.genre,

@@ -36,6 +36,7 @@ function createTrackPlaylist(album: Album, chosenTrack: Track): TrackPlaylist {
         throw new Error(`No track found with id ${chosenTrack.hashId}`);
     }
     return {
+        albumId: album.id,
         artist: album.artist,
         album: album.title,
         tracks: album.tracks,

@@ -1,5 +1,5 @@
 import type {Album, TrackPlaylist} from "../util/types.ts";
-import {useEffect, useMemo, useRef, useState} from "react";
+import {useEffect, useRef, useState} from "react";
 import {convertTracksToAlbums} from "../util/trackToAlbum.ts";
 import AlbumResult from "./AlbumResult.tsx";
 
@@ -54,12 +54,7 @@ function SearchTab({trackPlaylist, setTrackPlaylist}: SearchTabProps) {
     }
 
     const currentTrackId = trackPlaylist?.tracks[trackPlaylist.currentIndex]?.hashId ?? null;
-    const playingAlbum = useMemo(
-        () => currentTrackId === null
-            ? null
-            : albums.find(a => a.tracks.some(t => t.hashId === currentTrackId)) ?? null,
-        [albums, currentTrackId]
-    );
+    const playingAlbumId = trackPlaylist?.albumId ?? null;
 
     return (
         <div className="search-tab">
@@ -79,9 +74,9 @@ function SearchTab({trackPlaylist, setTrackPlaylist}: SearchTabProps) {
             <div className="results">
                 {results.map(i => albums[i]).map((album:Album) =>
                     <AlbumResult
-                        key={album.artist + album.title}
+                        key={album.id}
                         album={album}
-                        selectedTrackId={album === playingAlbum ? currentTrackId : null}
+                        selectedTrackId={album.id === playingAlbumId ? currentTrackId : null}
                         setTrackPlaylist={setTrackPlaylist}
                     />
                 )}

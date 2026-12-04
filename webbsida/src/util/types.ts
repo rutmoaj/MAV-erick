@@ -1,4 +1,5 @@
 export interface Album {
+    id: string
     title: string
     artist: string
     genre: string
@@ -26,6 +27,7 @@ export interface Track {
 }
 
 export interface TrackPlaylist {
+    albumId: string;
     currentIndex: number;
     album: string;
     artist: string;
