@@ -37,7 +37,7 @@ function LyricsPlayer({
             return {background: "black"};
         }
         return {
-            background: `linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9)), url(${imageSrc}) center / cover no-repeat`
+            background: `linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9)), url(${JSON.stringify(imageSrc)}) center / cover no-repeat`
         }
     }, [imageSrc])
 

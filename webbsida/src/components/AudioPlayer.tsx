@@ -63,7 +63,7 @@ function AudioPlayer({trackPlaylist,nextTrack, prevTrack, randomTrack, disablePl
                 lyricsOn && lyrics &&
                 <LyricsPlayer
                     lyrics={lyrics}
-                    imageSrc={trackPlaylist.tracks.length ? trackPlaylist.tracks[0].coverUrl : "#"}
+                    imageSrc={trackPlaylist.tracks[trackPlaylist.currentIndex]?.coverUrl ?? ""}
                     currentTimeSeconds={currentTime}
                     setCurrentTimeSeconds={changeCurrentTime}
                     disableLyricsOverlay={() => setLyricsOn(false)}
