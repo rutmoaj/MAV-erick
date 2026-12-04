@@ -10,15 +10,7 @@ import shuffleIcon from "../assets/shuffle.svg"
 import stopIcon from "../assets/stop.svg"
 import AudioSeeker from "./AudioSeeker.tsx";
 import {useState} from "react";
-
-function parseTime(time: number): string {
-    const minutes = String(Math.round(Math.floor(time / 60)));
-    const seconds = String(Math.round(time % 60));
-
-    const minutesOut = minutes.length === 2 ? minutes : `0${minutes}`;
-    const secondsOut = seconds.length === 2 ? seconds : `0${seconds}`;
-    return `${minutesOut}:${secondsOut}`;
-}
+import {formatTime} from "../util/formatTime.ts";
 
 type AudioPlayerBarProps = {
     togglePause: () => void;
@@ -63,7 +55,7 @@ function AudioPlayerBar({
 
                 <div className={`audioplayer-bar ${visible ? "" : "hidden"}`}>
                     <div className="top-bar">
-                        <span className="time-indicator">{`${parseTime(currentTime)} / ${parseTime(duration)}`}</span>
+                        <span className="time-indicator">{`${formatTime(currentTime)} / ${formatTime(duration)}`}</span>
 
                         <div className="audioplayer-controls">
                             <SvgIcon iconScale={0.8} onClick={disablePlaylist} label={"stop"} icon={stopIcon}/>
