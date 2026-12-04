@@ -579,3 +579,113 @@ dd {
     padding: 20px;
 }
 
+
+/*================================================*/
+/*========== COMPACT LAPTOP LAYOUT ===============*/
+/*================================================*/
+
+/* The original sizing is tuned for larger displays. Compact it on laptops
+   without changing the existing tablet/mobile breakpoints. */
+@media (max-width: 1800px) {
+    :root {
+        font-size: 14px;
+    }
+
+    #root {
+        width: min(100% - 48px, 1000px);
+    }
+
+    h1 {
+        font-size: 42px;
+        letter-spacing: -1.2px;
+        margin: 24px 0;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    .tabs {
+        padding: 0 28px;
+        gap: 8px;
+        font-size: 23px;
+    }
+
+    .tab-button {
+        padding: 8px;
+        border-top-left-radius: 15px;
+        border-top-right-radius: 15px;
+    }
+
+    .search-tab {
+        padding: 16px;
+        margin-bottom: 80px;
+    }
+
+    .album-box {
+        margin-bottom: 22px;
+    }
+
+    .album-introduction {
+        gap: 14px;
+        padding: 8px 16px;
+    }
+
+    .album-cover {
+        height: 160px;
+    }
+
+    .album-tracks-container {
+        padding: 0 16px;
+        gap: 14px;
+    }
+
+    .track-item {
+        max-width: 420px;
+    }
+
+    dl {
+        gap: 0 18px;
+        margin-top: 16px;
+    }
+
+    .audioplayer-bar-container {
+        max-width: 1100px;
+    }
+
+    .audioplayer-bar-container .hide-audioplayer-bar {
+        font-size: 28px;
+    }
+
+    .audioplayer-bar {
+        padding: 8px;
+    }
+
+    .audioplayer-controls {
+        gap: 12px;
+        margin-bottom: 8px;
+    }
+
+    .icon {
+        width: 1.7rem;
+        height: 1.7rem;
+    }
+
+    .lyrics-player-panel {
+        margin-top: 35px;
+    }
+
+    .lyrics-row {
+        padding: 14px;
+        font-size: clamp(18px, 2.5vw, 29px);
+    }
+
+    .no-timed-lyrics-text p {
+        font-size: clamp(18px, 2.5vw, 29px);
+    }
+
+    .no-timed-lyrics-text pre {
+        font-size: 17px;
+        padding: 14px;
+    }
+}
