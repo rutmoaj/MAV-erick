@@ -6,10 +6,9 @@ import gifIcon from "./assets/gif.svg"
 import SvgIcon from "./components/SvgIcon.tsx";
 import {useState} from "react";
 import {usePlaylist} from "./hooks/usePlaylist.ts";
+import Header from "./components/Header.tsx";
 
 function FrontPage() {
-
-    const [gifsEnabled, setGifsEnabled] = useState(true);
 
     const {
         currentTab,
@@ -41,7 +40,7 @@ function FrontPage() {
     return (
         <>
             <main className="main">
-                <h1>MAVerick</h1>
+                <Header/>
 
                 <div className="tabs">
                     {tabs.map((tab) =>
@@ -56,7 +55,6 @@ function FrontPage() {
                 <div className="container">
                     {resolveTab()}
                 </div>
-                <SvgIcon label={"toggle-gif"} icon={gifIcon} onClick={() => setGifsEnabled(!gifsEnabled)} active={gifsEnabled} iconScale={1}/>
             </main>
             {trackPlaylist &&
                 <AudioPlayer
@@ -68,7 +66,7 @@ function FrontPage() {
                 />
             }
 
-            {gifsEnabled && <ArtistGif artist={trackPlaylist?.artist} />}
+            <ArtistGif artist={trackPlaylist?.artist}/>
         </>
     );
 }
