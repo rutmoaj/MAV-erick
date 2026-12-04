@@ -2,11 +2,9 @@ import {useFrontPage} from "./hooks/useFrontPage.ts";
 import SearchTab from "./components/SearchTab.tsx";
 import AudioPlayer from "./components/AudioPlayer.tsx";
 import {ArtistGif} from "./util/gifMaker.tsx";
-import gifIcon from "./assets/gif.svg"
-import SvgIcon from "./components/SvgIcon.tsx";
-import {useState} from "react";
 import {usePlaylist} from "./hooks/usePlaylist.ts";
 import Header from "./components/Header.tsx";
+import Tabs from "./components/Tabs.tsx";
 
 function FrontPage() {
 
@@ -41,21 +39,17 @@ function FrontPage() {
         <>
             <main className="main">
                 <Header/>
-
-                <div className="tabs">
-                    {tabs.map((tab) =>
-                        <div
-                            key={tab}
-                            className={"no-select tab-button" + (currentTab === tab ? " active" : "")}
-                            onClick={() => setCurrentTab(tab)}
-                        >{tab}</div>
-                    )}
-                </div>
+                <Tabs
+                    tabs={tabs}
+                    currentTab={currentTab}
+                    setCurrentTab={setCurrentTab}
+                />
 
                 <div className="container">
                     {resolveTab()}
                 </div>
             </main>
+
             {trackPlaylist &&
                 <AudioPlayer
                     trackPlaylist={trackPlaylist}
@@ -65,7 +59,6 @@ function FrontPage() {
                     disablePlaylist={disablePlaylist}
                 />
             }
-
             <ArtistGif artist={trackPlaylist?.artist}/>
         </>
     );
