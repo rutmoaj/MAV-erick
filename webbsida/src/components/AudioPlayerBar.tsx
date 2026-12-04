@@ -50,7 +50,7 @@ function AudioPlayerBar({
             <div className="audioplayer-bar-container">
 
                 <div className="hide-audioplayer-bar">
-                    <SvgIcon icon={visible ? downIcon : upIcon} label={"show/hide"} onClick={() => setVisible(!visible)} />
+                    <SvgIcon icon={visible ? downIcon : upIcon} label={visible ? "hide player" : "show player"} onClick={() => setVisible(!visible)} />
                 </div>
 
                 <div className={`audioplayer-bar ${visible ? "" : "hidden"}`}>
@@ -59,10 +59,10 @@ function AudioPlayerBar({
 
                         <div className="audioplayer-controls">
                             <SvgIcon iconScale={0.8} onClick={disablePlaylist} label={"stop"} icon={stopIcon}/>
-                            <SvgIcon onClick={prevTrack} label={"toggle-pause"} icon={previousIcon}/>
-                            <SvgIcon iconScale={1.5} onClick={() => togglePause()} label={"toggle-pause"}
+                            <SvgIcon onClick={prevTrack} label={"previous"} icon={previousIcon}/>
+                            <SvgIcon iconScale={1.5} onClick={() => togglePause()} label={isPlaying ? "pause" : "play"}
                                      icon={isPlaying ? pauseButton : playButton}/>
-                            <SvgIcon onClick={nextTrack} label={"toggle-pause"} icon={nextIcon}/>
+                            <SvgIcon onClick={nextTrack} label={"next"} icon={nextIcon}/>
                             <SvgIcon label={"shuffle"} icon={shuffleIcon} onClick={shuffle.toggleShuffle} active={shuffle.shuffleOn}/>
 
                         </div>
