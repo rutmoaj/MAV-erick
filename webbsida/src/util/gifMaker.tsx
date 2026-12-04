@@ -12,6 +12,8 @@ export function ArtistGif({artist}: { artist: string | undefined }) {
     }
 
     const cleanedArtist = artist
+        .normalize("NFD")
+        .replace(/\p{M}/gu, "") // Motörhead -> motorhead
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, "-");
 
