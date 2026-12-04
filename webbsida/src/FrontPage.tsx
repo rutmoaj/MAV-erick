@@ -31,7 +31,7 @@ function FrontPage() {
                 setTrackPlaylist={setTrackPlaylist}
             />;
         }
-        return <p>Uh oh!</p>
+        return <h1>{currentTab}</h1>
     }
 
 
