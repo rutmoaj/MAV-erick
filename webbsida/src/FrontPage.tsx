@@ -5,6 +5,7 @@ import {ArtistGif} from "./util/gifMaker.tsx";
 import gifIcon from "./assets/gif.svg"
 import SvgIcon from "./components/SvgIcon.tsx";
 import {useState} from "react";
+import {usePlaylist} from "./hooks/usePlaylist.ts";
 
 function FrontPage() {
 
@@ -12,14 +13,18 @@ function FrontPage() {
 
     const {
         currentTab,
-        //setCurrentTab,
+        setCurrentTab,
+        tabs
+    } = useFrontPage();
+
+    const {
         trackPlaylist,
         nextTrack,
         prevTrack,
         randomTrack,
         disablePlaylist,
         setTrackPlaylist
-    } = useFrontPage();
+    } = usePlaylist();
 
 
     function resolveTab() {
@@ -36,14 +41,14 @@ function FrontPage() {
     return (
         <>
             <main className="main">
-
-                <h1>Hello</h1>
-                <SvgIcon label={"toggle-gif"} icon={gifIcon} onClick={() => setGifsEnabled(!gifsEnabled)} active={gifsEnabled} iconScale={2}/>
-                <p>selected track = {trackPlaylist?.tracks[trackPlaylist.currentIndex].title ?? "null"}</p>
-                <div className="container">
-                    {resolveTab()}
+                <h1>MAVerick</h1>
+                <div className="tabs">
 
                 </div>
+                <div className="container">
+                    {resolveTab()}
+                </div>
+                <SvgIcon label={"toggle-gif"} icon={gifIcon} onClick={() => setGifsEnabled(!gifsEnabled)} active={gifsEnabled} iconScale={2}/>
             </main>
             {trackPlaylist &&
                 <AudioPlayer
