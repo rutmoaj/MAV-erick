@@ -259,7 +259,7 @@ dd {
 }
 
 /* when the bar is hidden, only the small "show" toggle remains */
-:root:has(.audioplayer-bar.disabled) {
+:root:has(.audioplayer-bar.hidden) {
     --audioplayer-offset: 45px;
 }
 
