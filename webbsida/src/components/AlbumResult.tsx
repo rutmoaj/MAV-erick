@@ -4,26 +4,38 @@ import SvgIcon from "./SvgIcon.tsx";
 import showIcon from "../assets/down.svg";
 import hideIcon from "../assets/up.svg";
 import fallbackCover from "../assets/fallback-album.png"
+import TrackEntry from "./TrackEntry.tsx";
 
 type AlbumResultProps = {
     album: Album;
     selectedTrackId: string | null;
     setTrackPlaylist: (pl: TrackPlaylist) => void;
+    favorites: string[]
+    addToFavorites: (hashId: string) => void;
 }
 
 function albumIsMultiDisc(album: Album): boolean {
     return album.tracks.some(t => t.discNumber > 1);
 }
 
-function listTracks(album: Album, tracks: Track[], selectedTrackId: string | null, setTrackPlaylist: (pl: TrackPlaylist) => void) {
+function listTracks(
+    album: Album,
+    tracks: Track[],
+    selectedTrackId: string | null,
+    setTrackPlaylist: (pl: TrackPlaylist) => void,
+    favorites: string[],
+    addToFavorites: (hashId: string) => void) {
     return (
         <div className="album-tracks">
             {tracks.map(track =>
-                <p key={track.hashId}
-                   className={`no-select track-item ${track.hashId === selectedTrackId ? "selected" : ""}`}
-                   onClick={() => setTrackPlaylist(createTrackPlaylist(album, track))}>
-                    {track.trackNumber}. {track.title}
-                </p>
+                <TrackEntry
+                    key={track.hashId}
+                    favorited={favorites.some(t => t === track.hashId)}
+                    addToFavorites={addToFavorites}
+                    selected={track.hashId === selectedTrackId}
+                    whenClicked={() => setTrackPlaylist(createTrackPlaylist(album, track))}
+                    track={track}
+                />
             )}
         </div>
     );
@@ -40,12 +52,12 @@ function createTrackPlaylist(album: Album, chosenTrack: Track): TrackPlaylist {
         artist: album.artist,
         album: album.title,
         tracks: album.tracks,
-        currentIndex: chosenTrackIndex
+        currentIndex: chosenTrackIndex,
     }
 
 }
 
-function AlbumResult({album, selectedTrackId, setTrackPlaylist}: AlbumResultProps) {
+function AlbumResult({album, selectedTrackId, setTrackPlaylist, favorites, addToFavorites}: AlbumResultProps) {
 
     const [cover, setCover] = useState(album.coverThumbnailUrl ?? fallbackCover);
     const [tracksOpen, setTracksOpen] = useState(false);
@@ -73,11 +85,11 @@ function AlbumResult({album, selectedTrackId, setTrackPlaylist}: AlbumResultProp
             return Object.entries(tracksByDisc).map(([trackNumber, tracks]) =>
                 <div key={trackNumber} className="multi-disc-track-panel">
                     <p style={{fontStyle: "italic"}}>Disc {trackNumber}</p>
-                    {listTracks(album, tracks, selectedTrackId, setTrackPlaylist)}
+                    {listTracks(album, tracks, selectedTrackId, setTrackPlaylist, favorites, addToFavorites)}
                 </div>
             );
         }
-        return listTracks(album, album.tracks, selectedTrackId, setTrackPlaylist);
+        return listTracks(album, album.tracks, selectedTrackId, setTrackPlaylist, favorites, addToFavorites);
     }
 
 

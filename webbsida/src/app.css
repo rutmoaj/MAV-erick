@@ -248,6 +248,11 @@ p {
     }
 }
 
+.track-container{
+    display: flex;
+    gap: 5px;
+}
+
 .track-item{
     width: fit-content;
     max-width: 500px;
@@ -260,6 +265,16 @@ p {
 
     &:active{
         transform: scale(0.95);
+    }
+}
+
+
+
+.not-favorited{
+    opacity: 0.1;
+    transition: 100ms ease-in-out;
+    &:hover{
+        opacity: 0.5;
     }
 }
 
@@ -461,8 +476,6 @@ dd {
 .icon {
     display: inline-block;
     flex-shrink: 0;
-    width: 2rem;
-    height: 2rem;
     background-color: white;
 
     -webkit-mask-repeat: no-repeat;

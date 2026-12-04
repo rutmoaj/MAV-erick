@@ -2,6 +2,7 @@ import type {Album, TrackPlaylist} from "../util/types.ts";
 import {useEffect, useRef, useState} from "react";
 import {convertTracksToAlbums} from "../util/trackToAlbum.ts";
 import AlbumResult from "./AlbumResult.tsx";
+import {useFavorites} from "../hooks/useFavorites.ts";
 
 type SearchTabProps = {
     trackPlaylist: TrackPlaylist | null;
@@ -13,6 +14,11 @@ function SearchTab({trackPlaylist, setTrackPlaylist}: SearchTabProps) {
     const [albums, setAlbums] = useState<Album[]>([]);
     const [results, setResults] = useState<number[]>([]);
     const inputRef = useRef<HTMLInputElement>(null);
+
+    const {
+        favorites,
+        toggleFavorite
+    } = useFavorites();
 
     useEffect(() => {
         fetch("http://localhost:9000/metadata")
@@ -28,7 +34,7 @@ function SearchTab({trackPlaylist, setTrackPlaylist}: SearchTabProps) {
     }, [])
 
     useEffect(() => {
-        setResults(Array.from({ length: albums.length }, (_, i) => i))
+        setResults(Array.from({length: albums.length}, (_, i) => i))
     }, [albums]);
 
     function handleSearch(e: any) {
@@ -58,8 +64,7 @@ function SearchTab({trackPlaylist, setTrackPlaylist}: SearchTabProps) {
 
     return (
         <div className="search-tab">
-            <h1>{albums.length} Albums!</h1>
-
+            <h1>Search</h1>
             <form onSubmit={e => handleSearch(e)}>
                 <input
                     ref={inputRef}
@@ -72,12 +77,14 @@ function SearchTab({trackPlaylist, setTrackPlaylist}: SearchTabProps) {
             </form>
 
             <div className="results">
-                {results.map(i => albums[i]).map((album:Album) =>
+                {results.map(i => albums[i]).map((album: Album) =>
                     <AlbumResult
                         key={album.id}
                         album={album}
                         selectedTrackId={album.id === playingAlbumId ? currentTrackId : null}
                         setTrackPlaylist={setTrackPlaylist}
+                        favorites={favorites}
+                        addToFavorites={toggleFavorite}
                     />
                 )}
             </div>
