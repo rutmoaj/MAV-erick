@@ -1,6 +1,6 @@
 import {type CSSProperties, useState} from "react";
 
-const DEFAULT_STYLE: CSSProperties = {bottom: 0, right: "50px", height: "500px"};
+const DEFAULT_STYLE: CSSProperties = {bottom: 0, right: "10px", height: "300px"};
 
 const STYLE_OVERRIDES: Record<string, CSSProperties> = {
     "johnny-cash": {left: 0, right: "auto"},

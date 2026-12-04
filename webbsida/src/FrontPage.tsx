@@ -47,7 +47,7 @@ function FrontPage() {
                     {tabs.map((tab) =>
                         <div
                             key={tab}
-                            className="no-select tab-button"
+                            className={"no-select tab-button" + (currentTab === tab ? " active" : "")}
                             onClick={() => setCurrentTab(tab)}
                         >{tab}</div>
                     )}

@@ -117,6 +117,9 @@ p {
     &:hover{
         background-color: #272727;
     }
+    &.active{
+        background-color: #473c3c;
+    }
 }
 
 .container{
@@ -299,7 +302,6 @@ dd {
 .audioplayer-bar-overlay {
     position: fixed;
     z-index: 200;
-
     width: 100%;
     bottom: 0;
     left: 0;
@@ -316,8 +318,8 @@ dd {
     margin: auto;
     height: 100%;
     width: 100%;
-    max-width: 1400px;
-
+    min-width: 500px;
+    max-width: 50vw;
 
     .hide-audioplayer-bar{
         width: 95%;
@@ -647,10 +649,6 @@ dd {
     dl {
         gap: 0 18px;
         margin-top: 16px;
-    }
-
-    .audioplayer-bar-container {
-        max-width: 1100px;
     }
 
     .audioplayer-bar-container .hide-audioplayer-bar {
