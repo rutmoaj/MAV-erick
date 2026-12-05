@@ -11,6 +11,7 @@ import {useError} from "./hooks/useError.ts";
 import ErrorPopUp from "./components/ErrorPopUp.tsx";
 import AccountBox from "./components/AccountBox.tsx";
 import FavoritesTab from "./tabs/FavoritesTab.tsx";
+import AboutTab from "./tabs/AboutTab.tsx";
 
 
 function FrontPage() {
@@ -48,6 +49,8 @@ function FrontPage() {
                 trackPlaylist={trackPlaylist}
                 setTrackPlaylist={setTrackPlaylist}
             />
+        } else if (currentTab === "About") {
+            return <AboutTab/>
         }
         return <h1>{currentTab}</h1>
     }

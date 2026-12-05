@@ -43,6 +43,10 @@
     box-sizing: border-box;
 }
 
+button{
+    cursor: pointer;
+}
+
 body {
     margin: 0;
 }
@@ -140,6 +144,10 @@ p {
 /*================== HEADER STYLE ================*/
 /*================================================*/
 
+main{
+    margin-bottom: 130px;
+}
+
 .header {
     margin-bottom: 20px;
 }
@@ -190,6 +198,32 @@ p {
 }
 
 .sub-box {
+    overflow: hidden;
+    min-height: 0;
+}
+
+.sub-box-wrapper {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;          /* keeps hidden inputs out of tab order */
+    pointer-events: none;
+    transition: grid-template-rows 300ms ease-in-out,
+    opacity 300ms ease-in-out,
+    visibility 0s linear 300ms;  /* delay hiding until the close finishes */
+
+    &.open {
+        grid-template-rows: 1fr;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition: grid-template-rows 300ms ease-in-out,
+        opacity 300ms ease-in-out,
+        visibility 0s;
+    }
+}
+
+.sub-box-content {
     color: #cacaca;
     width: 100%;
     max-width: 400px;
@@ -498,6 +532,7 @@ dd {
     width: 100%;
     bottom: 0;
     left: 0;
+    pointer-events: none; /* clicks fall through the empty areas */
 }
 
 .overlay-gif {
@@ -519,6 +554,11 @@ dd {
         margin: auto;
         text-align: left;
         font-size: 35px;
+        pointer-events: none; /* the row itself doesn't block clicks */
+
+        .icon {
+            pointer-events: auto; /* only the icon is clickable */
+        }
     }
 }
 
@@ -529,7 +569,7 @@ dd {
     flex-direction: column;
     padding: 10px;
     box-sizing: border-box;
-
+    pointer-events: auto; /* the visible bar is clickable again */
 
     background: linear-gradient(135deg, #232323, #121212);
     border-top: 2px solid #3e3e3e;
@@ -813,7 +853,6 @@ dd {
 
     .search-tab {
         padding: 16px;
-        margin-bottom: 80px;
     }
 
     .album-box {
