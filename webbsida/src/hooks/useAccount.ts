@@ -1,5 +1,3 @@
-import notLoggedInAvatar from "../assets/not-logged-in.png";
-import noAvatarAvatar from "../assets/avatar.jpg";
 import {useEffect, useState} from "react";
 import {fetchUser, loginToServer, logoutFromServer, registerUser} from "../api/userServiceApi.ts";
 
