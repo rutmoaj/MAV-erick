@@ -1,7 +1,7 @@
 import notLoggedInAvatar from "../assets/not-logged-in.png";
 import noAvatarAvatar from "../assets/avatar.jpg";
 import {useEffect, useState} from "react";
-import {fetchUser, logoutFromServer} from "../api/userServiceApi.ts";
+import {fetchUser, loginToServer, logoutFromServer, registerUser} from "../api/userServiceApi.ts";
 
 export interface UserInfo {
     username: string;
@@ -12,17 +12,18 @@ export interface UserInfo {
 export type AccountState = {
     userInfo: UserInfo | null;
     sessionId: string | null
-    login: (sessionId: string) => void
+    login: (username: string, password: string) => void,
+    register: (username: string, name: string, password: string) => void,
     logout: () => void
 }
 
-export function useAccount(reportError: (e:string) => void): AccountState{
+export function useAccount(reportError: (e: string) => void): AccountState {
 
     const [sessionId, setSessionId] = useState<string | null>(sessionStorage.getItem("maverick-sessionId"));
     const [userInfo, setUserInfo] = useState<UserInfo | null>(null);
 
     useEffect(() => {
-        if (!sessionId){
+        if (!sessionId) {
             setUserInfo(null);
             return;
         }
@@ -51,7 +52,7 @@ export function useAccount(reportError: (e:string) => void): AccountState{
     }, [sessionId]);
 
     function logout() {
-        if(!sessionId){
+        if (!sessionId) {
             return;
         }
         sessionStorage.removeItem("maverick-sessionId");
@@ -60,8 +61,18 @@ export function useAccount(reportError: (e:string) => void): AccountState{
         setSessionId(null);
     }
 
-    function login(sessionId: string){
-        setSessionId(sessionId);
+    function login(userName: string, password: string) {
+        loginToServer(userName, password)
+            .then(newSessionId =>
+                setSessionId(newSessionId))
+            .catch(e => reportError(e.message))
+    }
+
+    function register(username: string, name: string, password: string) {
+        registerUser(username, name, password)
+            .then(newSessionId =>
+                setSessionId(newSessionId))
+            .catch(e => reportError(e.message))
     }
 
 
@@ -69,6 +80,7 @@ export function useAccount(reportError: (e:string) => void): AccountState{
         userInfo,
         login,
         logout,
+        register,
         sessionId,
     }
 }

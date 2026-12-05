@@ -162,14 +162,17 @@ p {
     text-shadow: 0 0 10px #d10000;
 }
 
-.account-box {
+.account-box{
+    width: 50%;
     margin: auto;
     border: 2px solid rgb(255 255 255 / 0.1);
     background-color: rgb(255 0 0 / 0.1);
-    display: flex;
     border-radius: 20px;
+}
+
+.main-box {
+    display: flex;
     gap: 10px;
-    width: 50%;
 }
 
 .account-info {
@@ -184,6 +187,80 @@ p {
     height: 100px;
     border-top-left-radius: 20px;
     border-bottom-left-radius: 20px;
+}
+
+.sub-box {
+    color: #cacaca;
+    width: 100%;
+    max-width: 400px;
+    margin: 60px auto;
+    padding: 32px;
+    box-sizing: border-box;
+
+    background: linear-gradient(#1c1c1c, #151515);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.login-register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.login-register-form h2 {
+    margin: 0 0 8px;
+    text-align: center;
+    font-size: 26px;
+}
+
+.login-register-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.login-register-form input[type="text"],
+.login-register-form input[type="password"] {
+    background-color: black;
+    padding: 12px 14px;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.submit-button {
+    padding: 12px;
+    border: none;
+    border-radius: 50%;
+    background: #165e00;
+    font-size: 16px;
+    font-style: italic;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+}
+
+.submit-button:hover {
+    box-shadow: 0 4px 25px rgb(9 126 11);
+}
+
+.submit-button:active {
+    transform: scale(0.95);
+}
+
+.form-error {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 50%;
+    box-shadow: 0 4px 30px 10px rgb(255 0 0);
+    background: #000000;
+    color: #ffffff;
+    font-size: 14px;
 }
 
 /*================================================*/
