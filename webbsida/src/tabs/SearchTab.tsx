@@ -1,7 +1,7 @@
 import type {Album, TrackPlaylist} from "../util/types.ts";
 import {useEffect, useRef, useState} from "react";
 import {convertTracksToAlbums} from "../util/trackToAlbum.ts";
-import AlbumResult from "./AlbumResult.tsx";
+import AlbumResult from "../components/AlbumResult.tsx";
 import type {FavoritesState} from "../hooks/useFavorites.ts";
 
 

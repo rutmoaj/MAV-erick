@@ -1,5 +1,5 @@
 import {useFrontPage} from "./hooks/useFrontPage.ts";
-import SearchTab from "./components/SearchTab.tsx";
+import SearchTab from "./tabs/SearchTab.tsx";
 import AudioPlayer from "./components/AudioPlayer.tsx";
 import {ArtistGif} from "./util/gifMaker.tsx";
 import {usePlaylist} from "./hooks/usePlaylist.ts";
@@ -10,7 +10,7 @@ import {useFavorites} from "./hooks/useFavorites.ts";
 import {useError} from "./hooks/useError.ts";
 import ErrorPopUp from "./components/ErrorPopUp.tsx";
 import AccountBox from "./components/AccountBox.tsx";
-
+import FavoritesTab from "./tabs/FavoritesTab.tsx";
 
 
 function FrontPage() {
@@ -34,7 +34,6 @@ function FrontPage() {
     } = usePlaylist();
 
 
-
     function resolveTab() {
         if (currentTab === "Search") {
             return <SearchTab
@@ -42,6 +41,13 @@ function FrontPage() {
                 setTrackPlaylist={setTrackPlaylist}
                 favorites={favorites}
             />;
+        } else if (currentTab === "Your Favorites") {
+            return <FavoritesTab
+                account={account}
+                reportError={reportError}
+                trackPlaylist={trackPlaylist}
+                setTrackPlaylist={setTrackPlaylist}
+            />
         }
         return <h1>{currentTab}</h1>
     }
