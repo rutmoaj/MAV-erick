@@ -5,13 +5,13 @@ import showIcon from "../assets/down.svg";
 import hideIcon from "../assets/up.svg";
 import fallbackCover from "../assets/fallback-album.png"
 import TrackEntry from "./TrackEntry.tsx";
+import type {FavoritesState} from "../hooks/useFavorites.ts";
 
 type AlbumResultProps = {
     album: Album;
     selectedTrackId: string | null;
     setTrackPlaylist: (pl: TrackPlaylist) => void;
-    favorites: string[]
-    addToFavorites: (hashId: string) => void;
+    favorites: FavoritesState
 }
 
 function albumIsMultiDisc(album: Album): boolean {
@@ -23,15 +23,14 @@ function listTracks(
     tracks: Track[],
     selectedTrackId: string | null,
     setTrackPlaylist: (pl: TrackPlaylist) => void,
-    favorites: string[],
-    addToFavorites: (hashId: string) => void) {
+    favorites:FavoritesState) {
     return (
         <div className="album-tracks">
             {tracks.map(track =>
                 <TrackEntry
                     key={track.hashId}
-                    favorited={favorites.some(t => t === track.hashId)}
-                    addToFavorites={addToFavorites}
+                    favorited={favorites.favorites.some(t => t === track.hashId)}
+                    addToFavorites={favorites.toggleFavorite}
                     selected={track.hashId === selectedTrackId}
                     whenClicked={() => setTrackPlaylist(createTrackPlaylist(album, track))}
                     track={track}
@@ -57,7 +56,7 @@ function createTrackPlaylist(album: Album, chosenTrack: Track): TrackPlaylist {
 
 }
 
-function AlbumResult({album, selectedTrackId, setTrackPlaylist, favorites, addToFavorites}: AlbumResultProps) {
+function AlbumResult({album, selectedTrackId, setTrackPlaylist, favorites}: AlbumResultProps) {
 
     const [cover, setCover] = useState(album.coverThumbnailUrl ?? fallbackCover);
     const [tracksOpen, setTracksOpen] = useState(false);
@@ -85,11 +84,11 @@ function AlbumResult({album, selectedTrackId, setTrackPlaylist, favorites, addTo
             return Object.entries(tracksByDisc).map(([trackNumber, tracks]) =>
                 <div key={trackNumber} className="multi-disc-track-panel">
                     <p style={{fontStyle: "italic"}}>Disc {trackNumber}</p>
-                    {listTracks(album, tracks, selectedTrackId, setTrackPlaylist, favorites, addToFavorites)}
+                    {listTracks(album, tracks, selectedTrackId, setTrackPlaylist, favorites)}
                 </div>
             );
         }
-        return listTracks(album, album.tracks, selectedTrackId, setTrackPlaylist, favorites, addToFavorites);
+        return listTracks(album, album.tracks, selectedTrackId, setTrackPlaylist, favorites);
     }
 
 

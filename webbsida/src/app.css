@@ -94,31 +94,75 @@ p {
 }
 
 /*================================================*/
-/*================== HEADER STYLE=================*/
+/*================== ERROR STYLE =================*/
 /*================================================*/
 
-.header{
+.error-pop-up {
+    padding: 20px;
+    background: rgb(76 2 0 / 0.53);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    border: 3px solid rgb(255 0 0 / 0.34);
+    position: fixed;
+    z-index: 9999;
+    top: 50px;
+    left: 10vw;
+    width: 300px;
+    min-height: 100px;
+    text-align: center;
+    color: white;
+
+
+    animation: error-appear 300ms ease-in-out;
+    transition: 300ms ease-in-out;
+
+    &.error-dissolving {
+        transform: translateY(-10px);
+        opacity: 0;
+    }
+}
+
+@keyframes error-appear {
+    from {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.error-pop-up img {
+    height: 80px;
+}
+/*================================================*/
+/*================== HEADER STYLE ================*/
+/*================================================*/
+
+.header {
     margin-bottom: 20px;
 }
 
-.header-title{
+.header-title {
     display: flex;
     justify-content: center;
     gap: 10px;
     align-items: center;
+
     img {
         width: 70px;
     }
 }
 
-.website-title{
+.website-title {
     font-size: 70px;
     color: #040000;
     font-style: italic;
     text-shadow: 0 0 10px #d10000;
 }
 
-.account-box{
+.account-box {
     margin: auto;
     border: 2px solid rgb(255 255 255 / 0.1);
     background-color: rgb(255 0 0 / 0.1);
@@ -128,14 +172,15 @@ p {
     width: 50%;
 }
 
-.account-info{
+.account-info {
     text-align: left;
-    p{
+
+    p {
         margin-bottom: 10px;
     }
 }
 
-.avatar-image{
+.avatar-image {
     height: 100px;
     border-top-left-radius: 20px;
     border-bottom-left-radius: 20px;
@@ -145,7 +190,7 @@ p {
 /*================== TABS STYLE ==================*/
 /*================================================*/
 
-.tabs{
+.tabs {
     padding: 0 40px;
     display: flex;
     gap: 10px;
@@ -153,7 +198,7 @@ p {
     font-size: 30px;
 }
 
-.tab-button{
+.tab-button {
     background-color: black;
     color: white;
 
@@ -165,15 +210,17 @@ p {
     cursor: pointer;
 
     transition: 100ms ease-in-out;
-    &:hover{
+
+    &:hover {
         background-color: #272727;
     }
-    &.active{
+
+    &.active {
         background-color: #473c3c;
     }
 }
 
-.container{
+.container {
     background-color: #191919;
     border: 2px solid black;
     border-radius: 5px;
@@ -182,12 +229,12 @@ p {
 /*================================================*/
 /*================== SEARCH TAB ==================*/
 /*================================================*/
-.search-tab{
+.search-tab {
     padding: 20px;
     margin-bottom: 100px;
 }
 
-.album-box{
+.album-box {
     text-align: left;
     margin-bottom: 30px;
     box-shadow: 0 4px 16px rgb(0 0 0 / .25);
@@ -195,7 +242,7 @@ p {
     contain-intrinsic-size: auto 180px;
 }
 
-.album-introduction{
+.album-introduction {
     background: linear-gradient(135deg, #23242d, #1b1c24);
     border-top-right-radius: 20px;
     border-top-left-radius: 20px;
@@ -204,14 +251,15 @@ p {
     align-items: center;
     gap: 20px;
 }
-.album-cover{
+
+.album-cover {
     border: 1px solid rgb(0 0 0 / 0);
     height: 200px;
     box-shadow: 0 4px 16px rgb(0 0 0 / .25);
     cursor: pointer;
 }
 
-.hide-icon-and-album-tracks-container{
+.hide-icon-and-album-tracks-container {
     background-color: #262632;
     border-bottom-left-radius: 20px;
     border-bottom-right-radius: 20px;
@@ -229,7 +277,8 @@ p {
     overflow: hidden;
 
     transition: max-height 300ms ease-in-out, opacity 200ms ease-in-out;
-    &.hidden{
+
+    &.hidden {
         max-height: 0;
         opacity: 0;
         pointer-events: none;
@@ -248,32 +297,33 @@ p {
     }
 }
 
-.track-container{
+.track-container {
     display: flex;
     gap: 5px;
 }
 
-.track-item{
+.track-item {
     width: fit-content;
     max-width: 500px;
     cursor: pointer;
     transition: 50ms ease;
-    &.selected{
+
+    &.selected {
         color: #35e835;
         text-shadow: 0 0 6px rgb(53 232 53 / .35);
     }
 
-    &:active{
+    &:active {
         transform: scale(0.95);
     }
 }
 
 
-
-.not-favorited{
+.not-favorited {
     opacity: 0.1;
     transition: 100ms ease-in-out;
-    &:hover{
+
+    &:hover {
         opacity: 0.5;
     }
 }
@@ -373,7 +423,7 @@ dd {
     left: 0;
 }
 
-.overlay-gif{
+.overlay-gif {
     position: fixed;
     z-index: 50;
     filter: drop-shadow(15px 15px 15px rgb(0 0 0 / 0.6));
@@ -387,7 +437,7 @@ dd {
     min-width: 500px;
     max-width: 50vw;
 
-    .hide-audioplayer-bar{
+    .hide-audioplayer-bar {
         width: 95%;
         margin: auto;
         text-align: left;
@@ -419,7 +469,7 @@ dd {
     border-width 300ms ease-in-out,
     opacity 300ms ease-in-out;
 
-    &.hidden{
+    &.hidden {
         height: 0;
         padding-block: 0;
         border-width: 0;
@@ -429,14 +479,14 @@ dd {
 }
 
 
-
-.top-bar{
+.top-bar {
     width: 90%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     position: relative;
-    *{
+
+    * {
         align-self: flex-end;
     }
 
@@ -451,7 +501,7 @@ dd {
     transform: translateX(-50%);
 }
 
-.audio-seeker{
+.audio-seeker {
     display: flex;
     flex-direction: column;
     text-align: left;
@@ -459,7 +509,7 @@ dd {
 
 }
 
-.audio-seeker-range{
+.audio-seeker-range {
     width: 100%;
     cursor: pointer;
 }
@@ -467,6 +517,7 @@ dd {
 .icon.clickable {
     transition: 100ms ease-in-out;
     cursor: pointer;
+
     &:active {
         transform: scale(0.9);
     }
@@ -485,12 +536,12 @@ dd {
     mask-position: center;
     mask-size: contain;
 
-    &.active{
+    &.active {
         background-color: #35e835;
     }
 }
 
-.icon-selected{
+.icon-selected {
     background-color: #1f2028;
     border-radius: 50%;
 }
@@ -627,8 +678,8 @@ dd {
 
 .no-timed-lyrics-text p,
 .no-timed-lyrics-text pre {
-    margin: auto;       /* centers both ways, safely */
-    flex-shrink: 0;     /* overflow and scroll rather than squash */
+    margin: auto; /* centers both ways, safely */
+    flex-shrink: 0; /* overflow and scroll rather than squash */
     max-width: 100%;
     box-sizing: border-box;
 }

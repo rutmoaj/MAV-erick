@@ -5,8 +5,18 @@ import {ArtistGif} from "./util/gifMaker.tsx";
 import {usePlaylist} from "./hooks/usePlaylist.ts";
 import Header from "./components/Header.tsx";
 import Tabs from "./components/Tabs.tsx";
+import {useAccount} from "./hooks/useAccount.ts";
+import {useFavorites} from "./hooks/useFavorites.ts";
+import {useError} from "./hooks/useError.ts";
+import ErrorPopUp from "./components/ErrorPopUp.tsx";
+import AccountBox from "./components/AccountBox.tsx";
+
+
 
 function FrontPage() {
+    const {error, reportError} = useError();
+    const account = useAccount(reportError);
+    const favorites = useFavorites(account.sessionId, reportError);
 
     const {
         currentTab,
@@ -24,21 +34,24 @@ function FrontPage() {
     } = usePlaylist();
 
 
+
     function resolveTab() {
         if (currentTab === "Search") {
             return <SearchTab
                 trackPlaylist={trackPlaylist}
                 setTrackPlaylist={setTrackPlaylist}
+                favorites={favorites}
             />;
         }
         return <h1>{currentTab}</h1>
     }
 
-
     return (
         <>
             <main className="main">
-                <Header/>
+                <Header
+                    accountBox={<AccountBox account={account}/>}
+                />
                 <Tabs
                     tabs={tabs}
                     currentTab={currentTab}
@@ -60,6 +73,7 @@ function FrontPage() {
                 />
             }
             <ArtistGif artist={trackPlaylist?.artist}/>
+            {error && <ErrorPopUp key={error.count} error={error}/>}
         </>
     );
 }

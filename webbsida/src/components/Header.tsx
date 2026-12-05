@@ -1,9 +1,8 @@
 import fire from "../assets/fire.gif"
-import fallbackAvatar from "../assets/avatar.jpg"
+import type {ReactNode} from "react";
 
-const fallbackUser = "Mr. Cool";
 
-function Header() {
+function Header({accountBox}:{accountBox: ReactNode}) {
 
 
     return (
@@ -13,14 +12,7 @@ function Header() {
                 <h1 className="website-title">MAVerick</h1>
                 <img className="flip-horizontal" alt="fire" src={fire}/>
             </div>
-            <div className="account-box">
-                <img className="avatar-image" src={fallbackAvatar}/>
-                <div className="account-info">
-                    <p>You are logged in as {fallbackUser}</p>
-                    <button>Log out</button>
-                </div>
-
-            </div>
+            <>{accountBox}</>
         </div>
 
     );

@@ -1,11 +1,20 @@
 import {useState} from "react";
 import {addTrackToFavorites, removeTrackFromFavorites} from "../api/userServiceApi.ts";
 
-export function useFavorites(sessionId: string) {
+export type FavoritesState = {
+    favorites: string[]
+    toggleFavorite: (trackToToggle: string) => void
+}
+
+export function useFavorites(sessionId: string | null, reportError: (e:string) => void):FavoritesState {
 
     const [favorites, setFavorites] = useState<string[]>([]);
 
     function toggleFavorite(trackToToggle: string): void {
+        if(!sessionId){
+            reportError("You are not logged in.");
+            return;
+        }
         if (favorites.includes(trackToToggle)) {
             removeFavorite(trackToToggle);
             return;
@@ -14,25 +23,21 @@ export function useFavorites(sessionId: string) {
     }
 
     function addFavorite(trackToAdd: string): void {
+        if(!sessionId) {
+            return;
+        }
         addTrackToFavorites(trackToAdd, sessionId)
-            .then(success => {
-                if (success) {
-                    setFavorites(prev => prev.concat(trackToAdd));
-                } else {
-                    console.error("Unable to add track to favorites");
-                }
-            })
+            .then(() => setFavorites(prev => prev.concat(trackToAdd)))
+            .catch(error => console.error("Unable to add track to favorites: " + error));
     }
 
     function removeFavorite(trackToRemove: string): void {
+        if(!sessionId) {
+            return;
+        }
         removeTrackFromFavorites(trackToRemove, sessionId)
-            .then(success => {
-                if (success) {
-                    setFavorites(prev => prev.filter(p => p !== trackToRemove));
-                } else {
-                    console.error("Unable to remove track from favorites");
-                }
-            })
+            .then(() => setFavorites(prev => prev.filter(p => p !== trackToRemove)))
+            .catch(error => console.error("Unable to remove track from favorites: " + error));
     }
 
     return {

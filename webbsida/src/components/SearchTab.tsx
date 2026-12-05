@@ -2,23 +2,21 @@ import type {Album, TrackPlaylist} from "../util/types.ts";
 import {useEffect, useRef, useState} from "react";
 import {convertTracksToAlbums} from "../util/trackToAlbum.ts";
 import AlbumResult from "./AlbumResult.tsx";
-import {useFavorites} from "../hooks/useFavorites.ts";
+import type {FavoritesState} from "../hooks/useFavorites.ts";
+
 
 type SearchTabProps = {
     trackPlaylist: TrackPlaylist | null;
     setTrackPlaylist: (pl: TrackPlaylist) => void;
+    favorites: FavoritesState;
 }
 
-function SearchTab({trackPlaylist, setTrackPlaylist}: SearchTabProps) {
+function SearchTab({trackPlaylist, setTrackPlaylist, favorites}: SearchTabProps) {
 
     const [albums, setAlbums] = useState<Album[]>([]);
     const [results, setResults] = useState<number[]>([]);
     const inputRef = useRef<HTMLInputElement>(null);
 
-    const {
-        favorites,
-        toggleFavorite
-    } = useFavorites();
 
     useEffect(() => {
         fetch("http://localhost:9000/metadata")
@@ -84,7 +82,6 @@ function SearchTab({trackPlaylist, setTrackPlaylist}: SearchTabProps) {
                         selectedTrackId={album.id === playingAlbumId ? currentTrackId : null}
                         setTrackPlaylist={setTrackPlaylist}
                         favorites={favorites}
-                        addToFavorites={toggleFavorite}
                     />
                 )}
             </div>
