@@ -14,7 +14,14 @@ services:
 
   # PORT 9001: Lägg metadata-provider här!
 
-  # PORT 9002: Lägg user-service här!
+  userservice:
+    build:
+      context: ./userservice
+      dockerfile: Dockerfile
+    container_name: userservice
+    ports:
+      - "9002:9002"
+    restart: "no"
 
   webbsida:
     build:

@@ -11,16 +11,16 @@ import se.yrgo.UserService.domain.User;
 @Component
 public class SessionManager {
 
-    private final Map<String, User> sessions = new ConcurrentHashMap<>();
+    private final Map<String, Long> sessions = new ConcurrentHashMap<>();
 
     public String createSession(User user) {
         String sessionId = UUID.randomUUID().toString();
-        sessions.put(sessionId, user);
+        sessions.put(sessionId, user.getId());
         return sessionId;
     }
 
-    public User getUser(String sessionId) {
-        return sessions.get(sessionId);
+    public Long getUserId(String sessionId) {
+        return sessionId == null ? null : sessions.get(sessionId);
     }
 
     public void invalidateSession(String sessionId) {

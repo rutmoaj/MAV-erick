@@ -6,6 +6,7 @@ import java.util.Set;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -28,6 +29,7 @@ import se.yrgo.UserService.dto.SessionIdDto;
 import se.yrgo.UserService.dto.UserDto;
 import se.yrgo.UserService.security.SessionManager;
 
+// @CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("/user")
 public class UserController {
@@ -43,7 +45,11 @@ public class UserController {
 
     @PostMapping("/register")
     public ResponseEntity<SessionIdDto> register(@Valid @RequestBody RegisterRequest req) {
-        if (data.existsByUsername(req.username())) {
+        System.out.println("/REGISTER POST");
+
+        User preExistingUser = data.findByUsername(req.username()).orElse(null);
+
+        if (preExistingUser != null) {
             return ResponseEntity.status(HttpStatus.CONFLICT).build();
         }
 
@@ -58,6 +64,8 @@ public class UserController {
 
     @PostMapping("/login")
     public ResponseEntity<SessionIdDto> login(@Valid @RequestBody LoginRequest req){
+        System.out.println("login POST");
+
         User user = data.findByUsername(req.username()).orElse(null);
         
         if (user == null || !user.getPassword().equals(req.password())) {
@@ -76,18 +84,17 @@ public class UserController {
         return ResponseEntity.ok().build();
     }
 
-    // @GetMapping("/me")
-    // public ResponseEntity<UserDto> me(@RequestAttribute("userId") Long userId) {
-    // return data.findById(userId)
-    // .map(u -> ResponseEn tity.ok(UserDto.createUserDto(u)))
-    // .orElse(ResponseEntity.status(HttpStatus.UNAUTHORIZED).build());
-    // //unauthorized exception kasta
-    // }
-
     @GetMapping("/me")
-    public ResponseEntity<?> getCurrentUser(
-            @RequestHeader("sessionId") String sessionId) {
-        User user = sessionManager.getUser(sessionId);
+    public ResponseEntity<?> getCurrentUser(@RequestHeader("sessionId") String sessionId) {
+        
+        System.out.println("/me GET");
+        Long userId = sessionManager.getUserId(sessionId);
+         if (userId == null) {
+            return ResponseEntity.status(401)
+                    .body(Map.of("message", "Invalid session"));
+        }
+
+        User user = data.findById(userId).orElse(null);
 
         if (user == null) {
             return ResponseEntity.status(401)
