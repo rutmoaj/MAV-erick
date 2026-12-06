@@ -6,7 +6,7 @@ import java.util.Set;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -19,7 +19,6 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotBlank;
 import se.yrgo.UserService.data.UserRepository;
 import se.yrgo.UserService.domain.User;
 import se.yrgo.UserService.dto.ChangePasswordRequest;
@@ -104,35 +103,65 @@ public class UserController {
         return ResponseEntity.ok(UserDto.createUserDto(user));
     }
 
-    @PutMapping("/change-password")
-    public ResponseEntity<UserDto> changePassword(
-            @RequestAttribute("userId") Long userId,
-            @Valid @RequestBody ChangePasswordRequest req) {
+    // @PutMapping("/change-password")
+    // public ResponseEntity<UserDto> changePassword(
+    //         @RequestAttribute("userId") Long userId,
+    //         @Valid @RequestBody ChangePasswordRequest req) {
 
-        User user = data.findById(userId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
+    //     User user = data.findById(userId)
+    //             .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
 
-        user.setPassword(encoder.encode(req.newPassword()));
-        data.save(user);
+    //     user.setPassword(encoder.encode(req.newPassword()));
+    //     data.save(user);
 
-        return ResponseEntity.noContent().build();
-    }
+    //     return ResponseEntity.noContent().build();
+    // }
 
     @GetMapping("/favourite-songs")
-    public ResponseEntity<Set<String>> showFavouriteSongs(@RequestAttribute("userId") Long userId) {
+    public ResponseEntity<?> showFavouriteSongs(@RequestHeader("sessionId") String sessionId) {
+        
+        Long userId = sessionManager.getUserId(sessionId);
+        if (userId == null) {
+            return ResponseEntity.status(401)
+            .body(Map.of("message", "Invalid session"));
+        }
+
         User user = data.findById(userId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
 
         return ResponseEntity.ok(user.getFavouriteSongs());
     }
 
-    @PostMapping("/favourite-songs/{songId}")
-    public ResponseEntity<UserDto> addFavouriteSong(@RequestAttribute("userId") Long userId,
-            @PathVariable String songId) {
+    @PutMapping("/favourite-songs/{songId}")
+    public ResponseEntity<?> addFavouriteSong(@RequestHeader("sessionId") String sessionId, @PathVariable String songId) {
+         Long userId = sessionManager.getUserId(sessionId);
+        if (userId == null) {
+            return ResponseEntity.status(401)
+            .body(Map.of("message", "Invalid session"));
+        }
+        
         User user = data.findById(userId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
 
         user.getFavouriteSongs().add(songId);
+
+        data.save(user);
+
+        return ResponseEntity.ok(UserDto.createUserDto(user));
+    }
+
+    @DeleteMapping("/favourite-songs/{songId}")
+    public ResponseEntity<?> deleteFavouriteSong(@RequestHeader("sessionId") String sessionId, @PathVariable String songId) {
+         Long userId = sessionManager.getUserId(sessionId);
+        if (userId == null) {
+            return ResponseEntity.status(401)
+            .body(Map.of("message", "Invalid session"));
+        }
+        
+        User user = data.findById(userId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
+
+        user.getFavouriteSongs().remove(songId);
 
         data.save(user);
 
