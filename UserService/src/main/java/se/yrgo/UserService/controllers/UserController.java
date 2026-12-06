@@ -1,63 +1,100 @@
 package se.yrgo.UserService.controllers;
 
+import java.util.Map;
 import java.util.Set;
 
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
-import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
 import se.yrgo.UserService.data.UserRepository;
 import se.yrgo.UserService.domain.User;
 import se.yrgo.UserService.dto.ChangePasswordRequest;
-import se.yrgo.UserService.dto.FavouriteSongsDto;
+import se.yrgo.UserService.dto.LoginRequest;
 import se.yrgo.UserService.dto.RegisterRequest;
+import se.yrgo.UserService.dto.SessionIdDto;
 import se.yrgo.UserService.dto.UserDto;
+import se.yrgo.UserService.security.SessionManager;
 
 @RestController
 @RequestMapping("/user")
 public class UserController {
-    private UserRepository data;
+    private final UserRepository data;
     private final PasswordEncoder encoder;
+    private final SessionManager sessionManager;
 
-    public UserController(UserRepository data, PasswordEncoder encoder) {
+    public UserController(UserRepository data, PasswordEncoder encoder, SessionManager sessionManager) {
         this.data = data;
         this.encoder = encoder;
+        this.sessionManager = sessionManager;
     }
 
     @PostMapping("/register")
-    public ResponseEntity<UserDto> register(@Valid @RequestBody RegisterRequest req) {
+    public ResponseEntity<SessionIdDto> register(@Valid @RequestBody RegisterRequest req) {
         if (data.existsByUsername(req.username())) {
             return ResponseEntity.status(HttpStatus.CONFLICT).build();
         }
 
-        User user = new User();
-        user.setName(req.name());
-        user.setUsername(req.username());
-        user.setPassword(encoder.encode(req.password()));
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(UserDto.createUserDto(data.save(user)));
+       User user = new User(req.name(), req.username(), req.password());
+
+       data.save(user);
+
+       String sessionId = sessionManager.createSession(user);
+
+       return ResponseEntity.ok(new SessionIdDto(sessionId));
     }
 
+    @PostMapping("/login")
+    public ResponseEntity<SessionIdDto> login(@Valid @RequestBody LoginRequest req){
+        User user = data.findByUsername(req.username()).orElse(null);
+        
+        if (user == null || !user.getPassword().equals(req.password())) {
+            return ResponseEntity.badRequest().build();
+        }
+
+        SessionIdDto sessionId = new SessionIdDto(sessionManager.createSession(user));
+
+        return ResponseEntity.ok(sessionId);
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<?> logout(@RequestHeader("sessionId") String sessionId){
+        sessionManager.invalidateSession(sessionId);
+
+        return ResponseEntity.ok().build();
+    }
+
+    // @GetMapping("/me")
+    // public ResponseEntity<UserDto> me(@RequestAttribute("userId") Long userId) {
+    // return data.findById(userId)
+    // .map(u -> ResponseEn tity.ok(UserDto.createUserDto(u)))
+    // .orElse(ResponseEntity.status(HttpStatus.UNAUTHORIZED).build());
+    // //unauthorized exception kasta
+    // }
+
     @GetMapping("/me")
-    public ResponseEntity<UserDto> me(@RequestAttribute("userId") Long userId) {
-        return data.findById(userId)
-                .map(u -> ResponseEntity.ok(UserDto.createUserDto(u)))
-                .orElse(ResponseEntity.status(HttpStatus.UNAUTHORIZED).build());
-                //unauthorized exception kasta
+    public ResponseEntity<?> getCurrentUser(
+            @RequestHeader("sessionId") String sessionId) {
+        User user = sessionManager.getUser(sessionId);
+
+        if (user == null) {
+            return ResponseEntity.status(401)
+                    .body(Map.of("message", "Invalid session"));
+        }
+
+        return ResponseEntity.ok(UserDto.createUserDto(user));
     }
 
     @PutMapping("/change-password")
@@ -75,7 +112,7 @@ public class UserController {
     }
 
     @GetMapping("/favourite-songs")
-    public ResponseEntity<Set<String>> showFavouriteSongs(@RequestAttribute("userId") Long userId){
+    public ResponseEntity<Set<String>> showFavouriteSongs(@RequestAttribute("userId") Long userId) {
         User user = data.findById(userId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
 
@@ -83,7 +120,8 @@ public class UserController {
     }
 
     @PostMapping("/favourite-songs/{songId}")
-    public ResponseEntity<UserDto> addFavouriteSong(@RequestAttribute("userId") Long userId, @PathVariable String songId){
+    public ResponseEntity<UserDto> addFavouriteSong(@RequestAttribute("userId") Long userId,
+            @PathVariable String songId) {
         User user = data.findById(userId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
 

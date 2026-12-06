@@ -3,6 +3,8 @@ package se.yrgo.UserService.dto;
 import java.util.List;
 import java.util.Set;
 
+import org.jspecify.annotations.Nullable;
+
 import se.yrgo.UserService.domain.User;
 
 public record UserDto (
