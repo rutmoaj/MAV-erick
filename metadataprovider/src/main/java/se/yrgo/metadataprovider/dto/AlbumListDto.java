@@ -8,5 +8,4 @@ public record AlbumListDto(
         int totalPages,
         long totalResults,
         List<AlbumDto> results) {
-
 }
