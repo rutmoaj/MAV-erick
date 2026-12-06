@@ -1,5 +1,6 @@
 package se.yrgo.metadataprovider.service;
 
+import java.util.Comparator;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -21,7 +22,10 @@ public class TrackService {
         if (ids == null || ids.isEmpty()) {
             return List.of();
         }
-        return trackRepository.findAllById(ids).stream().map(this::toTrackDto).toList();
+        return trackRepository.findAllById(ids).stream()
+        .map(this::toTrackDto)
+        .sorted(Comparator.comparing(TrackDto::title))
+        .toList();
     }
 
     public TrackDto toTrackDto(Track track) {
