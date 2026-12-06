@@ -12,7 +12,7 @@
 
 `GET /metadata` - Fetch cached metadata for every single track as a list
 
-`POST /metadata/scan` - Scan for new tracks, then return a list
+`POST /metadata/scan` - Scan for new tracks, then return a list of every track. Should only be used if new tracks are added during runtime.
 
 ## Meta Data Provider:
 
