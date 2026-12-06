@@ -13,6 +13,7 @@ export async function createRequest(url: string, init: RequestInit = {}): Promis
     try {
         return await fetch(url, init);
     } catch (e) {
+        if (init.signal?.aborted) throw e;
         throw new Error(`Failed to contact ${url}`);
     }
 }

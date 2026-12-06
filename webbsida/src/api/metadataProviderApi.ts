@@ -1,22 +1,14 @@
 import {createRequest, getErrorMessage, parseResponseToJson} from "./apiUtils.ts";
+import type {AlbumResults, SearchCriteria} from "../util/types.ts";
 
 const METADATA_PROVIDER_URL = "http://localhost:9001";
 
-function isValidParam(param: string): boolean {
-    return param.trim().length > 0;
-}
-
-type SearchCriteria = {
-    track: string;
-    album: string;
-    artist: string;
-    genre: string;
-    year: string;
-};
-
-export async function searchFromApi(criteria: SearchCriteria) {
+export async function searchFromApi(criteria: SearchCriteria, signal?: AbortSignal):Promise<AlbumResults> {
     const params = new URLSearchParams();
     for (const [key, value] of Object.entries(criteria)) {
+        if(!value){
+            continue;
+        }
         const trimmed = value.trim();
         if(trimmed.length > 0){
             params.set(key, trimmed);
@@ -27,11 +19,9 @@ export async function searchFromApi(criteria: SearchCriteria) {
         ? `${METADATA_PROVIDER_URL}/search?${query}`
         : `${METADATA_PROVIDER_URL}/search`;
 
-    console.log(url);
-
-    const response = await createRequest(url)
+    const response = await createRequest(url, {signal});
     if(!response.ok){
         throw new Error(await getErrorMessage(response));
     }
-    return parseResponseToJson(response);
+    return parseResponseToJson<AlbumResults>(response);
 }

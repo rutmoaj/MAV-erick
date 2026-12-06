@@ -42,6 +42,7 @@ function FrontPage() {
                 trackPlaylist={trackPlaylist}
                 setTrackPlaylist={setTrackPlaylist}
                 favorites={favorites}
+                reportError={reportError}
             />;
         } else if (currentTab === "Your Favorites") {
             return <FavoritesTab

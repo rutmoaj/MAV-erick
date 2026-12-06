@@ -1,5 +1,3 @@
-import {useState} from "react";
-
 type AudioSeekerProps = {
     currentTime: number,
     changeCurrentTime: (newTime: number) => void,

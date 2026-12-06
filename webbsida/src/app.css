@@ -339,6 +339,28 @@ main {
 }
 
 /*================================================*/
+/*================== SEARCH FORM =================*/
+/*================================================*/
+
+.search-box-form{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    button{
+        width: 100px;
+        margin: auto;
+    }
+
+    margin-bottom: 30px;
+}
+
+.inputs-group{
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+/*================================================*/
 /*================== SEARCH TAB ==================*/
 /*================================================*/
 .search-tab {

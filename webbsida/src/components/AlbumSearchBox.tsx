@@ -1,5 +1,6 @@
 import {useRef} from "react";
 import type {SubmitEvent} from "react";
+import type {SearchCriteria} from "../util/types.ts";
 
 const GENRES = [
     "Alternative",
@@ -22,7 +23,7 @@ const GENRES = [
     "Soundtrack",
 ];
 
-function AlbumSearchBox() {
+function AlbumSearchBox({search}:{search:(s: SearchCriteria) => void}) {
     const trackNameRef = useRef<HTMLInputElement>(null);
     const albumNameRef = useRef<HTMLInputElement>(null);
     const artistNameRef = useRef<HTMLInputElement>(null);
@@ -32,27 +33,28 @@ function AlbumSearchBox() {
     function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
         e.preventDefault();
 
-        const track = trackNameRef.current?.value ?? "";
-        const album = albumNameRef.current?.value ?? "";
-        const artist = artistNameRef.current?.value ?? "";
-        const genre = genreRef.current?.value ?? "";
-        const year = yearRef.current?.value ?? "";
-
-
+        const searchCriteria: SearchCriteria = {
+            track:trackNameRef.current?.value ?? "",
+            album: albumNameRef.current?.value ?? "",
+            artist: artistNameRef.current?.value ?? "",
+            genre: genreRef.current?.value ?? "",
+            year: yearRef.current?.value ?? ""
+        }
+        search(searchCriteria);
     }
 
 
     return (
         <div className="album-search-box">
-            <form onSubmit={e => handleSubmit(e)}>
-                <div className="text-inputs">
+            <form className="search-box-form" onSubmit={e => handleSubmit(e)}>
+                <div className="inputs-group">
                     <input ref={trackNameRef} type={"text"} placeholder="Track"/>
                     <input ref={albumNameRef} type={"text"} placeholder="Album"/>
                     <input ref={artistNameRef} type={"text"} placeholder="Artist"/>
                 </div>
-                <div className="right-inputs">
+                <div className="inputs-group">
                     <select ref={genreRef} defaultValue="" aria-label="Genre">
-                        <option value=""></option>
+                        <option value="">Any genre</option>
                         {GENRES.map(genre => (
                             <option key={genre} value={genre}>{genre}</option>
                         ))}
