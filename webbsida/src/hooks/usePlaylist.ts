@@ -1,8 +1,18 @@
-import {randomInclusive} from "../util/generalUtils.ts";
+import {extensionFromMime, randomInclusive, sanitizeFileName} from "../util/generalUtils.ts";
 import {useState} from "react";
 import type {TrackPlaylist} from "../util/types.ts";
 
-export function usePlaylist() {
+export interface UsePlaylistReturn {
+    trackPlaylist: TrackPlaylist | null,
+    nextTrack: () => void,
+    prevTrack: () => void,
+    randomTrack: () => void,
+    disablePlaylist: () => void,
+    setTrackPlaylist: (tpl: TrackPlaylist | null) => void,
+    downloadTrack: () => void,
+}
+
+export function usePlaylist(): UsePlaylistReturn {
 
     const [trackPlaylist, setTrackPlaylist] = useState<TrackPlaylist | null>(null);
 
@@ -13,7 +23,7 @@ export function usePlaylist() {
             return;
         }
         setTrackPlaylist(prev => {
-            if (!prev){
+            if (!prev) {
                 return null;
             }
             return {
@@ -30,7 +40,7 @@ export function usePlaylist() {
             return;
         }
         setTrackPlaylist(prev => {
-            if (!prev){
+            if (!prev) {
                 return null;
             }
             return {
@@ -48,7 +58,7 @@ export function usePlaylist() {
         const randomIndex = randomInclusive(0, max);
 
         setTrackPlaylist(prev => {
-            if (!prev){
+            if (!prev) {
                 return null;
             }
             return {
@@ -63,6 +73,25 @@ export function usePlaylist() {
         setTrackPlaylist(null);
     }
 
+    async function downloadTrack() {
+        if(!trackPlaylist) return;
+
+        const currentTrack = trackPlaylist.tracks[trackPlaylist.currentIndex];
+
+        const response = await fetch(currentTrack.fileUrl);
+        if (!response.ok) throw new Error(`Download failed: ${response.status}`);
+
+        const ext = extensionFromMime(response.headers.get("Content-Type"));
+
+        const blob = await response.blob();
+        const objectUrl = URL.createObjectURL(blob);
+
+        const a = document.createElement("a");
+        a.href = objectUrl;
+        a.download = `${sanitizeFileName(currentTrack.title)}.${ext}`;
+        a.click();
+        URL.revokeObjectURL(objectUrl);
+    }
 
 
     return {
@@ -71,6 +100,7 @@ export function usePlaylist() {
         prevTrack,
         randomTrack,
         disablePlaylist,
-        setTrackPlaylist
+        setTrackPlaylist,
+        downloadTrack
     }
 }

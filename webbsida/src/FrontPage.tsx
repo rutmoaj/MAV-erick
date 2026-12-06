@@ -31,7 +31,8 @@ function FrontPage() {
         prevTrack,
         randomTrack,
         disablePlaylist,
-        setTrackPlaylist
+        setTrackPlaylist,
+        downloadTrack
     } = usePlaylist();
 
 
@@ -79,6 +80,7 @@ function FrontPage() {
                     prevTrack={prevTrack}
                     randomTrack={randomTrack}
                     disablePlaylist={disablePlaylist}
+                    downloadTrack={downloadTrack}
                 />
             }
             <ArtistGif artist={trackPlaylist?.artist}/>

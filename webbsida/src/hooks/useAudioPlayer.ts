@@ -71,11 +71,25 @@ export function useAudioPlayer(trackPlaylist: TrackPlaylist, nextTrack: () => vo
         }
     }
 
+    function toggleMute() {
+        const audio = audioRef.current;
+        if (!audio) return;
+        audio.muted = !audio.muted;
+    }
+
+    function isMuted():boolean {
+        const audio = audioRef.current;
+        if (!audio) return false;
+        return audio.muted;
+    }
+
     return {
         currentTime,
         duration,
         isPlaying,
         changeCurrentTime,
         togglePause,
+        toggleMute,
+        isMuted
     };
 }
