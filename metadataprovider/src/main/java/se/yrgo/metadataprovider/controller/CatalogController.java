@@ -1,26 +1,40 @@
 package se.yrgo.metadataprovider.controller;
 
-import java.util.*;
+import java.util.List;
 
+import org.apache.catalina.connector.Response;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import jakarta.persistence.EntityNotFoundException;
+import se.yrgo.metadataprovider.dto.AlbumListDto;
+import se.yrgo.metadataprovider.dto.TrackDto;
 import se.yrgo.metadataprovider.entity.*;
 import se.yrgo.metadataprovider.repository.*;
+import se.yrgo.metadataprovider.service.AlbumSearchService;
 import se.yrgo.metadataprovider.service.CatalogSyncService;
+import se.yrgo.metadataprovider.service.TrackService;
 
 @RestController
 public class CatalogController {
     private final CatalogSyncService syncService;
+    private final AlbumSearchService albumService;
+    private final TrackService trackService;
     private final AlbumRepository albumRepository;
     private final TrackRepository trackRepository;
     private final ArtistRepository artistRepository;
 
-    public CatalogController(CatalogSyncService syncService, AlbumRepository albumRepository,
+    public CatalogController(CatalogSyncService syncService, AlbumSearchService albumService, TrackService trackService,
+            AlbumRepository albumRepository,
             TrackRepository trackRepository, ArtistRepository artistRepository) {
         this.syncService = syncService;
+        this.albumService = albumService;
+        this.trackService = trackService;
         this.albumRepository = albumRepository;
         this.trackRepository = trackRepository;
         this.artistRepository = artistRepository;
@@ -33,8 +47,15 @@ public class CatalogController {
     }
 
     @GetMapping("/albums")
-    public ResponseEntity<List<Album>> getAlbums() {
-        return ResponseEntity.ok(albumRepository.findAll());
+    public ResponseEntity<AlbumListDto> getAlbums(@RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "30") int size) {
+
+        return ResponseEntity.ok(albumService.searchAlbums(page, size));
+    }
+
+    @PostMapping("/tracks")
+    public ResponseEntity<List<TrackDto>> getListOfTracksById(@RequestBody List<String> ids) {
+        return ResponseEntity.ok(trackService.getListOfTracksById(ids));
     }
 
     @GetMapping("/albums/{id}")
@@ -56,8 +77,10 @@ public class CatalogController {
     }
 
     @GetMapping("/artists")
-    public ResponseEntity<List<Artist>> getArtists() {
-        return ResponseEntity.ok(artistRepository.findAll());
+    public ResponseEntity<Page<Artist>> getArtists(@RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by("name"));
+        return ResponseEntity.ok(artistRepository.findAll(pageable));
     }
 
     @GetMapping("/artists/{id}")
@@ -78,10 +101,12 @@ public class CatalogController {
                 .orElseThrow(() -> new EntityNotFoundException("Artist not found with this name: " + name + "."));
     }
 
-    @GetMapping("/tracks")
-    public ResponseEntity<List<Track>> getTracks() {
-        return ResponseEntity.ok(trackRepository.findAll());
-    }
+    // @GetMapping("/tracks")
+    // public ResponseEntity<Page<Track>> getTracks(@RequestParam(defaultValue = "0") int page,
+    //         @RequestParam(defaultValue = "10") int size) {
+    //     Pageable pageable = PageRequest.of(page, size, Sort.by("title"));
+    //     return ResponseEntity.ok(trackRepository.findAll(pageable));
+    // }
 
     @GetMapping("/tracks/{hashId}")
     public ResponseEntity<Track> getTrackById(@PathVariable String hashId) {
@@ -102,7 +127,7 @@ public class CatalogController {
                 .orElseThrow(() -> new EntityNotFoundException("Track not found with this title: " + title + "."));
     }
 
-    @GetMapping("/tracks/{hashId}/lyrics")
+    @GetMapping("/tracks/lyrics/{hashId}")
     public ResponseEntity<String> getLyrics(@PathVariable String hashId) {
         Track track = trackRepository.findById(hashId)
                 .orElseThrow(() -> new EntityNotFoundException("Track not found with this ID: " + hashId + "."));
