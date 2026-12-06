@@ -40,12 +40,16 @@
 
 ## User Service:
 
-`POST /user/register` - Register a new user
+`POST /user/register` - Register a new user with name, username, and password. Starts session and returns sessionId.
 
-`GET /user/me` - Returns the user that's currently logged in
+`POST /user/login` - Login with username and password. Starts session and returns sessionId
 
-`PUT /user/change-password` - Change password of an existing user
+`POST /user/logout` - Invalidates the users login session. Requires sessionId in header.
 
-`POST /user/favourite-songs` - Add favourite songs to user
+`GET /user/me` - Returns the user that's currently logged in. Requires sessionId in header
 
-`GET /user/favourite-songs` - See a set of strings of the user's favourite songs
+`PUT /user/favourite-songs/{trackId}` - Add favourite song to user. Requires sessionId in header
+
+`DELETE /user/favourite-songs/{trackId}` - Remove favourite song from user. Requires sessionId in header
+
+`GET /user/favourite-songs` - See a set of strings of the user's favourite songs. Requires sessionId in header
