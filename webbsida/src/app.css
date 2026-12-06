@@ -406,9 +406,9 @@ main {
     flex-direction: column;
     gap: 20px;
 
-    max-height: 2000px;
+    max-height: 1000px;
     opacity: 1;
-    overflow: hidden;
+    overflow: scroll;
 
     transition: max-height 300ms ease-in-out, opacity 200ms ease-in-out;
 
