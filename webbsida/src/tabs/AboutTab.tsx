@@ -3,7 +3,8 @@ function AboutTab() {
 
     return (
         <div className="about-tab">
-            <img src={gun} alt="YEEHAW"/>
+            <h1 style={{marginBottom: 0}}>MUSIC PLAYER!!!!!!!</h1>
+            <img style={{height: "500px"}} src={gun} alt="YEEHAW"/>
         </div>
     )
 }

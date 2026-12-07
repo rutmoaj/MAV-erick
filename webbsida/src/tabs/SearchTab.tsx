@@ -3,20 +3,27 @@ import {useEffect, useRef, useState} from "react";
 import {convertTracksToAlbums} from "../util/trackToAlbum.ts";
 import AlbumResult from "../components/AlbumResult.tsx";
 import type {FavoritesState} from "../hooks/useFavorites.ts";
+import {useSearch} from "../hooks/useSearch.ts";
+import AlbumSearchBox from "../components/AlbumSearchBox.tsx";
 
 
 type SearchTabProps = {
     trackPlaylist: TrackPlaylist | null;
     setTrackPlaylist: (pl: TrackPlaylist) => void;
     favorites: FavoritesState;
+    reportError: (e:string) => void;
 }
 
-function SearchTab({trackPlaylist, setTrackPlaylist, favorites}: SearchTabProps) {
+function SearchTab({trackPlaylist, setTrackPlaylist, favorites, reportError}: SearchTabProps) {
 
     const [albums, setAlbums] = useState<Album[]>([]);
     const [results, setResults] = useState<number[]>([]);
     const inputRef = useRef<HTMLInputElement>(null);
 
+    const {
+   //     resultsT,
+        search
+    } = useSearch(reportError);
 
     useEffect(() => {
         fetch("http://localhost:9000/metadata")
@@ -63,16 +70,7 @@ function SearchTab({trackPlaylist, setTrackPlaylist, favorites}: SearchTabProps)
     return (
         <div className="search-tab">
             <h1>Search</h1>
-            <form onSubmit={e => handleSearch(e)}>
-                <input
-                    ref={inputRef}
-                    style={{width: "300px", height: "20px", fontSize: "15px"}}
-                    type="text"
-                    placeholder="Search album, track, artist..."
-                />
-                <button type="submit">Search</button>
-                <p>{results.length} results</p>
-            </form>
+            <AlbumSearchBox search={search}/>
 
             <div className="results">
                 {results.map(i => albums[i]).map((album: Album) =>

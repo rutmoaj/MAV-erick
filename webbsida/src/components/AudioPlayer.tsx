@@ -10,9 +10,10 @@ type AudioPlayerProps = {
     prevTrack : () => void;
     randomTrack: () => void;
     disablePlaylist : () => void;
+    downloadTrack : () => void;
 }
 
-function AudioPlayer({trackPlaylist,nextTrack, prevTrack, randomTrack, disablePlaylist}: AudioPlayerProps) {
+function AudioPlayer({trackPlaylist,nextTrack, prevTrack, randomTrack, disablePlaylist, downloadTrack}: AudioPlayerProps) {
 
     const[lyricsOn, setLyricsOn] = useState<boolean>(false);
     const[lyrics, setLyrics] = useState<string | null>(null);
@@ -41,7 +42,9 @@ function AudioPlayer({trackPlaylist,nextTrack, prevTrack, randomTrack, disablePl
         duration,
         isPlaying,
         changeCurrentTime,
-        togglePause
+        togglePause,
+        toggleMute,
+        isMuted
     } = useAudioPlayer(trackPlaylist, shuffleOn ? randomTrack: nextTrack, shuffleOn ? randomTrack : disablePlaylist);
 
     return (
@@ -58,6 +61,9 @@ function AudioPlayer({trackPlaylist,nextTrack, prevTrack, randomTrack, disablePl
                 prevTrack={prevTrack}
                 shuffle={{shuffleOn, toggleShuffle}}
                 disablePlaylist={disablePlaylist}
+                downloadTrack={downloadTrack}
+                toggleMute={toggleMute}
+                isMuted={isMuted}
             />
             {
                 lyricsOn && lyrics &&

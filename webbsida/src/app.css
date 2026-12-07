@@ -43,7 +43,7 @@
     box-sizing: border-box;
 }
 
-button{
+button {
     cursor: pointer;
 }
 
@@ -140,11 +140,12 @@ p {
 .error-pop-up img {
     height: 80px;
 }
+
 /*================================================*/
 /*================== HEADER STYLE ================*/
 /*================================================*/
 
-main{
+main {
     margin-bottom: 130px;
 }
 
@@ -170,7 +171,7 @@ main{
     text-shadow: 0 0 10px #d10000;
 }
 
-.account-box{
+.account-box {
     width: 50%;
     margin: auto;
     border: 2px solid rgb(255 255 255 / 0.1);
@@ -206,11 +207,11 @@ main{
     display: grid;
     grid-template-rows: 0fr;
     opacity: 0;
-    visibility: hidden;          /* keeps hidden inputs out of tab order */
+    visibility: hidden; /* keeps hidden inputs out of tab order */
     pointer-events: none;
     transition: grid-template-rows 300ms ease-in-out,
     opacity 300ms ease-in-out,
-    visibility 0s linear 300ms;  /* delay hiding until the close finishes */
+    visibility 0s linear 300ms; /* delay hiding until the close finishes */
 
     &.open {
         grid-template-rows: 1fr;
@@ -338,6 +339,28 @@ main{
 }
 
 /*================================================*/
+/*================== SEARCH FORM =================*/
+/*================================================*/
+
+.search-box-form{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    button{
+        width: 100px;
+        margin: auto;
+    }
+
+    margin-bottom: 30px;
+}
+
+.inputs-group{
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+/*================================================*/
 /*================== SEARCH TAB ==================*/
 /*================================================*/
 .search-tab {
@@ -383,9 +406,9 @@ main{
     flex-direction: column;
     gap: 20px;
 
-    max-height: 2000px;
+    max-height: 1000px;
     opacity: 1;
-    overflow: hidden;
+    overflow: scroll;
 
     transition: max-height 300ms ease-in-out, opacity 200ms ease-in-out;
 
@@ -413,20 +436,30 @@ main{
     gap: 5px;
 }
 
+.track-name{
+    transition: 100ms ease-in-out;
+}
+
 .track-item {
-    width: fit-content;
     max-width: 500px;
     cursor: pointer;
-    transition: 50ms ease;
+    transition: 50ms ease-in-out;
 
-    &.selected {
-        color: #35e835;
-        text-shadow: 0 0 6px rgb(53 232 53 / .35);
+    &:hover {
+        color: rgb(213 213 213 / 0.89);
+        background-color: rgb(30 31 39 / 0.35);
     }
 
     &:active {
-        transform: scale(0.95);
+        .track-name{
+            transform: scale(0.95);
+        }
     }
+}
+
+.track-item.selected {
+    color: #35e835;
+    text-shadow: 0 0 6px rgb(53 232 53 / .35);
 }
 
 
@@ -631,9 +664,20 @@ dd {
     cursor: pointer;
 }
 
+.track-name-length {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    border-bottom: 1px solid rgb(138 138 138 / 0.13);
+}
+
 .icon.clickable {
     transition: 100ms ease-in-out;
     cursor: pointer;
+
+    &:hover {
+        transform: scale(1.1);
+    }
 
     &:active {
         transform: scale(0.9);

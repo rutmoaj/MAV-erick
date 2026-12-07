@@ -5,7 +5,7 @@ export const USER_SERVICE_URL = "http://localhost:9002" as const
 
 export async function addTrackToFavorites(trackToAdd: string, sessionId: string): Promise<void> {
     const response = await createRequest(
-        `${USER_SERVICE_URL}/favourite-songs/${trackToAdd}`,
+        `${USER_SERVICE_URL}/user/favourite-songs/${trackToAdd}`,
         {
             method: "PUT",
             headers: {"sessionId": sessionId}
@@ -19,7 +19,7 @@ export async function addTrackToFavorites(trackToAdd: string, sessionId: string)
 
 export async function removeTrackFromFavorites(trackToRemove: string, sessionId: string): Promise<void> {
     const response = await createRequest(
-        `${USER_SERVICE_URL}/favourite-songs/${trackToRemove}`,
+        `${USER_SERVICE_URL}/user/favourite-songs/${trackToRemove}`,
         {
             method: "DELETE",
             headers: {"sessionId": sessionId}
@@ -32,7 +32,7 @@ export async function removeTrackFromFavorites(trackToRemove: string, sessionId:
 
 export async function getAllFavoriteTracks(sessionId: string): Promise<string[]> {
     const response = await createRequest(
-        `${USER_SERVICE_URL}/favourite-songs`,
+        `${USER_SERVICE_URL}/user/favourite-songs`,
         {headers: {"sessionId": sessionId}});
     if (!response.ok) {
         throw new Error(await getErrorMessage(response));

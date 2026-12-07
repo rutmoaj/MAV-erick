@@ -31,7 +31,8 @@ function FrontPage() {
         prevTrack,
         randomTrack,
         disablePlaylist,
-        setTrackPlaylist
+        setTrackPlaylist,
+        downloadTrack
     } = usePlaylist();
 
 
@@ -41,6 +42,7 @@ function FrontPage() {
                 trackPlaylist={trackPlaylist}
                 setTrackPlaylist={setTrackPlaylist}
                 favorites={favorites}
+                reportError={reportError}
             />;
         } else if (currentTab === "Your Favorites") {
             return <FavoritesTab
@@ -79,6 +81,7 @@ function FrontPage() {
                     prevTrack={prevTrack}
                     randomTrack={randomTrack}
                     disablePlaylist={disablePlaylist}
+                    downloadTrack={downloadTrack}
                 />
             }
             <ArtistGif artist={trackPlaylist?.artist}/>

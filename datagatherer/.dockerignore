@@ -1,0 +1,17 @@
+music/
+data/
+thumbnails/
+
+.idea/
+.git/
+.gitignore
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+
+.env
+venv/
+.venv/
+node_modules/
