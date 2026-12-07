@@ -23,7 +23,7 @@ const GENRES = [
     "Soundtrack",
 ];
 
-function AlbumSearchBox({search}:{search:(s: SearchCriteria) => void}) {
+function AlbumSearchBox({search}:{search:(s: SearchCriteria, page: number | null) => void}) {
     const trackNameRef = useRef<HTMLInputElement>(null);
     const albumNameRef = useRef<HTMLInputElement>(null);
     const artistNameRef = useRef<HTMLInputElement>(null);
@@ -40,8 +40,10 @@ function AlbumSearchBox({search}:{search:(s: SearchCriteria) => void}) {
             genre: genreRef.current?.value ?? "",
             year: yearRef.current?.value ?? ""
         }
-        search(searchCriteria);
+        search(searchCriteria, null);
     }
+
+
 
 
     return (

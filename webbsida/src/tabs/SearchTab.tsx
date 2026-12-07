@@ -16,7 +16,9 @@ function SearchTab({trackPlaylist, setTrackPlaylist, favorites, reportError}: Se
 
     const {
         results,
-        search
+        search,
+        prevPage,
+        nextPage,
     } = useSearch(reportError);
 
 
@@ -27,6 +29,11 @@ function SearchTab({trackPlaylist, setTrackPlaylist, favorites, reportError}: Se
         <div className="search-tab">
             <h1>Search</h1>
             <AlbumSearchBox search={search}/>
+            <div className="page-control">
+                <button onClick={() => prevPage()}>Previous page</button>
+                <span>Page {results?.page} of {results?.totalPages}</span>
+                <button onClick={() => nextPage()}>Next page</button>
+            </div>
 
             <div className="results">
                 {results && results.results.map((album: Album) =>

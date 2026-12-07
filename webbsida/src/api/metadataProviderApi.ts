@@ -3,40 +3,47 @@ import type {AlbumResults, SearchCriteria, StandAloneTrack} from "../util/types.
 
 const METADATA_PROVIDER_URL = "http://localhost:9001";
 
-export async function searchFromApi(criteria: SearchCriteria, signal?: AbortSignal):Promise<AlbumResults> {
+export async function searchFromApi(criteria: SearchCriteria, page: number | null, signal?: AbortSignal): Promise<AlbumResults> {
     const params = new URLSearchParams();
     for (const [key, value] of Object.entries(criteria)) {
-        if(!value){
+        if (!value) {
             continue;
         }
         const trimmed = value.trim();
-        if(trimmed.length > 0){
+        if (trimmed.length > 0) {
             params.set(key, trimmed);
         }
     }
+    if(page){
+        params.set("page", page.toString());
+    }
+
     const query = params.toString();
+
     const url = query
         ? `${METADATA_PROVIDER_URL}/albums?${query}`
         : `${METADATA_PROVIDER_URL}/albums`;
 
+
+
     const response = await createRequest(url, {signal});
-    if(!response.ok){
+    if (!response.ok) {
         throw new Error(await getErrorMessage(response));
     }
     return parseResponseToJson<AlbumResults>(response);
 }
 
 
-export async function fetchLyrics(hashId:string):Promise<string>{
+export async function fetchLyrics(hashId: string): Promise<string> {
     const response = await createRequest(`${METADATA_PROVIDER_URL}/tracks/lyrics/${hashId}`);
-    if(!response.ok){
+    if (!response.ok) {
         throw new Error(await getErrorMessage(response));
     }
     return response.text();
 }
 
 
-export async function fetchStandAloneTracks(ids: string[]):Promise<StandAloneTrack[]> {
+export async function fetchStandAloneTracks(ids: string[]): Promise<StandAloneTrack[]> {
     const response = await createRequest(`${METADATA_PROVIDER_URL}/standalonetracks`,
         {
             method: 'POST',
@@ -45,7 +52,7 @@ export async function fetchStandAloneTracks(ids: string[]):Promise<StandAloneTra
             })
         });
 
-    if (!response.ok){
+    if (!response.ok) {
         throw new Error(await getErrorMessage(response));
     }
 
