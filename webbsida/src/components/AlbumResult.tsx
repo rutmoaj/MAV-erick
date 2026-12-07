@@ -48,6 +48,7 @@ function createTrackPlaylist(album: Album, chosenTrack: Track): TrackPlaylist {
     }
     return {
         albumId: album.id,
+        coverUrl: album.coverUrl,
         artist: album.artist,
         album: album.title,
         tracks: album.tracks,

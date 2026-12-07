@@ -5,8 +5,12 @@ import {searchFromApi} from "../api/metadataProviderApi.ts";
 
 export function useSearch(reportError:(e:string) => void) {
 
-    const[resultsT, setResults] = useState<AlbumResults | null>(null);
+    const [results, setResults] = useState<AlbumResults | null>(null);
     const controllerRef = useRef<AbortController | null>(null);
+
+    useEffect(() => {
+        search({});
+    }, []);
 
 
     function search(searchCriteria:SearchCriteria):void {
@@ -28,7 +32,7 @@ export function useSearch(reportError:(e:string) => void) {
     useEffect(() => () => controllerRef.current?.abort(), []);
 
     return {
-        resultsT,
+        results,
         search
     };
 }

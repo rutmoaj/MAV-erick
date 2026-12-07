@@ -25,13 +25,9 @@ function AudioPlayer({trackPlaylist,nextTrack, prevTrack, randomTrack, disablePl
 
     // This is to simulate lyrics fetching from the API. The final Track object will not include lyrics
     useEffect(() => {
-        setTimeout(() => {
-            const fetchedLyrics = trackPlaylist.tracks[trackPlaylist.currentIndex].lyrics;
-            if(!fetchedLyrics){
-                setLyricsOn(false);
-            }
-            setLyrics(fetchedLyrics);
-        }, 1000);
+        fetch("http://METADATAGATHERERLYRICS.COM")
+            .then(res => res.text())
+            .then(setLyrics);
 
         return () => {setLyrics(null)}
     },[trackPlaylist]);
@@ -69,7 +65,7 @@ function AudioPlayer({trackPlaylist,nextTrack, prevTrack, randomTrack, disablePl
                 lyricsOn && lyrics &&
                 <LyricsPlayer
                     lyrics={lyrics}
-                    imageSrc={trackPlaylist.tracks[trackPlaylist.currentIndex]?.coverUrl ?? ""}
+                    imageSrc={trackPlaylist.coverUrl}
                     currentTimeSeconds={currentTime}
                     setCurrentTimeSeconds={changeCurrentTime}
                     disableLyricsOverlay={() => setLyricsOn(false)}

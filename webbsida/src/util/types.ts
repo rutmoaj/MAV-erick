@@ -7,7 +7,7 @@ export interface AlbumResults {
 }
 
 export interface Album {
-    id: string; //CHANGE TO NUMBER BITCH
+    id: number;
     title: string;
     artist: string;
     genre: string;
@@ -17,7 +17,7 @@ export interface Album {
     tracks: Track[];
 }
 
-export interface TrackFUTURE {
+export interface Track {
     hashId: string;
     title: string;
     trackNumber: number;
@@ -43,23 +43,6 @@ export interface StandAloneTrack {
     coverThumbnailUrl: string;
 }
 
-export interface Track {
-    hashId: string
-    title: string
-    artist: string
-    genre: string
-    album: string
-    year: string
-    lyrics: string
-    trackNumber: number
-    discNumber: number
-    durationSeconds: number
-    fileSizeBytes: number
-    fileUrl: string
-    coverUrl: string
-    coverThumbnailUrl: string
-}
-
 export type SearchCriteria = {
     track?: string;
     album?: string;
@@ -69,11 +52,12 @@ export type SearchCriteria = {
 };
 
 export interface TrackPlaylist {
-    albumId: string;
+    albumId: number;
+    coverUrl: string;
     currentIndex: number;
     album: string;
     artist: string;
-    tracks: Track[];
+    tracks: Track[] | StandAloneTrack[];
 }
 
 export interface LyricRow {

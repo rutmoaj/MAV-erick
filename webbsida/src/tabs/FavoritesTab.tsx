@@ -1,9 +1,9 @@
 import type {AccountState} from "../hooks/useAccount.ts";
 import {useEffect, useState} from "react";
 import {getAllFavoriteTracks} from "../api/userServiceApi.ts";
-import type {Track, TrackPlaylist} from "../util/types.ts";
+import type {StandAloneTrack, TrackPlaylist} from "../util/types.ts";
 
-function hashIdToTrack(hashId: string): Track {
+function hashIdToTrack(hashId: string): StandAloneTrack {
     return {
         hashId: hashId,
         title: "string",
@@ -11,11 +11,9 @@ function hashIdToTrack(hashId: string): Track {
         genre: "string",
         album: "string",
         year: "string",
-        lyrics: "",
         trackNumber: 1,
         discNumber: 1,
         durationSeconds: 5,
-        fileSizeBytes: 4,
         fileUrl: "http://localhost:9000/files/track/" + hashId,
         coverUrl: "",
         coverThumbnailUrl: ""
@@ -36,7 +34,7 @@ function FavoritesTab({account, reportError, trackPlaylist, setTrackPlaylist}: F
          return <h1>You are not logged in!</h1>
      }
 
-    const [favoriteTracks, setFavoriteTracks] = useState<Track[]>([]);
+    const [favoriteTracks, setFavoriteTracks] = useState<StandAloneTrack[]>([]);
 
     useEffect(() => {
         if (!account.sessionId) return;
@@ -59,7 +57,8 @@ function FavoritesTab({account, reportError, trackPlaylist, setTrackPlaylist}: F
                     <div key={track.hashId} className="favorite-track">
                         <p style={{color: trackPlaylist && trackPlaylist.currentIndex === i && trackPlaylist.album === "favorites" ? "green" : "white"}}
                            onClick={() => setTrackPlaylist({
-                               albumId: "favorites",
+                               albumId: 6,
+                               coverUrl: "ffff",
                                artist: "favorites",
                                album: "favorites",
                                tracks: favoriteTracks,
