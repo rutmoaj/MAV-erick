@@ -12,7 +12,16 @@ services:
       - "9000:9000"
     restart: "no"
 
-  # PORT 9001: Lägg metadata-provider här!
+  metadataprovider:
+    build:
+      context: ./metadataprovider
+      dockerfile: Dockerfile
+    container_name: metadataprovider
+    volumes:
+      - ./metadataprovider/data:/app/data
+    ports:
+      - "9001:9001"
+    restart: no
 
   userservice:
     build:
