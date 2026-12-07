@@ -12,18 +12,20 @@ type PageControlProps = {
 function PageControls({pageInfo, nextPage, prevPage}: PageControlProps) {
 
     const startIndex = (pageInfo.currentPage - 1) * pageInfo.pageSize + 1;
-    const endIndex = startIndex + pageInfo.pageSize;
+    const endIndex = Math.min(pageInfo.totalResults, startIndex + pageInfo.pageSize);
 
     return (
-        <div className="no-select">
-            <div className="page-control">
+        <div className="page-control no-select">
+            <p>{pageInfo.totalResults} results ({startIndex} - {endIndex})</p>
+            <div className="page-arrows">
                 <SvgIcon
                     label={"previous page"}
                     icon={prevPageIcon}
                     onClick={() => prevPage()}
                     disabled={pageInfo.currentPage <= 1}
                 />
-                <span className="no-select">Page {pageInfo.currentPage.toString().padStart(pageInfo.totalPages.toString().length, "0")} of {pageInfo.totalPages}</span>
+                <span
+                    className="no-select">Page {pageInfo.currentPage.toString().padStart(pageInfo.totalPages.toString().length, "0")} of {pageInfo.totalPages}</span>
 
                 <SvgIcon
                     label={"next page"}
@@ -31,10 +33,6 @@ function PageControls({pageInfo, nextPage, prevPage}: PageControlProps) {
                     onClick={() => nextPage()}
                     disabled={pageInfo.currentPage >= pageInfo.totalPages}
                 />
-            </div>
-            <div>
-                <p>{pageInfo.totalResults} results</p>
-                <p>{startIndex} - {endIndex}</p>
             </div>
         </div>
     );

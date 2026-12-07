@@ -16,6 +16,7 @@ export function useSearch(reportError:(e:string) => void) {
     const [results, setResults] = useState<AlbumResults | null>(null);
     const [currentPage, setCurrentPage] = useState<number>(1);
     const controllerRef = useRef<AbortController | null>(null);
+    const [loading, setLoading] = useState<boolean>(false);
     const [pageMetadata, setPageMetadata] = useState<PageInfo>({
         currentPage: 1,
         pageSize: 0,
@@ -30,6 +31,7 @@ export function useSearch(reportError:(e:string) => void) {
 
     function search(searchCriteria:SearchCriteria, page:number | null):void {
         setResults(null)
+        setLoading(true)
         controllerRef.current?.abort();
         const controller = new AbortController();
         controllerRef.current = controller;
@@ -39,6 +41,7 @@ export function useSearch(reportError:(e:string) => void) {
                 if (controller.signal.aborted) return;
                 lastSearchCriteria = searchCriteria;
                 setResults(results)
+                setCurrentPage(results.page)
                 setPageMetadata({
                     currentPage: results.page,
                     pageSize: results.pageSize,
@@ -49,7 +52,8 @@ export function useSearch(reportError:(e:string) => void) {
             .catch(e => {
                 if (controller.signal.aborted) return;
                 reportError(e.message);
-            });
+            })
+            .finally(() => setLoading(false));
     }
 
     useEffect(() => () => controllerRef.current?.abort(), []);
@@ -75,6 +79,7 @@ export function useSearch(reportError:(e:string) => void) {
         search,
         nextPage,
         prevPage,
-        pageMetadata
+        pageMetadata,
+        loading
     };
 }

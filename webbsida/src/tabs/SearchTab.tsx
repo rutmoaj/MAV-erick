@@ -4,7 +4,6 @@ import type {FavoritesState} from "../hooks/useFavorites.ts";
 import {useSearch} from "../hooks/useSearch.ts";
 import AlbumSearchBox from "../components/AlbumSearchBox.tsx";
 import PageControls from "../components/PageControls.tsx";
-import {FAKE_ALBUM} from "../util/generalUtils.ts";
 
 
 type SearchTabProps = {
@@ -22,7 +21,8 @@ function SearchTab({trackPlaylist, setTrackPlaylist, favorites, reportError}: Se
         search,
         prevPage,
         nextPage,
-        pageMetadata
+        pageMetadata,
+        loading
     } = useSearch(reportError);
 
     const currentTrackId = trackPlaylist?.tracks[trackPlaylist.currentIndex]?.hashId ?? null;
@@ -36,7 +36,7 @@ function SearchTab({trackPlaylist, setTrackPlaylist, favorites, reportError}: Se
             <PageControls pageInfo={pageMetadata} nextPage={nextPage} prevPage={prevPage}/>
 
             <div className="results">
-                {albums.length > 0
+                {!loading
                     ? albums.map((album: Album) => (
                         <AlbumResult
                             key={album.id}
@@ -46,15 +46,7 @@ function SearchTab({trackPlaylist, setTrackPlaylist, favorites, reportError}: Se
                             favorites={favorites}
                         />
                     ))
-                    : Array.from({ length: 30 }, (_, i) => (
-                        <AlbumResult
-                            key={i}
-                            album={FAKE_ALBUM}
-                            selectedTrackId={null}
-                            setTrackPlaylist={setTrackPlaylist}
-                            favorites={favorites}
-                        />
-                    ))}
+                    : <p>Loading...</p>}
             </div>
         </div>
     )

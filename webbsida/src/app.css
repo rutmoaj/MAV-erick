@@ -361,6 +361,24 @@ main {
 }
 
 /*================================================*/
+/*================== PAGE CONTROL ================*/
+/*================================================*/
+
+.page-control{
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 15px;
+}
+
+.page-arrows{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+/*================================================*/
 /*================== SEARCH TAB ==================*/
 /*================================================*/
 .search-tab {

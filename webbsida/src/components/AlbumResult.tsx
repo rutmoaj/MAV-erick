@@ -105,7 +105,7 @@ function AlbumResult({album, selectedTrackId, setTrackPlaylist, favorites}: Albu
                                 }
                             }}
                             className="album-cover disc"
-                            src={cover}
+                            src={cover !== "bad" ? cover : fallbackCover}
                             alt={album.artist}
                             onError={() => setCover(fallbackCover)}
                         />
