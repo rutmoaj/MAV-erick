@@ -13,5 +13,4 @@ public record StandaloneTrack(
         String year,
         String coverUrl,
         String coverThumbnailUrl) {
-
 }

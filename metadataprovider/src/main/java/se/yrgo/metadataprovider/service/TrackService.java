@@ -2,12 +2,9 @@ package se.yrgo.metadataprovider.service;
 
 import java.util.Comparator;
 import java.util.List;
-
 import org.springframework.stereotype.Service;
-
-import se.yrgo.metadataprovider.dto.TrackDto;
-import se.yrgo.metadataprovider.entity.Album;
-import se.yrgo.metadataprovider.entity.Track;
+import se.yrgo.metadataprovider.dto.StandaloneTrack;
+import se.yrgo.metadataprovider.entity.*;
 import se.yrgo.metadataprovider.repository.TrackRepository;
 
 @Service
@@ -18,17 +15,17 @@ public class TrackService {
         this.trackRepository = trackRepository;
     }
 
-    public List<TrackDto> getListOfTracksById(List<String> ids) {
+    public List<StandaloneTrack> getListOfTracksById(List<String> ids) {
         if (ids == null || ids.isEmpty()) {
             return List.of();
         }
         return trackRepository.findAllById(ids).stream()
-        .map(this::toTrackDto)
-        .sorted(Comparator.comparing(TrackDto::title))
-        .toList();
+                .map(this::toTrackDto)
+                .sorted(Comparator.comparing(StandaloneTrack::title))
+                .toList();
     }
 
-    public TrackDto toTrackDto(Track track) {
+    public StandaloneTrack toTrackDto(Track track) {
         String artistName = null;
         String albumName = null;
 
@@ -39,15 +36,19 @@ public class TrackService {
                 artistName = album.getArtist().getName();
             }
         }
-        return new TrackDto(
+        return new StandaloneTrack(
                 track.getHashId(),
                 track.getTitle(),
+                track.getTrackNumber(),
+                track.getDiscNumber(),
                 track.getDurationSeconds(),
                 track.getFileUrl(),
-                track.getCoverUrl(),
-                track.getCoverThumbnailUrl(),
+                albumName,
                 artistName,
-                albumName);
+                track.getGenre(),
+                track.getYear(),
+                track.getCoverUrl(),
+                track.getCoverThumbnailUrl());
     }
 
 }

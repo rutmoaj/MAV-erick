@@ -5,7 +5,7 @@ import java.util.List;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 import se.yrgo.metadataprovider.dto.*;
-import se.yrgo.metadataprovider.entity.Album;
+import se.yrgo.metadataprovider.entity.*;
 import se.yrgo.metadataprovider.repository.AlbumRepository;
 
 @Service
@@ -17,7 +17,6 @@ public class AlbumSearchService {
             Sort.Order.asc("releaseYear").nullsLast(),
             Sort.Order.asc("title").ignoreCase(),
             Sort.Order.asc("id"));
-
 
     public AlbumSearchService(AlbumRepository albumRepository) {
         this.albumRepository = albumRepository;
@@ -31,9 +30,22 @@ public class AlbumSearchService {
 
     public AlbumListDto mapFromDto(Page<Album> page) {
         List<AlbumDto> results = page.getContent().stream()
-                .map(album -> new AlbumDto(album.getId(), album.getTitle(), album.getArtist().getName(),
+                .map(album -> new AlbumDto(
+                        album.getId(),
+                        album.getTitle(),
+                        album.getArtist().getName(),
                         album.getGenre(),
-                        album.getReleaseYear()))
+                        String.valueOf(album.getReleaseYear()),
+                        album.getCoverUrl(),
+                        album.getCoverThumbnailUrl(),
+                        album.getTracks().stream()
+                                .map(track -> new TrackDto(track.getHashId(),
+                                        track.getTitle(),
+                                        track.getTrackNumber(),
+                                        track.getDiscNumber(),
+                                        track.getDurationSeconds(),
+                                        track.getFileUrl()))
+                                .toList()))
                 .toList();
 
         return new AlbumListDto(
@@ -43,4 +55,5 @@ public class AlbumSearchService {
                 page.getTotalElements(),
                 results);
     }
+
 }
