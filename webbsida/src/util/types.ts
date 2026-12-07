@@ -13,7 +13,7 @@ export interface Album {
     genre: string;
     year: string;
     coverUrl: string;
-    coverThumbnailUrl: string;
+    coverThumbnailUrl: string | null;
     tracks: Track[];
 }
 
@@ -40,7 +40,7 @@ export interface StandAloneTrack {
     genre: string;
     year: string;
     coverUrl: string;
-    coverThumbnailUrl: string;
+    coverThumbnailUrl: string | null;
 }
 
 export type SearchCriteria = {

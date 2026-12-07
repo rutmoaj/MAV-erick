@@ -48,6 +48,7 @@ function FrontPage() {
             return <FavoritesTab
                 account={account}
                 reportError={reportError}
+                favorites={favorites}
                 trackPlaylist={trackPlaylist}
                 setTrackPlaylist={setTrackPlaylist}
             />

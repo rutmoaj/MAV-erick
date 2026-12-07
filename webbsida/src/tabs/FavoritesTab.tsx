@@ -3,20 +3,23 @@ import {useEffect, useState} from "react";
 import {getAllFavoriteTracks} from "../api/userServiceApi.ts";
 import type {StandAloneTrack, TrackPlaylist} from "../util/types.ts";
 import {fetchStandAloneTracks} from "../api/metadataProviderApi.ts";
+import StandAloneTrackComp from "../components/StandAloneTrackComp.tsx";
+import type {FavoritesState} from "../hooks/useFavorites.ts";
 
 type FavoritesTabProps = {
     account: AccountState,
     reportError: (e: string) => void,
     trackPlaylist: TrackPlaylist | null,
     setTrackPlaylist: (t: TrackPlaylist) => void
+    favorites: FavoritesState
 }
 
 
-function FavoritesTab({account, reportError, trackPlaylist, setTrackPlaylist}: FavoritesTabProps) {
+function FavoritesTab({account, reportError, trackPlaylist, favorites, setTrackPlaylist}: FavoritesTabProps) {
 
-     if (!account.userInfo) {
-         return <h1>You are not logged in!</h1>
-     }
+    if (!account.userInfo) {
+        return <h1>You are not logged in!</h1>
+    }
 
     const [favoriteTracks, setFavoriteTracks] = useState<StandAloneTrack[]>([]);
 
@@ -25,7 +28,7 @@ function FavoritesTab({account, reportError, trackPlaylist, setTrackPlaylist}: F
 
         getAllFavoriteTracks(account.sessionId)
             .then(ids => {
-                if(!ids.length){
+                if (!ids.length) {
                     setFavoriteTracks([]);
                     return;
                 }
@@ -35,9 +38,9 @@ function FavoritesTab({account, reportError, trackPlaylist, setTrackPlaylist}: F
                     .catch(e => reportError(e.message))
             })
             .catch(e => reportError(e.message));
-    }, [account.sessionId]);
+    }, [account.sessionId, favorites.favorites]);
 
-    function selectTrack(track:StandAloneTrack, index: number) {
+    function selectTrack(track: StandAloneTrack, index: number) {
         setTrackPlaylist({
             albumId: -1,
             coverUrl: track.coverUrl,
@@ -51,14 +54,19 @@ function FavoritesTab({account, reportError, trackPlaylist, setTrackPlaylist}: F
     return (
         <div className="favorites-tab">
             <h1>{favoriteTracks.length > 0 ?
-                `${account.userInfo?.username} has ${favoriteTracks.length} favorite tracks`
-            : `${account.userInfo?.username} has no favorite tracks`}
+                `You have ${favoriteTracks.length} favorite track${favoriteTracks.length > 1 ? "s" : ""}`
+                : `You have no favorite tracks`}
             </h1>
             <div className="results">
                 {favoriteTracks.map((track, i) =>
                     <div key={track.hashId} className="favorite-track">
-                        <p style={{color: trackPlaylist && trackPlaylist.currentIndex === i && trackPlaylist.album === "favorites" ? "green" : "white"}}
-                           onClick={() => selectTrack(track, i)}>{track.hashId}</p>
+                        <StandAloneTrackComp
+                            track={track}
+                            onClick={() => selectTrack(track, i)}
+                            isPlaying={trackPlaylist && trackPlaylist.tracks[trackPlaylist.currentIndex].hashId === track.hashId || false}
+                            isFavorited={favorites.favorites.includes(track.hashId)}
+                            favorite={() => favorites.toggleFavorite(track.hashId)}
+                        />
                     </div>
                 )}
             </div>

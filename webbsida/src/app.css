@@ -577,6 +577,60 @@ dd {
     }
 }
 
+/*================================================*/
+/*========== FAVORITE TAB LAYOUT =================*/
+/*================================================*/
+
+.favorites-tab{
+    padding:30px;
+}
+
+.favorites-tab .results{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.stand-alone-track{
+    text-align: left;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: flex;
+    gap: 10px;
+    padding: 8px 15px;
+}
+
+.stand-alone-track-right-side{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.stand-alone-album-cover{
+    border-radius: 20px;
+    width: 100px;
+}
+
+.stand-alone-track-title{
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.stand-alone-track-description{
+    overflow: hidden;
+    max-width: 300px;
+    p {
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+    }
+}
+
+.stand-alone-track-buttons{
+    display: flex;
+    width: fit-content;
+}
+
 /*==================================================*/
 /*================== AUDIO PLAYER ==================*/
 /*==================================================*/
@@ -992,4 +1046,15 @@ dd {
         font-size: 17px;
         padding: 14px;
     }
+
 }
+
+@media (max-width: 600px) {
+
+    .favorites-tab .results {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+

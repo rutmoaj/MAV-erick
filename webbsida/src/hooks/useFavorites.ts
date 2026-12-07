@@ -1,5 +1,5 @@
-import {useState} from "react";
-import {addTrackToFavorites, removeTrackFromFavorites} from "../api/userServiceApi.ts";
+import {useEffect, useState} from "react";
+import {addTrackToFavorites, getAllFavoriteTracks, removeTrackFromFavorites} from "../api/userServiceApi.ts";
 
 export type FavoritesState = {
     favorites: string[]
@@ -9,6 +9,14 @@ export type FavoritesState = {
 export function useFavorites(sessionId: string | null, reportError: (e:string) => void):FavoritesState {
 
     const [favorites, setFavorites] = useState<string[]>([]);
+
+    useEffect(() => {
+        if(!sessionId) return;
+
+        getAllFavoriteTracks(sessionId)
+            .then(tracks => setFavorites(tracks))
+            .catch(e => reportError(e.message));
+    }, [sessionId]);
 
     function toggleFavorite(trackToToggle: string): void {
         if(!sessionId){
