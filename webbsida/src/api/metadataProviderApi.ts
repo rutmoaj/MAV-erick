@@ -47,9 +47,8 @@ export async function fetchStandAloneTracks(ids: string[]): Promise<StandAloneTr
     const response = await createRequest(`${METADATA_PROVIDER_URL}/standalonetracks`,
         {
             method: 'POST',
-            body: JSON.stringify({
-                ids: ids
-            })
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(ids)
         });
 
     if (!response.ok) {
