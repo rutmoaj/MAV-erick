@@ -7,6 +7,8 @@ set -e
 mkdir -p datagatherer/music
 mkdir -p datagatherer/data
 mkdir -p datagatherer/thumbnails
+mkdir -p userservice/data
+mkdir -p metadataprovider/data
 
 echo "Building Docker image..."
 docker compose build

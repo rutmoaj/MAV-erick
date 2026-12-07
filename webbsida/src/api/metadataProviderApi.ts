@@ -16,8 +16,8 @@ export async function searchFromApi(criteria: SearchCriteria, signal?: AbortSign
     }
     const query = params.toString();
     const url = query
-        ? `${METADATA_PROVIDER_URL}/tracks/search?${query}`
-        : `${METADATA_PROVIDER_URL}/search`;
+        ? `${METADATA_PROVIDER_URL}/albums?${query}`
+        : `${METADATA_PROVIDER_URL}/albums`;
 
     const response = await createRequest(url, {signal});
     if(!response.ok){
