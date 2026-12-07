@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 
 import jakarta.persistence.EntityNotFoundException;
 import se.yrgo.metadataprovider.dto.AlbumListDto;
-import se.yrgo.metadataprovider.dto.TrackDto;
+import se.yrgo.metadataprovider.dto.StandaloneTrack;
 import se.yrgo.metadataprovider.entity.*;
 import se.yrgo.metadataprovider.repository.*;
 import se.yrgo.metadataprovider.service.AlbumSearchService;
@@ -53,8 +53,8 @@ public class CatalogController {
         return ResponseEntity.ok(albumService.searchAlbums(page, size));
     }
 
-    @PostMapping("/tracks")
-    public ResponseEntity<List<TrackDto>> getListOfTracksById(@RequestBody List<String> ids) {
+    @PostMapping("/standalonetracks")
+    public ResponseEntity<List<StandaloneTrack>> getListOfTracksById(@RequestBody List<String> ids) {
         return ResponseEntity.ok(trackService.getListOfTracksById(ids));
     }
 
