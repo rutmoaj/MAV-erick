@@ -19,7 +19,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import jakarta.validation.Valid;
 import se.yrgo.UserService.config.SecurityConfig;
-import se.yrgo.UserService.data.UserRepository;
+import se.yrgo.UserService.repository.UserRepository;
 import se.yrgo.UserService.domain.User;
 import se.yrgo.UserService.dto.LoginRequest;
 import se.yrgo.UserService.dto.RegisterRequest;

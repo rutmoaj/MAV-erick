@@ -1,4 +1,4 @@
-package se.yrgo.UserService.data;
+package se.yrgo.UserService.repository;
 
 import java.util.Optional;
 
