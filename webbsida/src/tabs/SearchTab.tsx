@@ -4,7 +4,6 @@ import type {FavoritesState} from "../hooks/useFavorites.ts";
 import {useSearch} from "../hooks/useSearch.ts";
 import AlbumSearchBox from "../components/AlbumSearchBox.tsx";
 import PageControls from "../components/PageControls.tsx";
-import {useEffect, useRef} from "react";
 import {FAKE_ALBUM} from "../util/generalUtils.ts";
 
 
