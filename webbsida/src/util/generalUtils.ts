@@ -1,3 +1,5 @@
+import type {Album} from "./types.ts";
+
 export function randomInclusive(min:number, max:number):number {
     return Math.floor(Math.random() * (max - min + 1)) + min;
 }
@@ -58,4 +60,9 @@ export function extensionFromMime(mime: string | null): string {
     if (!mime) return "";
     const base = mime.split(";")[0].trim().toLowerCase();
     return MIME_TO_EXT[base] ?? "";
+}
+
+export const FAKE_ALBUM:Album = {
+    artist: "", coverThumbnailUrl: "bad", coverUrl: "bad", genre: "", id: 0, title: "", tracks: [], year: ""
+
 }
