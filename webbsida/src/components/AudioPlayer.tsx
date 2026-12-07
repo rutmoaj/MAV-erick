@@ -20,18 +20,21 @@ function AudioPlayer({trackPlaylist,nextTrack, prevTrack, randomTrack, disablePl
     const[lyricsOn, setLyricsOn] = useState<boolean>(false);
     const[lyrics, setLyrics] = useState<string | null>(null);
     const[shuffleOn, setShuffleOn] = useState<boolean>(false);
+    const[lyricsLoading, setLyricsLoading] = useState<boolean>(false);
 
     function toggleShuffle() {
         setShuffleOn(!shuffleOn)
     }
 
     useEffect(() => {
+        setLyricsLoading(true);
         fetchLyrics(trackPlaylist.tracks[trackPlaylist.currentIndex].hashId)
             .then(setLyrics)
             .catch(e => {
                 setLyrics(null);
                 reportError(e.message)
-            });
+            })
+            .finally(() => setLyricsLoading(false));
         return () => {setLyrics(null)}
     },[trackPlaylist]);
 
@@ -65,9 +68,10 @@ function AudioPlayer({trackPlaylist,nextTrack, prevTrack, randomTrack, disablePl
                 isMuted={isMuted}
             />
             {
-                lyricsOn && lyrics &&
+                lyricsOn &&
                 <LyricsPlayer
                     lyrics={lyrics}
+                    loading={lyricsLoading}
                     imageSrc={trackPlaylist.coverUrl}
                     currentTimeSeconds={currentTime}
                     setCurrentTimeSeconds={changeCurrentTime}

@@ -3,6 +3,7 @@ package se.yrgo.metadataprovider.entity;
 import java.util.ArrayList;
 import java.util.List;
 import jakarta.persistence.*;
+import se.yrgo.metadataprovider.dto.IncomingTrack;
 
 @Entity
 public class Album {
@@ -12,31 +13,37 @@ public class Album {
     private String title;
     @ManyToOne
     private Artist artist;
-    private Integer releaseYear;
+    private String releaseYear;
     private String genre;
     private String coverUrl;
     private String coverThumbnailUrl;
-    private boolean recommended;
 
     @OneToMany(mappedBy = "album")
     private List<Track> tracks = new ArrayList<>();
-    private int trackCount;
 
     public Album() {
     }
 
-    public Album(Long id, String title, Artist artist, Integer releaseYear, String genre, String coverUrl,
-            String coverThumbnailUrl,
-            boolean recommended, int trackCount) {
-        this.id = id;
+    public Album(String title, Artist artist, String releaseYear, String genre, String coverUrl,
+            String coverThumbnailUrl) {
         this.title = title;
         this.artist = artist;
         this.releaseYear = releaseYear;
         this.genre = genre;
         this.coverUrl = coverUrl;
         this.coverThumbnailUrl = coverThumbnailUrl;
-        this.recommended = recommended;
-        this.trackCount = trackCount;
+
+    }
+
+    public static Album of(IncomingTrack dto, Artist artist) {
+        return new Album(
+                dto.album(),
+                artist,
+                dto.year(),
+                dto.genre(),
+                dto.coverUrl(),
+                dto.coverThumbnailUrl()
+        );
     }
 
     public Long getId() {
@@ -63,11 +70,11 @@ public class Album {
         this.artist = artist;
     }
 
-    public Integer getReleaseYear() {
+    public String getReleaseYear() {
         return releaseYear;
     }
 
-    public void setReleaseYear(Integer releaseYear) {
+    public void setReleaseYear(String releaseYear) {
         this.releaseYear = releaseYear;
     }
 
@@ -95,28 +102,12 @@ public class Album {
         this.coverThumbnailUrl = coverThumbnailUrl;
     }
 
-    public boolean isRecommended() {
-        return recommended;
-    }
-
-    public void setRecommended(boolean recommended) {
-        this.recommended = recommended;
-    }
-
     public List<Track> getTracks() {
         return tracks;
     }
 
     public void setTracks(List<Track> tracks) {
         this.tracks = tracks;
-    }
-
-    public int getTrackCount() {
-        return trackCount;
-    }
-
-    public void setTrackCount(int trackCount) {
-        this.trackCount = trackCount;
     }
 
 }

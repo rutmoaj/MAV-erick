@@ -3,6 +3,7 @@ package se.yrgo.metadataprovider.entity;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.*;
+import se.yrgo.metadataprovider.dto.IncomingTrack;
 
 @Entity
 public class Track {
@@ -14,11 +15,6 @@ public class Track {
     private int durationSeconds;
     private long fileSizeBytes;
     private String fileUrl;
-    private String artist;
-    private String genre;
-    private String year;
-    private String coverUrl;
-    private String coverThumbnailUrl;
 
     @JsonIgnore
     private String lyrics;
@@ -31,9 +27,7 @@ public class Track {
     }
 
     public Track(String hashId, String title, int trackNumber, int discNumber, int durationSeconds,
-            long fileSizeBytes, String fileUrl, String artist, String genre, String year, String coverUrl,
-            String coverThumbnailUrl,
-            String lyrics) {
+                 long fileSizeBytes, String fileUrl, String lyrics, Album album) {
         this.hashId = hashId;
         this.title = title;
         this.trackNumber = trackNumber;
@@ -41,13 +35,23 @@ public class Track {
         this.durationSeconds = durationSeconds;
         this.fileSizeBytes = fileSizeBytes;
         this.fileUrl = fileUrl;
-        this.artist = artist;
-        this.genre = genre;
-        this.year = year;
-        this.coverUrl = coverUrl;
-        this.coverThumbnailUrl = coverThumbnailUrl;
         this.lyrics = lyrics;
+        this.album = album;
 
+    }
+
+    public static Track of(IncomingTrack dto, Album album) {
+        return new Track(
+                dto.hashId(),
+                dto.title(),
+                dto.trackNumber(),
+                dto.discNumber(),
+                dto.durationSeconds(),
+                dto.fileSizeBytes(),
+                dto.fileUrl(),
+                dto.lyrics(),
+                album
+        );
     }
 
     public String getHashId() {
@@ -112,46 +116,6 @@ public class Track {
 
     public void setFileUrl(String fileUrl) {
         this.fileUrl = fileUrl;
-    }
-
-    public String getArtist() {
-        return artist;
-    }
-
-    public void setArtist(String artist) {
-        this.artist = artist;
-    }
-
-    public String getGenre() {
-        return genre;
-    }
-
-    public void setGenre(String genre) {
-        this.genre = genre;
-    }
-
-    public String getYear() {
-        return year;
-    }
-
-    public void setYear(String year) {
-        this.year = year;
-    }
-
-    public String getCoverUrl() {
-        return coverUrl;
-    }
-
-    public void setCoverUrl(String coverUrl) {
-        this.coverUrl = coverUrl;
-    }
-
-    public String getCoverThumbnailUrl() {
-        return coverThumbnailUrl;
-    }
-
-    public void setCoverThumbnailUrl(String coverThumbnailUrl) {
-        this.coverThumbnailUrl = coverThumbnailUrl;
     }
 
     public String getLyrics() {
