@@ -26,7 +26,8 @@ public class CatalogSyncService {
     }
 
     public void syncFromDataGatherer() {
-        ResponseEntity<IncomingTrack[]> response = restTemplate.getForEntity("http://localhost:9000/metadata",
+        ResponseEntity<IncomingTrack[]> response = restTemplate.postForEntity("http://localhost:9000/metadata/scan",
+                null,
                 IncomingTrack[].class);
 
         IncomingTrack[] incomingTracks = response.getBody();
