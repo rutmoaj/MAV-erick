@@ -53,10 +53,10 @@ function FavoritesTab({account, reportError, trackPlaylist, favorites, setTrackP
 
     return (
         <div className="favorites-tab">
-            <h1>{favoriteTracks.length > 0 ?
+            <h2>{favoriteTracks.length > 0 ?
                 `You have ${favoriteTracks.length} favorite track${favoriteTracks.length > 1 ? "s" : ""}`
                 : `You have no favorite tracks`}
-            </h1>
+            </h2>
             <div className="results">
                 {favoriteTracks.map((track, i) =>
                     <div key={track.hashId} className="favorite-track">

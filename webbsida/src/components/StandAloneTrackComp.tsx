@@ -34,13 +34,14 @@ function StandAloneTrackComp({track, onClick, isPlaying, isFavorited, favorite }
             <div className="stand-alone-track-right-side">
                 <div className="stand-alone-track-description">
                     <p className="stand-alone-track-title">{track.title}</p>
-                    <p>{track.artist}</p>
-                    <p>{track.genre}</p>
-                    <p>{track.year}</p>
+                    <p>{track.artist} - {track.genre}</p>
+                    <p>{track.album}</p>
                 </div>
                 <div className="stand-alone-track-buttons">
                     <SvgIcon iconScale={0.8} label={isFavorited ? "unfavorite" : "favorite"} icon={isFavorited ? favoriteIcon : notFavoriteIcon} onClick={favorite}/>
+                    <div className={isPlaying ? "floating" : ""}>
                     <SvgIcon label={"play"} icon={isPlaying ? note :playIcon} onClick={isPlaying ? null : onClick}/>
+                    </div>
                 </div>
             </div>
 

@@ -24,6 +24,9 @@ export interface Track {
     discNumber: number;
     durationSeconds: number;
     fileUrl: string;
+
+    // This doesn't actually exist.
+    coverUrl?: string;
 }
 
 export interface StandAloneTrack {

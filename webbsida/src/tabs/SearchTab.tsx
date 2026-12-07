@@ -34,7 +34,7 @@ function SearchTab({trackPlaylist, setTrackPlaylist, favorites, reportError}: Se
         <>
             <ResetDatabaseButton search={search} reportError={reportError}/>
             <div className="search-tab">
-                <h1 className="search-title">Search</h1>
+                <h2 className="search-title">Browse any album in the collection</h2>
                 <AlbumSearchBox search={search}/>
                 <PageControls pageInfo={pageMetadata} nextPage={nextPage} prevPage={prevPage}/>
 

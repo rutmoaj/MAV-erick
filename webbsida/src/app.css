@@ -7,7 +7,7 @@
     --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
     --mono: ui-monospace, Consolas, monospace;
     color-scheme: dark;
-    font-family: sans-serif;
+    font-family: noto-sans, sans-serif;
     letter-spacing: 0.18px;
     color: var(--text);
     background: var(--bg);
@@ -17,7 +17,7 @@
     -moz-osx-font-smoothing: grayscale;
     --text: #9ca3af;
     --text-h: #f3f4f6;
-    --bg: #1c1c1c;
+    --bg: #131313;
     --border: #2e303a;
     --code-bg: #1f2028;
     --accent: #c084fc;
@@ -71,7 +71,7 @@ h2 {
     font-size: 24px;
     line-height: 118%;
     letter-spacing: -0.24px;
-    margin: 0 0 8px;
+    margin: 0 0 16px;
     @media (max-width: 1024px) {
         font-size: 20px;
     }
@@ -168,6 +168,11 @@ main {
     color: #040000;
     font-style: italic;
     text-shadow: 0 0 10px #d10000;
+    cursor: pointer;
+    transition: 300ms ease-in-out;
+    &:hover {
+        transform: scale(1.05);
+    }
 }
 
 .account-box {
@@ -350,7 +355,8 @@ main {
 }
 
 .search-title{
-    margin-top: 0;
+    margin-bottom: 30px;
+    font-style: italic;
 }
 
 .search-box-form {
@@ -594,6 +600,7 @@ dd {
 .stand-alone-track{
     text-align: left;
     border: 1px solid var(--border);
+    background-color: rgb(101 2 2 / 0.15);
     border-radius: 10px;
     display: flex;
     gap: 10px;
@@ -614,6 +621,9 @@ dd {
 .stand-alone-track-title{
     font-weight: bold;
     font-size: 20px;
+    @media(max-width: 1750px){
+        font-size: 18px;
+    }
 }
 
 .stand-alone-track-description{
@@ -629,6 +639,21 @@ dd {
 .stand-alone-track-buttons{
     display: flex;
     width: fit-content;
+}
+
+.floating{
+    width: fit-content;
+    height: fit-content;
+    animation: float 200ms infinite alternate;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(-2px);
+    }
+    to {
+        transform: translateY(2px);
+    }
 }
 
 /*==================================================*/
