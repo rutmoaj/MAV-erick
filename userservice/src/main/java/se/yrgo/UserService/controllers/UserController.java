@@ -1,17 +1,16 @@
 package se.yrgo.UserService.controllers;
 
 import java.util.Map;
-import java.util.Set;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -19,26 +18,24 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
 import jakarta.validation.Valid;
+import se.yrgo.UserService.config.SecurityConfig;
 import se.yrgo.UserService.data.UserRepository;
 import se.yrgo.UserService.domain.User;
-import se.yrgo.UserService.dto.ChangePasswordRequest;
 import se.yrgo.UserService.dto.LoginRequest;
 import se.yrgo.UserService.dto.RegisterRequest;
 import se.yrgo.UserService.dto.SessionIdDto;
 import se.yrgo.UserService.dto.UserDto;
 import se.yrgo.UserService.security.SessionManager;
 
-// @CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("/user")
 public class UserController {
     private final UserRepository data;
-    private final PasswordEncoder encoder;
     private final SessionManager sessionManager;
+    private static BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
-    public UserController(UserRepository data, PasswordEncoder encoder, SessionManager sessionManager) {
+    public UserController(UserRepository data, SessionManager sessionManager) {
         this.data = data;
-        this.encoder = encoder;
         this.sessionManager = sessionManager;
     }
 
@@ -49,10 +46,10 @@ public class UserController {
         User preExistingUser = data.findByUsername(req.username()).orElse(null);
 
         if (preExistingUser != null) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).build();
+            throw new IllegalArgumentException("User already exists!");
         }
 
-       User user = new User(req.name(), req.username(), req.password());
+       User user = new User(req.name(), req.username(), encoder.encode(req.password()));
 
        data.save(user);
 
@@ -67,8 +64,8 @@ public class UserController {
 
         User user = data.findByUsername(req.username()).orElse(null);
         
-        if (user == null || !user.getPassword().equals(req.password())) {
-            return ResponseEntity.badRequest().build();
+        if (user == null || !encoder.matches(req.password(), user.getHashedPassword())) {
+            throw new IllegalArgumentException("Wrong login info!");
         }
 
         SessionIdDto sessionId = new SessionIdDto(sessionManager.createSession(user));
@@ -102,20 +99,6 @@ public class UserController {
 
         return ResponseEntity.ok(UserDto.createUserDto(user));
     }
-
-    // @PutMapping("/change-password")
-    // public ResponseEntity<UserDto> changePassword(
-    //         @RequestAttribute("userId") Long userId,
-    //         @Valid @RequestBody ChangePasswordRequest req) {
-
-    //     User user = data.findById(userId)
-    //             .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
-
-    //     user.setPassword(encoder.encode(req.newPassword()));
-    //     data.save(user);
-
-    //     return ResponseEntity.noContent().build();
-    // }
 
     @GetMapping("/favourite-songs")
     public ResponseEntity<?> showFavouriteSongs(@RequestHeader("sessionId") String sessionId) {

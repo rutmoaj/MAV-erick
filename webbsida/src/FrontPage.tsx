@@ -82,6 +82,7 @@ function FrontPage() {
                     randomTrack={randomTrack}
                     disablePlaylist={disablePlaylist}
                     downloadTrack={downloadTrack}
+                    reportError={reportError}
                 />
             }
             <ArtistGif artist={trackPlaylist?.artist}/>

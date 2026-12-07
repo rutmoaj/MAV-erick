@@ -3,6 +3,7 @@ import AudioPlayerBar from "./AudioPlayerBar.tsx";
 import LyricsPlayer from "./LyricsPlayer.tsx";
 import type {TrackPlaylist} from "../util/types.ts";
 import {useEffect, useState} from "react";
+import {fetchLyrics} from "../api/metadataProviderApi.ts";
 
 type AudioPlayerProps = {
     trackPlaylist: TrackPlaylist;
@@ -11,9 +12,10 @@ type AudioPlayerProps = {
     randomTrack: () => void;
     disablePlaylist : () => void;
     downloadTrack : () => void;
+    reportError : (e:string) => void;
 }
 
-function AudioPlayer({trackPlaylist,nextTrack, prevTrack, randomTrack, disablePlaylist, downloadTrack}: AudioPlayerProps) {
+function AudioPlayer({trackPlaylist,nextTrack, prevTrack, randomTrack, disablePlaylist, downloadTrack, reportError}: AudioPlayerProps) {
 
     const[lyricsOn, setLyricsOn] = useState<boolean>(false);
     const[lyrics, setLyrics] = useState<string | null>(null);
@@ -23,16 +25,13 @@ function AudioPlayer({trackPlaylist,nextTrack, prevTrack, randomTrack, disablePl
         setShuffleOn(!shuffleOn)
     }
 
-    // This is to simulate lyrics fetching from the API. The final Track object will not include lyrics
     useEffect(() => {
-        setTimeout(() => {
-            const fetchedLyrics = trackPlaylist.tracks[trackPlaylist.currentIndex].lyrics;
-            if(!fetchedLyrics){
-                setLyricsOn(false);
-            }
-            setLyrics(fetchedLyrics);
-        }, 1000);
-
+        fetchLyrics(trackPlaylist.tracks[trackPlaylist.currentIndex].hashId)
+            .then(setLyrics)
+            .catch(e => {
+                setLyrics(null);
+                reportError(e.message)
+            });
         return () => {setLyrics(null)}
     },[trackPlaylist]);
 
@@ -69,7 +68,7 @@ function AudioPlayer({trackPlaylist,nextTrack, prevTrack, randomTrack, disablePl
                 lyricsOn && lyrics &&
                 <LyricsPlayer
                     lyrics={lyrics}
-                    imageSrc={trackPlaylist.tracks[trackPlaylist.currentIndex]?.coverUrl ?? ""}
+                    imageSrc={trackPlaylist.coverUrl}
                     currentTimeSeconds={currentTime}
                     setCurrentTimeSeconds={changeCurrentTime}
                     disableLyricsOverlay={() => setLyricsOn(false)}

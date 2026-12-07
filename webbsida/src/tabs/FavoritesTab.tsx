@@ -1,26 +1,8 @@
 import type {AccountState} from "../hooks/useAccount.ts";
 import {useEffect, useState} from "react";
 import {getAllFavoriteTracks} from "../api/userServiceApi.ts";
-import type {Track, TrackPlaylist} from "../util/types.ts";
-
-function hashIdToTrack(hashId: string): Track {
-    return {
-        hashId: hashId,
-        title: "string",
-        artist: "string",
-        genre: "string",
-        album: "string",
-        year: "string",
-        lyrics: "",
-        trackNumber: 1,
-        discNumber: 1,
-        durationSeconds: 5,
-        fileSizeBytes: 4,
-        fileUrl: "http://localhost:9000/files/track/" + hashId,
-        coverUrl: "",
-        coverThumbnailUrl: ""
-    }
-}
+import type {StandAloneTrack, TrackPlaylist} from "../util/types.ts";
+import {fetchStandAloneTracks} from "../api/metadataProviderApi.ts";
 
 type FavoritesTabProps = {
     account: AccountState,
@@ -36,17 +18,35 @@ function FavoritesTab({account, reportError, trackPlaylist, setTrackPlaylist}: F
          return <h1>You are not logged in!</h1>
      }
 
-    const [favoriteTracks, setFavoriteTracks] = useState<Track[]>([]);
+    const [favoriteTracks, setFavoriteTracks] = useState<StandAloneTrack[]>([]);
 
     useEffect(() => {
         if (!account.sessionId) return;
 
         getAllFavoriteTracks(account.sessionId)
-            .then(results => setFavoriteTracks(results.map(s => hashIdToTrack(s))))
+            .then(ids => {
+                if(!ids.length){
+                    setFavoriteTracks([]);
+                    return;
+                }
+
+                fetchStandAloneTracks(ids)
+                    .then(setFavoriteTracks)
+                    .catch(e => reportError(e.message))
+            })
             .catch(e => reportError(e.message));
     }, [account.sessionId]);
 
-
+    function selectTrack(track:StandAloneTrack, index: number) {
+        setTrackPlaylist({
+            albumId: -1,
+            coverUrl: track.coverUrl,
+            artist: track.artist,
+            album: track.album,
+            tracks: favoriteTracks,
+            currentIndex: index,
+        })
+    }
 
     return (
         <div className="favorites-tab">
@@ -58,19 +58,11 @@ function FavoritesTab({account, reportError, trackPlaylist, setTrackPlaylist}: F
                 {favoriteTracks.map((track, i) =>
                     <div key={track.hashId} className="favorite-track">
                         <p style={{color: trackPlaylist && trackPlaylist.currentIndex === i && trackPlaylist.album === "favorites" ? "green" : "white"}}
-                           onClick={() => setTrackPlaylist({
-                               albumId: "favorites",
-                               artist: "favorites",
-                               album: "favorites",
-                               tracks: favoriteTracks,
-                               currentIndex: i,
-                           })}>{track.hashId}</p>
+                           onClick={() => selectTrack(track, i)}>{track.hashId}</p>
                     </div>
                 )}
             </div>
         </div>
-
-
     )
 
 }
