@@ -39,8 +39,8 @@ public class TrackService {
                 track.getDurationSeconds(),
                 track.getFileUrl(),
                 track.getAlbum() != null ? track.getAlbum().getTitle() : null,
-                track.getAlbum() != null ? track.getAlbum().getGenre() : null,
                 artistName,
+                track.getAlbum() != null ? track.getAlbum().getGenre() : null,
                 track.getAlbum() != null ? track.getAlbum().getReleaseYear()  : null,
                 track.getAlbum() != null ? track.getAlbum().getCoverUrl() : null,
                 track.getAlbum() != null ? track.getAlbum().getCoverThumbnailUrl() : null
