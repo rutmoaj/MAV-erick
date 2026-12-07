@@ -20,6 +20,7 @@ import se.yrgo.metadataprovider.service.AlbumSearchService;
 import se.yrgo.metadataprovider.service.CatalogSyncService;
 import se.yrgo.metadataprovider.service.TrackService;
 
+@CrossOrigin(origins = "*")
 @RestController
 public class CatalogController {
     private final CatalogSyncService syncService;
