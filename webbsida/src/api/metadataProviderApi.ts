@@ -34,10 +34,10 @@ export async function searchFromApi(criteria: SearchCriteria, page: number | nul
 }
 
 
-export async function fetchLyrics(hashId: string): Promise<string> {
+export async function fetchLyrics(hashId: string): Promise<string | null> {
     const response = await createRequest(`${METADATA_PROVIDER_URL}/tracks/lyrics/${hashId}`);
     if (!response.ok) {
-        throw new Error(await getErrorMessage(response));
+        return null;
     }
     return response.text();
 }
