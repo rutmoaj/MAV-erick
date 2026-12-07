@@ -19,6 +19,7 @@ function SearchTab({trackPlaylist, setTrackPlaylist, favorites, reportError}: Se
         search,
         prevPage,
         nextPage,
+        pageMetadata
     } = useSearch(reportError);
 
 
@@ -29,10 +30,15 @@ function SearchTab({trackPlaylist, setTrackPlaylist, favorites, reportError}: Se
         <div className="search-tab">
             <h1>Search</h1>
             <AlbumSearchBox search={search}/>
+
             <div className="page-control">
                 <button onClick={() => prevPage()}>Previous page</button>
-                <span>Page {results?.page} of {results?.totalPages}</span>
+                <span>Page {pageMetadata.currentPage} of {pageMetadata.totalPages}</span>
                 <button onClick={() => nextPage()}>Next page</button>
+            </div>
+            <div>
+                <p>{pageMetadata.totalResults} results</p>
+                <p>{(pageMetadata.currentPage - 1) * pageMetadata.pageSize + 1} - {Math.min(pageMetadata.currentPage * pageMetadata.pageSize, pageMetadata.totalResults)}</p>
             </div>
 
             <div className="results">

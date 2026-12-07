@@ -365,6 +365,7 @@ main {
 /*================================================*/
 .search-tab {
     padding: 20px;
+    min-height: 1000px;
     margin-bottom: 100px;
 }
 

@@ -4,11 +4,24 @@ import {searchFromApi} from "../api/metadataProviderApi.ts";
 
 let lastSearchCriteria = {}
 
+export interface PageInfo {
+    currentPage: number;
+    pageSize: number;
+    totalPages: number;
+    totalResults: number;
+}
+
 export function useSearch(reportError:(e:string) => void) {
 
     const [results, setResults] = useState<AlbumResults | null>(null);
     const [currentPage, setCurrentPage] = useState<number>(1);
     const controllerRef = useRef<AbortController | null>(null);
+    const [pageMetadata, setPageMetadata] = useState<PageInfo>({
+        currentPage: 1,
+        pageSize: 0,
+        totalPages: 1,
+        totalResults: 0
+    })
 
     useEffect(() => {
         search({}, null);
@@ -16,6 +29,7 @@ export function useSearch(reportError:(e:string) => void) {
 
 
     function search(searchCriteria:SearchCriteria, page:number | null):void {
+        setResults(null)
         controllerRef.current?.abort();
         const controller = new AbortController();
         controllerRef.current = controller;
@@ -25,6 +39,12 @@ export function useSearch(reportError:(e:string) => void) {
                 if (controller.signal.aborted) return;
                 lastSearchCriteria = searchCriteria;
                 setResults(results)
+                setPageMetadata({
+                    currentPage: results.page,
+                    pageSize: results.pageSize,
+                    totalPages: results.totalPages,
+                    totalResults: results.totalResults
+                })
             })
             .catch(e => {
                 if (controller.signal.aborted) return;
@@ -36,7 +56,7 @@ export function useSearch(reportError:(e:string) => void) {
 
     function prevPage(){
         if(!results) return;
-        if(currentPage <= 0) return;
+        if(currentPage <= 1) return;
         setCurrentPage(prev => prev - 1)
     }
 
@@ -55,5 +75,6 @@ export function useSearch(reportError:(e:string) => void) {
         search,
         nextPage,
         prevPage,
+        pageMetadata
     };
 }
