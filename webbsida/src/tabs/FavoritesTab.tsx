@@ -2,23 +2,7 @@ import type {AccountState} from "../hooks/useAccount.ts";
 import {useEffect, useState} from "react";
 import {getAllFavoriteTracks} from "../api/userServiceApi.ts";
 import type {StandAloneTrack, TrackPlaylist} from "../util/types.ts";
-
-function hashIdToTrack(hashId: string): StandAloneTrack {
-    return {
-        hashId: hashId,
-        title: "string",
-        artist: "string",
-        genre: "string",
-        album: "string",
-        year: "string",
-        trackNumber: 1,
-        discNumber: 1,
-        durationSeconds: 5,
-        fileUrl: "http://localhost:9000/files/track/" + hashId,
-        coverUrl: "",
-        coverThumbnailUrl: ""
-    }
-}
+import {fetchStandAloneTracks} from "../api/metadataProviderApi.ts";
 
 type FavoritesTabProps = {
     account: AccountState,
@@ -40,11 +24,18 @@ function FavoritesTab({account, reportError, trackPlaylist, setTrackPlaylist}: F
         if (!account.sessionId) return;
 
         getAllFavoriteTracks(account.sessionId)
-            .then(results => setFavoriteTracks(results.map(s => hashIdToTrack(s))))
+            .then(ids => {
+                if(!ids.length){
+                    setFavoriteTracks([]);
+                    return;
+                }
+
+                fetchStandAloneTracks(ids)
+                    .then(setFavoriteTracks)
+                    .catch(e => reportError(e.message))
+            })
             .catch(e => reportError(e.message));
     }, [account.sessionId]);
-
-
 
     return (
         <div className="favorites-tab">

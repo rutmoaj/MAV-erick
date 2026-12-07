@@ -1,5 +1,5 @@
 import {createRequest, getErrorMessage, parseResponseToJson} from "./apiUtils.ts";
-import type {AlbumResults, SearchCriteria} from "../util/types.ts";
+import type {AlbumResults, SearchCriteria, StandAloneTrack} from "../util/types.ts";
 
 const METADATA_PROVIDER_URL = "http://localhost:9001";
 
@@ -24,4 +24,30 @@ export async function searchFromApi(criteria: SearchCriteria, signal?: AbortSign
         throw new Error(await getErrorMessage(response));
     }
     return parseResponseToJson<AlbumResults>(response);
+}
+
+
+export async function fetchLyrics(hashId:string):Promise<string>{
+    const response = await createRequest(`${METADATA_PROVIDER_URL}/tracks/lyrics/${hashId}`);
+    if(!response.ok){
+        throw new Error(await getErrorMessage(response));
+    }
+    return response.text();
+}
+
+
+export async function fetchStandAloneTracks(ids: string[]):Promise<StandAloneTrack[]> {
+    const response = await createRequest(`${METADATA_PROVIDER_URL}/tracks/${ids[0]}`,
+        {
+            method: 'POST',
+            body: JSON.stringify({
+                ids: ids
+            })
+        });
+
+    if (!response.ok){
+        throw new Error(await getErrorMessage(response));
+    }
+
+    return parseResponseToJson<StandAloneTrack[]>(response);
 }
