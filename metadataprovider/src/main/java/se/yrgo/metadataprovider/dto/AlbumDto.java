@@ -2,8 +2,6 @@ package se.yrgo.metadataprovider.dto;
 
 import java.util.List;
 
-import se.yrgo.metadataprovider.entity.Track;
-
 public record AlbumDto(
         Long id,
         String title,
@@ -12,5 +10,5 @@ public record AlbumDto(
         String year,
         String coverUrl,
         String coverThumbnailUrl,
-        List<Track> tracks) {
+        List<TrackDto> tracks) {
 }
