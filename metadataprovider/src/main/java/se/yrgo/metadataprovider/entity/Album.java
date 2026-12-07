@@ -15,6 +15,7 @@ public class Album {
     private Integer releaseYear;
     private String genre;
     private String coverUrl;
+    private String coverThumbnailUrl;
     private boolean recommended;
 
     @OneToMany(mappedBy = "album")
@@ -25,6 +26,7 @@ public class Album {
     }
 
     public Album(Long id, String title, Artist artist, Integer releaseYear, String genre, String coverUrl,
+            String coverThumbnailUrl,
             boolean recommended, int trackCount) {
         this.id = id;
         this.title = title;
@@ -32,6 +34,7 @@ public class Album {
         this.releaseYear = releaseYear;
         this.genre = genre;
         this.coverUrl = coverUrl;
+        this.coverThumbnailUrl = coverThumbnailUrl;
         this.recommended = recommended;
         this.trackCount = trackCount;
     }
@@ -82,6 +85,14 @@ public class Album {
 
     public void setCoverUrl(String coverHashId) {
         this.coverUrl = coverHashId;
+    }
+
+    public String getCoverThumbnailUrl() {
+        return coverThumbnailUrl;
+    }
+
+    public void setCoverThumbnailUrl(String coverThumbnailUrl) {
+        this.coverThumbnailUrl = coverThumbnailUrl;
     }
 
     public boolean isRecommended() {
