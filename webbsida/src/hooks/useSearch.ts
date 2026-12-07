@@ -2,7 +2,7 @@ import {useEffect, useRef, useState} from "react";
 import type {AlbumResults, SearchCriteria} from "../util/types.ts";
 import {searchFromApi} from "../api/metadataProviderApi.ts";
 
-let lastSearchCriteria = {}
+let lastSearchCriteria: SearchCriteria|null = null;
 
 export interface PageInfo {
     currentPage: number;
@@ -12,7 +12,6 @@ export interface PageInfo {
 }
 
 export function useSearch(reportError:(e:string) => void) {
-
     const [results, setResults] = useState<AlbumResults | null>(null);
     const [currentPage, setCurrentPage] = useState<number>(1);
     const controllerRef = useRef<AbortController | null>(null);
@@ -23,10 +22,6 @@ export function useSearch(reportError:(e:string) => void) {
         totalPages: 1,
         totalResults: 0
     })
-
-    useEffect(() => {
-        search({}, null);
-    }, []);
 
 
     function search(searchCriteria:SearchCriteria, page:number | null):void {
@@ -71,6 +66,7 @@ export function useSearch(reportError:(e:string) => void) {
     }
 
     useEffect(() => {
+        if(!lastSearchCriteria) return;
         search(lastSearchCriteria, currentPage);
     }, [currentPage]);
 

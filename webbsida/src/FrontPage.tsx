@@ -1,4 +1,3 @@
-import {useFrontPage} from "./hooks/useFrontPage.ts";
 import SearchTab from "./tabs/SearchTab.tsx";
 import AudioPlayer from "./components/AudioPlayer.tsx";
 import {ArtistGif} from "./util/gifMaker.tsx";
@@ -12,18 +11,17 @@ import ErrorPopUp from "./components/ErrorPopUp.tsx";
 import AccountBox from "./components/AccountBox.tsx";
 import FavoritesTab from "./tabs/FavoritesTab.tsx";
 import AboutTab from "./tabs/AboutTab.tsx";
+import {useLoaderData} from "react-router-dom";
 
-
+let renders = 0;
 function FrontPage() {
+    console.log("Render " + renders++);
+
+    const currentTab: string = useLoaderData();
+
     const {error, reportError} = useError();
     const account = useAccount(reportError);
     const favorites = useFavorites(account.sessionId, reportError);
-
-    const {
-        currentTab,
-        setCurrentTab,
-        tabs
-    } = useFrontPage();
 
     const {
         trackPlaylist,
@@ -37,14 +35,14 @@ function FrontPage() {
 
 
     function resolveTab() {
-        if (currentTab === "Search") {
+        if (currentTab === "search") {
             return <SearchTab
                 trackPlaylist={trackPlaylist}
                 setTrackPlaylist={setTrackPlaylist}
                 favorites={favorites}
                 reportError={reportError}
             />;
-        } else if (currentTab === "Your Favorites") {
+        } else if (currentTab === "favorites") {
             return <FavoritesTab
                 account={account}
                 reportError={reportError}
@@ -52,10 +50,10 @@ function FrontPage() {
                 trackPlaylist={trackPlaylist}
                 setTrackPlaylist={setTrackPlaylist}
             />
-        } else if (currentTab === "About") {
+        } else if (currentTab === "about") {
             return <AboutTab/>
         }
-        return <h1>{currentTab}</h1>
+        return <h1>404 - NOT FOUND</h1>
     }
 
     return (
@@ -65,9 +63,7 @@ function FrontPage() {
                     accountBox={<AccountBox account={account}/>}
                 />
                 <Tabs
-                    tabs={tabs}
                     currentTab={currentTab}
-                    setCurrentTab={setCurrentTab}
                 />
 
                 <div className="container">

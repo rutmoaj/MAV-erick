@@ -1,21 +1,27 @@
-import type {Tab} from "../hooks/useFrontPage.ts";
+import {useNavigate} from "react-router-dom";
 
 type TabsProps = {
-    tabs: Tab[];
-    currentTab: Tab;
-    setCurrentTab: (tab: Tab) => void;
+    currentTab: string;
 }
 
-function Tabs({tabs, currentTab, setCurrentTab}: TabsProps) {
+export const TABS = {
+    search: "Search",
+    recommended: "Recommended",
+    favorites: "Your Favorites",
+    about: "About",
+}
+
+function Tabs({currentTab}: TabsProps) {
+    const navigate = useNavigate();
 
     return(
         <div className="tabs">
-            {tabs.map((tab) =>
+            {Object.entries(TABS).map(([url, name]) =>
                 <div
-                    key={tab}
-                    className={"no-select tab-button" + (currentTab === tab ? " active" : "")}
-                    onClick={() => setCurrentTab(tab)}
-                >{tab}</div>
+                    onClick={() => navigate("/" + url)}
+                    key={url}
+                    className={"no-select tab-button" + (currentTab === url ? " active" : "")}
+                >{name}</div>
             )}
         </div>
     );

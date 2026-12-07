@@ -1,6 +1,7 @@
-import {useRef} from "react";
+import {useEffect} from "react";
 import type {SubmitEvent} from "react";
 import type {SearchCriteria} from "../util/types.ts";
+import {useSearchParams} from "react-router-dom";
 
 const GENRES = [
     "Alternative",
@@ -23,50 +24,58 @@ const GENRES = [
     "Soundtrack",
 ];
 
+function readCriteria(params: URLSearchParams): SearchCriteria {
+    return {
+        track: params.get("track") ?? "",
+        album: params.get("album") ?? "",
+        artist: params.get("artist") ?? "",
+        genre: params.get("genre") ?? "",
+        year: params.get("year") ?? "",
+    };
+}
+
 function AlbumSearchBox({search}:{search:(s: SearchCriteria, page: number | null) => void}) {
-    const trackNameRef = useRef<HTMLInputElement>(null);
-    const albumNameRef = useRef<HTMLInputElement>(null);
-    const artistNameRef = useRef<HTMLInputElement>(null);
-    const genreRef = useRef<HTMLSelectElement>(null);
-    const yearRef = useRef<HTMLInputElement>(null);
+    const [searchParams, setSearchParams] = useSearchParams();
+
+    useEffect(() => {
+        const page = Number(searchParams.get("page")) || null;
+        search(readCriteria(searchParams), page);
+    }, [searchParams]);
 
     function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
         e.preventDefault();
-
-        const searchCriteria: SearchCriteria = {
-            track:trackNameRef.current?.value ?? "",
-            album: albumNameRef.current?.value ?? "",
-            artist: artistNameRef.current?.value ?? "",
-            genre: genreRef.current?.value ?? "",
-            year: yearRef.current?.value ?? ""
+        const data = new FormData(e.currentTarget);
+        const next = new URLSearchParams();
+        for (const field of ["track", "album", "artist", "genre", "year"]) {
+            const value = String(data.get(field) ?? "").trim();
+            if (value) next.set(field, value);
         }
-        search(searchCriteria, null);
+        setSearchParams(next);
     }
 
-
-
+    const values = readCriteria(searchParams);
 
     return (
         <div className="album-search-box">
-            <form className="search-box-form" onSubmit={e => handleSubmit(e)}>
+            <form key={searchParams.toString()} className="search-box-form" onSubmit={handleSubmit}>
                 <div className="inputs-group">
-                    <input ref={trackNameRef} type={"text"} placeholder="Track"/>
-                    <input ref={albumNameRef} type={"text"} placeholder="Album"/>
-                    <input ref={artistNameRef} type={"text"} placeholder="Artist"/>
+                    <input name="track" defaultValue={values.track} type="text" placeholder="Track"/>
+                    <input name="album" defaultValue={values.album} type="text" placeholder="Album"/>
+                    <input name="artist" defaultValue={values.artist} type="text" placeholder="Artist"/>
                 </div>
                 <div className="inputs-group">
-                    <select ref={genreRef} defaultValue="" aria-label="Genre">
+                    <select name="genre" defaultValue={values.genre} aria-label="Genre">
                         <option value="">Any genre</option>
                         {GENRES.map(genre => (
                             <option key={genre} value={genre}>{genre}</option>
                         ))}
                     </select>
-                    <input ref={yearRef} type={"text"} placeholder="Year"/>
+                    <input name="year" defaultValue={values.year} type="number" placeholder="Year"/>
                 </div>
                 <button type="submit">Search</button>
             </form>
         </div>
-    )
+    );
 }
 
 export default AlbumSearchBox;
