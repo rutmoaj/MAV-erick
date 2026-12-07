@@ -22,7 +22,7 @@ public class User {
     private String name;
     @Column(unique = true)
     private String username;
-    private String password;
+    private String hashedPassword;
     @ElementCollection
     private Set<String> favouriteSongs = new HashSet<>();
 
@@ -31,7 +31,7 @@ public class User {
     public User(String name, String username, String password) {
         this.name = name;
         this.username = username;
-        this.password = password;
+        this.hashedPassword = password;
     }
 
     public Long getId() {
@@ -58,12 +58,12 @@ public class User {
         this.username = username;
     }
 
-    public String getPassword() {
-        return password;
+    public String getHashedPassword() {
+        return hashedPassword;
     }
 
-    public void setPassword(String password) {
-        this.password = password;
+    public void setHashedPassword(String password) {
+        this.hashedPassword = password;
     }
 
     public Set<String> getFavouriteSongs() {

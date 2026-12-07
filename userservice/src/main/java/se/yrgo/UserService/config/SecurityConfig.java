@@ -1,15 +1,16 @@
 package se.yrgo.UserService.config;
 
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.crypto.password.PasswordEncoder;
 
-@Configuration
 public class SecurityConfig {
 
-    @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
+    private static BCryptPasswordEncoder passwordEncrypter = new BCryptPasswordEncoder();
+
+    public static String hashPassword(String password){
+        return passwordEncrypter.encode(password);
+    }
+
+    public static boolean matchPassword(String nonHashPassword, String hashedPassword){
+        return passwordEncrypter.matches(nonHashPassword, hashedPassword);
     }
 }

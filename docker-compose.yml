@@ -19,6 +19,8 @@ services:
       context: ./userservice
       dockerfile: Dockerfile
     container_name: userservice
+    volumes:
+      - ./userservice/data:/app/data
     ports:
       - "9002:9002"
     restart: "no"
