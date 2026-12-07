@@ -5,7 +5,8 @@ import type {LyricRow} from "../util/types.ts";
 
 
 type LyricsPlayerProps = {
-    lyrics: string;
+    lyrics: string | null;
+    loading: boolean;
     imageSrc: string;
     currentTimeSeconds: number;
     setCurrentTimeSeconds: (time: number) => void;
@@ -14,6 +15,7 @@ type LyricsPlayerProps = {
 
 function LyricsPlayer({
                           lyrics,
+                          loading,
                           imageSrc,
                           currentTimeSeconds,
                           setCurrentTimeSeconds,
@@ -42,7 +44,11 @@ function LyricsPlayer({
     }, [imageSrc])
 
     function resolveLyricsScreen() {
-        if (!lyrics) {
+        if (loading){
+            return (<div className="no-timed-lyrics-text">
+                <p style={{opacity: 0.2}}>Loading</p>
+            </div>);
+        } else if (!lyrics) {
             return (
                 <div className="no-timed-lyrics-text">
                     <p>No lyrics for this track</p>
