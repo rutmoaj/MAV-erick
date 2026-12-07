@@ -26,6 +26,7 @@ export interface Track {
     fileUrl: string;
 
     // This doesn't actually exist.
+    artist?: string;
     coverUrl?: string;
 }
 

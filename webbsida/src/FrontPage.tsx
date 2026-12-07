@@ -82,7 +82,7 @@ function FrontPage() {
                     reportError={reportError}
                 />
             }
-            <ArtistGif artist={trackPlaylist?.artist}/>
+            {trackPlaylist && <ArtistGif artist={trackPlaylist.tracks[trackPlaylist.currentIndex].artist ?? trackPlaylist.artist}/>}
             {error && <ErrorPopUp key={error.count} error={error}/>}
         </>
     );
