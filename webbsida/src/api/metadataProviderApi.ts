@@ -16,7 +16,7 @@ export async function searchFromApi(criteria: SearchCriteria, signal?: AbortSign
     }
     const query = params.toString();
     const url = query
-        ? `${METADATA_PROVIDER_URL}/search?${query}`
+        ? `${METADATA_PROVIDER_URL}/tracks/search?${query}`
         : `${METADATA_PROVIDER_URL}/search`;
 
     const response = await createRequest(url, {signal});
@@ -37,7 +37,7 @@ export async function fetchLyrics(hashId:string):Promise<string>{
 
 
 export async function fetchStandAloneTracks(ids: string[]):Promise<StandAloneTrack[]> {
-    const response = await createRequest(`${METADATA_PROVIDER_URL}/tracks/${ids[0]}`,
+    const response = await createRequest(`${METADATA_PROVIDER_URL}/standalonetracks`,
         {
             method: 'POST',
             body: JSON.stringify({

@@ -37,6 +37,17 @@ function FavoritesTab({account, reportError, trackPlaylist, setTrackPlaylist}: F
             .catch(e => reportError(e.message));
     }, [account.sessionId]);
 
+    function selectTrack(track:StandAloneTrack, index: number) {
+        setTrackPlaylist({
+            albumId: -1,
+            coverUrl: track.coverUrl,
+            artist: track.artist,
+            album: track.album,
+            tracks: favoriteTracks,
+            currentIndex: index,
+        })
+    }
+
     return (
         <div className="favorites-tab">
             <h1>{favoriteTracks.length > 0 ?
@@ -47,20 +58,11 @@ function FavoritesTab({account, reportError, trackPlaylist, setTrackPlaylist}: F
                 {favoriteTracks.map((track, i) =>
                     <div key={track.hashId} className="favorite-track">
                         <p style={{color: trackPlaylist && trackPlaylist.currentIndex === i && trackPlaylist.album === "favorites" ? "green" : "white"}}
-                           onClick={() => setTrackPlaylist({
-                               albumId: 6,
-                               coverUrl: "ffff",
-                               artist: "favorites",
-                               album: "favorites",
-                               tracks: favoriteTracks,
-                               currentIndex: i,
-                           })}>{track.hashId}</p>
+                           onClick={() => selectTrack(track, i)}>{track.hashId}</p>
                     </div>
                 )}
             </div>
         </div>
-
-
     )
 
 }
