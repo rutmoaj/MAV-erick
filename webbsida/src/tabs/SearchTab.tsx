@@ -4,6 +4,7 @@ import type {FavoritesState} from "../hooks/useFavorites.ts";
 import {useSearch} from "../hooks/useSearch.ts";
 import AlbumSearchBox from "../components/AlbumSearchBox.tsx";
 import PageControls from "../components/PageControls.tsx";
+import ResetDatabaseButton from "../components/ResetDatabaseButton.tsx";
 
 
 type SearchTabProps = {
@@ -30,25 +31,29 @@ function SearchTab({trackPlaylist, setTrackPlaylist, favorites, reportError}: Se
     const albums = results?.results ?? [];
 
     return (
-        <div className="search-tab">
-            <h1>Search</h1>
-            <AlbumSearchBox search={search}/>
-            <PageControls pageInfo={pageMetadata} nextPage={nextPage} prevPage={prevPage}/>
+        <>
+            <ResetDatabaseButton search={search} reportError={reportError}/>
+            <div className="search-tab">
+                <h1 className="search-title">Search</h1>
+                <AlbumSearchBox search={search}/>
+                <PageControls pageInfo={pageMetadata} nextPage={nextPage} prevPage={prevPage}/>
 
-            <div className="results">
-                {!loading
-                    ? albums.map((album: Album) => (
-                        <AlbumResult
-                            key={album.id}
-                            album={album}
-                            selectedTrackId={album.id === playingAlbumId ? currentTrackId : null}
-                            setTrackPlaylist={setTrackPlaylist}
-                            favorites={favorites}
-                        />
-                    ))
-                    : <p>Loading...</p>}
+                <div className="results">
+                    {!loading
+                        ? albums.map((album: Album) => (
+                            <AlbumResult
+                                key={album.id}
+                                album={album}
+                                selectedTrackId={album.id === playingAlbumId ? currentTrackId : null}
+                                setTrackPlaylist={setTrackPlaylist}
+                                favorites={favorites}
+                            />
+                        ))
+                        : <p>Loading...</p>}
+                </div>
             </div>
-        </div>
+        </>
+
     )
 
 }

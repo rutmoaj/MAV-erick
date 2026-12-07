@@ -58,3 +58,11 @@ export async function fetchStandAloneTracks(ids: string[]): Promise<StandAloneTr
 
     return parseResponseToJson<StandAloneTrack[]>(response);
 }
+
+
+export async function scanDatabase(){
+    const response = await createRequest(`${METADATA_PROVIDER_URL}/sync`, {method: 'POST',});
+    if (!response.ok) {
+        throw new Error(await getErrorMessage(response));
+    }
+}

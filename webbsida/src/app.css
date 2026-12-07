@@ -342,11 +342,24 @@ main {
 /*================== SEARCH FORM =================*/
 /*================================================*/
 
-.search-box-form{
+.rebuild-database-div {
+    text-align: left;
+    margin: 20px 0 0 20px;
+    display: flex;
+    gap: 10px;
+    min-height: 30px;
+}
+
+.search-title{
+    margin-top: 0;
+}
+
+.search-box-form {
     display: flex;
     flex-direction: column;
     gap: 15px;
-    button{
+
+    button {
         width: 100px;
         margin: auto;
     }
@@ -354,7 +367,7 @@ main {
     margin-bottom: 30px;
 }
 
-.inputs-group{
+.inputs-group {
     display: flex;
     justify-content: center;
     gap: 15px;
@@ -364,14 +377,14 @@ main {
 /*================== PAGE CONTROL ================*/
 /*================================================*/
 
-.page-control{
+.page-control {
     margin-bottom: 10px;
     display: flex;
     justify-content: space-between;
     padding: 0 15px;
 }
 
-.page-arrows{
+.page-arrows {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -455,7 +468,7 @@ main {
     gap: 5px;
 }
 
-.track-name{
+.track-name {
     transition: 100ms ease-in-out;
 }
 
@@ -470,7 +483,7 @@ main {
     }
 
     &:active {
-        .track-name{
+        .track-name {
             transform: scale(0.95);
         }
     }

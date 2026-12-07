@@ -23,19 +23,19 @@ public class FileController {
     }
 
     @GetMapping("/track/{hashId}")
-    public ResponseEntity<Resource> getTrackFile(@PathVariable String hashId) throws IOException {
+    public ResponseEntity<Resource> getTrackFile(@PathVariable("hashId") String hashId) throws IOException {
         Path trackPath = fileService.getTrackPathById(hashId);
         return serveFile(trackPath, MediaType.parseMediaType(Files.probeContentType(trackPath)));
     }
 
     @GetMapping("/cover/{hashId}")
-    public ResponseEntity<Resource> getCoverFile(@PathVariable String hashId) throws IOException {
+    public ResponseEntity<Resource> getCoverFile(@PathVariable("hashId") String hashId) throws IOException {
         Path coverPath = fileService.getCoverPathById(hashId);
         return serveFile(coverPath, MediaType.parseMediaType(Files.probeContentType(coverPath)));
     }
 
     @GetMapping("/thumbnail/{hashId}")
-    public ResponseEntity<Resource> getCoverThumbnailFile(@PathVariable String hashId) throws IOException{
+    public ResponseEntity<Resource> getCoverThumbnailFile(@PathVariable("hashId") String hashId) throws IOException{
         Path thumbnailPath = fileService.getOrGenerateThumbnail(hashId);
         return serveFile(thumbnailPath, MediaType.IMAGE_JPEG);
     }
