@@ -27,15 +27,10 @@ public class TrackService {
 
     public StandaloneTrack toTrackDto(Track track) {
         String artistName = null;
-        String albumName = null;
-
-        Album album = track.getAlbum();
-        if (album != null) {
-            albumName = album.getTitle();
-            if (album.getArtist() != null) {
-                artistName = album.getArtist().getName();
-            }
+        if(track.getAlbum() != null && track.getAlbum().getArtist() != null) {
+            artistName = track.getAlbum().getArtist().getName();
         }
+
         return new StandaloneTrack(
                 track.getHashId(),
                 track.getTitle(),
@@ -43,12 +38,13 @@ public class TrackService {
                 track.getDiscNumber(),
                 track.getDurationSeconds(),
                 track.getFileUrl(),
-                albumName,
+                track.getAlbum() != null ? track.getAlbum().getTitle() : null,
+                track.getAlbum() != null ? track.getAlbum().getGenre() : null,
                 artistName,
-                track.getGenre(),
-                track.getYear(),
-                track.getCoverUrl(),
-                track.getCoverThumbnailUrl());
+                track.getAlbum() != null ? track.getAlbum().getReleaseYear()  : null,
+                track.getAlbum() != null ? track.getAlbum().getCoverUrl() : null,
+                track.getAlbum() != null ? track.getAlbum().getCoverThumbnailUrl() : null
+        );
     }
 
 }

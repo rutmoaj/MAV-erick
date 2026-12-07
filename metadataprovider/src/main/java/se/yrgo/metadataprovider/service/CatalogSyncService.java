@@ -1,82 +1,83 @@
 package se.yrgo.metadataprovider.service;
 
-import org.springframework.http.ResponseEntity;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
-import org.springframework.web.client.RestTemplate;
 import se.yrgo.metadataprovider.repository.*;
 import se.yrgo.metadataprovider.entity.*;
 import se.yrgo.metadataprovider.dto.*;
 
+import java.util.*;
+
 @Service
 public class CatalogSyncService {
     private final RestClient restClient;
-    private final RestTemplate restTemplate;
     private final TrackRepository trackRepository;
     private final AlbumRepository albumRepository;
     private final ArtistRepository artistRepository;
 
-    public CatalogSyncService(TrackRepository trackRepository, AlbumRepository albumRepository,
-            ArtistRepository artistRepository) {
-        this.restClient = RestClient.builder().baseUrl("http://localhost:9000").build();
-        this.restTemplate = new RestTemplate();
+    public CatalogSyncService(TrackRepository trackRepository, AlbumRepository albumRepository, ArtistRepository artistRepository) {
+        this.restClient = RestClient.builder().baseUrl("http://datagatherer:9000").build();
         this.trackRepository = trackRepository;
         this.albumRepository = albumRepository;
         this.artistRepository = artistRepository;
     }
 
-    public void syncFromDataGatherer() {
-        ResponseEntity<IncomingTrack[]> response = restTemplate.postForEntity("http://datagatherer:9000/metadata/scan",
-                null,
-                IncomingTrack[].class);
+    private record AlbumKey(String title, Long artistId) {}
 
-        IncomingTrack[] incomingTracks = response.getBody();
-        if (incomingTracks == null) {
+    public void syncFromDataGatherer() {
+        IncomingTrack[] incoming = restClient.post().uri("/metadata/scan").retrieve().body(IncomingTrack[].class);
+        if (incoming == null || incoming.length == 0){
             return;
         }
 
-        for (IncomingTrack dto : incomingTracks) {
-            if (trackRepository.existsByHashId(dto.hashId())) {
+        System.out.println("Beginning sync of tracks, albums and artists");
+        long start = System.currentTimeMillis();
+
+        Set<String> knownTracks = trackRepository.findAllHashIds();
+
+        Map<String, Artist> artists = new HashMap<>();
+        for (Artist a : artistRepository.findAll()) {
+            artists.putIfAbsent(a.getName(), a);
+        }
+
+        // This is a pain in the ass.
+        // Since there is no Album ID from data-gatherer, the only way to identify an album is the title + artist id.
+        Map<AlbumKey, Album> albums = new HashMap<>();
+        for (Album a : albumRepository.findAll()) {
+            albums.putIfAbsent(new AlbumKey(a.getTitle(), a.getArtist().getId()), a);
+        }
+
+        List<Track> tracksToPersist = new ArrayList<>();
+
+        for(IncomingTrack dto : incoming){
+            if(knownTracks.contains(dto.hashId())){
                 continue;
             }
-            Artist artist = artistRepository.findByName(dto.artist())
-                    .orElseGet(() -> artistRepository.save(new Artist(dto.artist())));
-            Album album = albumRepository.findByTitleAndArtist(dto.album(), artist)
-                    .orElseGet(() -> {
-                        Album a = new Album();
-                        a.setTitle(dto.album());
-                        a.setArtist(artist);
-                        a.setGenre(dto.genre());
-                        a.setReleaseYear(parseYear(dto.year()));
-                        a.setCoverUrl(dto.coverUrl());
-                        return albumRepository.save(a);
-                    });
+            Artist artist = artists.computeIfAbsent(dto.artist(),
+                    n -> artistRepository.save(new Artist(n)));
 
-            Track track = new Track();
-            track.setHashId(dto.hashId());
-            track.setTitle(dto.title());
-            track.setTrackNumber(dto.trackNumber());
-            track.setDiscNumber(dto.discNumber());
-            track.setDurationSeconds(dto.durationSeconds());
-            track.setFileSizeBytes(dto.fileSizeBytes());
-            track.setFileUrl(dto.fileUrl());
-            track.setCoverUrl(dto.coverUrl());
-            track.setCoverThumbnailUrl(dto.coverThumbnailUrl());
-            track.setLyrics(dto.lyrics());
-            track.setAlbum(album);
-            trackRepository.save(track);
+            Album album = albums.computeIfAbsent(new AlbumKey(dto.album(), artist.getId()), k ->
+                albumRepository.save(Album.of(dto, artist))
+            );
 
-            album.getTracks().add(track);
-            album.setTrackCount(album.getTracks().size());
-            albumRepository.save(album);
+            Track track = Track.of(dto, album);
+            tracksToPersist.add(track);
+
+            // Persist in 500 track chunks. Since we have like 4000 tracks, this is only 8 persists.
+            if (tracksToPersist.size() >= 500) {
+                trackRepository.saveAll(tracksToPersist);
+                tracksToPersist.clear();
+            }
+
         }
+        trackRepository.saveAll(tracksToPersist);
+
+        long end = System.currentTimeMillis();
+        long duration = end - start;
+        String timeString = duration > 1000 ? (duration / 1000) + " seconds" : duration + " milliseconds";
+        System.out.println("Done in " + timeString);
     }
 
-    public Integer parseYear(String year) {
-        if (year == null || year.isBlank()) {
-            return null;
-        }
-        return Integer.valueOf(year.trim());
-    }
 
 }
