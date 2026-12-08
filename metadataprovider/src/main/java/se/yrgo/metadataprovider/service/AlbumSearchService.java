@@ -2,12 +2,13 @@ package se.yrgo.metadataprovider.service;
 
 import java.util.Comparator;
 import java.util.List;
-
 import org.springframework.data.domain.*;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import se.yrgo.metadataprovider.dto.*;
 import se.yrgo.metadataprovider.entity.*;
 import se.yrgo.metadataprovider.repository.AlbumRepository;
+import se.yrgo.metadataprovider.specification.AlbumSpecification;
 
 @Service
 public class AlbumSearchService {
@@ -23,32 +24,38 @@ public class AlbumSearchService {
                 this.albumRepository = albumRepository;
         }
 
-        public AlbumListDto searchAlbums(int page, int size) {
-                Pageable pageable = PageRequest.of(page - 1, size, ALBUM_SORT);
-                Page<Album> albumPage = albumRepository.findAll(pageable);
-                return mapFromDto(albumPage);
+        private static boolean hasText(String value) {
+                return value != null && !value.isBlank();
         }
 
-        public AlbumListDto mapFromDto(Page<Album> page) {
+        public AlbumListDto searchAlbums(int page, int size, String track, String album, String artist, String genre,
+                        String year) {
+                Pageable pageable = PageRequest.of(page - 1, size, ALBUM_SORT);
+
+                Specification<Album> spec = Specification.unrestricted();
+                if (hasText(track)) {
+                        spec = spec.and(AlbumSpecification.hasTrackTitle(track));
+                }
+                if (hasText(album)) {
+                        spec = spec.and(AlbumSpecification.hasTitle(album));
+                }
+                if (hasText(artist)) {
+                        spec = spec.and(AlbumSpecification.hasArtistName(artist));
+                }
+                if (hasText(genre)) {
+                        spec = spec.and(AlbumSpecification.hasGenre(genre));
+                }
+                if (hasText(year)) {
+                        spec = spec.and(AlbumSpecification.hasYear(year));
+                }
+
+                Page<Album> albumPage = albumRepository.findAll(spec, pageable);
+                return mapToDto(albumPage);
+        }
+
+        private AlbumListDto mapToDto(Page<Album> page) {
                 List<AlbumDto> results = page.getContent().stream()
-                                .map(album -> new AlbumDto(
-                                                album.getId(),
-                                                album.getTitle(),
-                                                album.getArtist().getName(),
-                                                album.getGenre(),
-                                                String.valueOf(album.getReleaseYear()),
-                                                album.getCoverUrl(),
-                                                album.getCoverThumbnailUrl(),
-                                                album.getTracks().stream()
-                                                                .sorted(Comparator.comparing(Track::getDiscNumber)
-                                                                                .thenComparing(Track::getTrackNumber))
-                                                                .map(track -> new TrackDto(track.getHashId(),
-                                                                                track.getTitle(),
-                                                                                track.getTrackNumber(),
-                                                                                track.getDiscNumber(),
-                                                                                track.getDurationSeconds(),
-                                                                                track.getFileUrl()))
-                                                                .toList()))
+                                .map(AlbumSearchService::toAlbumDto)
                                 .toList();
 
                 return new AlbumListDto(
@@ -57,6 +64,30 @@ public class AlbumSearchService {
                                 page.getTotalPages(),
                                 page.getTotalElements(),
                                 results);
+        }
+
+        private static AlbumDto toAlbumDto(Album album) {
+                return new AlbumDto(album.getId(),
+                                album.getTitle(),
+                                album.getArtist().getName(),
+                                album.getGenre(),
+                                String.valueOf(album.getReleaseYear()),
+                                album.getCoverUrl(),
+                                album.getCoverThumbnailUrl(),
+                                album.getTracks().stream()
+                                                .sorted(Comparator.comparing(Track::getDiscNumber)
+                                                                .thenComparing(Track::getTrackNumber))
+                                                .map(AlbumSearchService::toTrackDto)
+                                                .toList());
+        }
+
+        private static TrackDto toTrackDto(Track track) {
+                return new TrackDto(track.getHashId(),
+                                track.getTitle(),
+                                track.getTrackNumber(),
+                                track.getDiscNumber(),
+                                track.getDurationSeconds(),
+                                track.getFileUrl());
         }
 
 }
