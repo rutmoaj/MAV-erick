@@ -10,10 +10,7 @@ mkdir -p datagatherer/thumbnails
 mkdir -p userservice/data
 mkdir -p metadataprovider/data
 
+docker compose down
+
 echo "Building Docker image..."
-docker compose build
-
-echo "Starting..."
-docker compose up -d
-
-echo "Setup complete!"
+docker compose up --build
