@@ -8,7 +8,7 @@ function Header({accountBox}:{accountBox: ReactNode}) {
 
     return (
         <div className="header">
-            <div className="header-title">
+            <div className="header-title no-select">
                 <img alt="fire" src={fire}/>
                 <h1 onClick={() => navigate("/search")} className="website-title">MAVerick</h1>
                 <img className="flip-horizontal" alt="fire" src={fire}/>
