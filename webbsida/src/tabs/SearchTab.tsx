@@ -57,7 +57,7 @@ function SearchTab({trackPlaylist, setTrackPlaylist, favorites, reportError}: Se
                             favorites={favorites}
                         />
                         : <p>Loading...</p>}
-                    {pageMetadata.currentPage > pageMetadata.totalPages &&
+                    {pageMetadata.currentPage > 1 && pageMetadata.currentPage > pageMetadata.totalPages &&
                     <h2>Are you lost?</h2>
                     }
                 </div>
