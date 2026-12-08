@@ -1,10 +1,10 @@
-import type {Album, TrackPlaylist} from "../util/types.ts";
-import AlbumResult from "../components/AlbumResult.tsx";
+import type {TrackPlaylist} from "../util/types.ts";
 import type {FavoritesState} from "../hooks/useFavorites.ts";
 import {useSearch} from "../hooks/useSearch.ts";
 import AlbumSearchBox from "../components/AlbumSearchBox.tsx";
 import PageControls from "../components/PageControls.tsx";
 import ResetDatabaseButton from "../components/ResetDatabaseButton.tsx";
+import ResultsList from "../components/ResultsList.tsx";
 
 
 type SearchTabProps = {
@@ -26,8 +26,6 @@ function SearchTab({trackPlaylist, setTrackPlaylist, favorites, reportError}: Se
         loading
     } = useSearch(reportError);
 
-    const currentTrackId = trackPlaylist?.tracks[trackPlaylist.currentIndex]?.hashId ?? null;
-    const playingAlbumId = trackPlaylist?.albumId ?? null;
     const albums = results?.results ?? [];
 
     return (
@@ -39,16 +37,13 @@ function SearchTab({trackPlaylist, setTrackPlaylist, favorites, reportError}: Se
                 <PageControls pageInfo={pageMetadata} nextPage={nextPage} prevPage={prevPage}/>
 
                 <div className="results">
-                    {!loading
-                        ? albums.map((album: Album) => (
-                            <AlbumResult
-                                key={album.id}
-                                album={album}
-                                selectedTrackId={album.id === playingAlbumId ? currentTrackId : null}
-                                setTrackPlaylist={setTrackPlaylist}
-                                favorites={favorites}
-                            />
-                        ))
+                    {!loading ?
+                        <ResultsList
+                            albums={albums}
+                            trackPlaylist={trackPlaylist}
+                            setTrackPlaylist={setTrackPlaylist}
+                            favorites={favorites}
+                        />
                         : <p>Loading...</p>}
                 </div>
             </div>

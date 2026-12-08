@@ -12,6 +12,7 @@ import AccountBox from "./components/AccountBox.tsx";
 import FavoritesTab from "./tabs/FavoritesTab.tsx";
 import AboutTab from "./tabs/AboutTab.tsx";
 import {useLoaderData} from "react-router-dom";
+import RecommendedTab from "./tabs/RecommendedTab.tsx";
 
 function FrontPage() {
     const currentTab: string = useLoaderData();
@@ -49,6 +50,13 @@ function FrontPage() {
             />
         } else if (currentTab === "about") {
             return <AboutTab/>
+        } else if (currentTab === "recommended") {
+            return <RecommendedTab
+                trackPlaylist={trackPlaylist}
+                setTrackPlaylist={setTrackPlaylist}
+                favorites={favorites}
+                reportError={reportError}
+            />
         }
         return <h1>404 - NOT FOUND</h1>
     }
@@ -79,7 +87,8 @@ function FrontPage() {
                     reportError={reportError}
                 />
             }
-            {trackPlaylist && <ArtistGif artist={trackPlaylist.tracks[trackPlaylist.currentIndex].artist ?? trackPlaylist.artist}/>}
+            {trackPlaylist &&
+                <ArtistGif artist={trackPlaylist.tracks[trackPlaylist.currentIndex].artist ?? trackPlaylist.artist}/>}
             {error && <ErrorPopUp key={error.count} error={error}/>}
         </>
     );
