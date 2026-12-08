@@ -13,10 +13,7 @@ import FavoritesTab from "./tabs/FavoritesTab.tsx";
 import AboutTab from "./tabs/AboutTab.tsx";
 import {useLoaderData} from "react-router-dom";
 
-let renders = 0;
 function FrontPage() {
-    console.log("Render " + renders++);
-
     const currentTab: string = useLoaderData();
 
     const {error, reportError} = useError();
