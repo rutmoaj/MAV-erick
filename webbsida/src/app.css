@@ -170,11 +170,19 @@ main {
     text-shadow: 0 0 10px #d10000;
     cursor: pointer;
     transition: 200ms ease-in-out;
-    &:hover {
-        transform: scale(1.05);
+    z-index: 2;
+}
+
+.website-title.booming {
+    animation: 2s boom;
+}
+
+@keyframes boom {
+    from {
+        transform: scale(2);
     }
-    &:active{
-        transform: scale(0.95);
+    to {
+        transform: scale(1);
     }
 }
 
@@ -357,7 +365,7 @@ main {
     min-height: 30px;
 }
 
-.search-title{
+.search-title {
     margin-bottom: 30px;
     font-style: italic;
 }
@@ -541,7 +549,7 @@ dd {
 /*================== RECOMMENED TAB===============*/
 /*================================================*/
 
-.tab-title{
+.tab-title {
     margin: 20px;
     font-style: italic;
 }
@@ -599,27 +607,27 @@ dd {
 /*========== FAVORITE TAB LAYOUT =================*/
 /*================================================*/
 
-.favorites-tab{
-    padding:30px;
+.favorites-tab {
+    padding: 30px;
 }
 
-.favorites-tab .results{
-    display:grid;
+.favorites-tab .results {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
 }
 
-@media (max-width: 800px){
-    .favorites-tab .results{
+@media (max-width: 800px) {
+    .favorites-tab .results {
         grid-template-columns: minmax(0, 1fr);
     }
 }
 
-.favorite-track{
+.favorite-track {
     min-width: 0;
 }
 
-.stand-alone-track{
+.stand-alone-track {
     text-align: left;
     border: 1px solid var(--border);
     background-color: rgb(101 2 2 / 0.15);
@@ -631,11 +639,11 @@ dd {
     min-width: 0;
 }
 
-.stand-alone-track .disc-container{
+.stand-alone-track .disc-container {
     flex-shrink: 0;
 }
 
-.stand-alone-track-right-side{
+.stand-alone-track-right-side {
     flex: 1 1 0;
     min-width: 0;
     display: flex;
@@ -643,7 +651,7 @@ dd {
     gap: 10px;
 }
 
-.stand-alone-album-cover{
+.stand-alone-album-cover {
     border-radius: 20px;
     width: 100px;
     height: 100px;
@@ -651,18 +659,19 @@ dd {
     display: block;
 }
 
-.stand-alone-track-title{
+.stand-alone-track-title {
     font-weight: bold;
     font-size: 20px;
-    @media(max-width: 1750px){
+    @media (max-width: 1750px) {
         font-size: 18px;
     }
 }
 
-.stand-alone-track-description{
+.stand-alone-track-description {
     overflow: hidden;
     flex: 1 1 0;
     min-width: 0;
+
     p {
         white-space: nowrap;
         text-overflow: ellipsis;
@@ -670,13 +679,13 @@ dd {
     }
 }
 
-.stand-alone-track-buttons{
+.stand-alone-track-buttons {
     display: flex;
     width: fit-content;
     flex-shrink: 0;
 }
 
-.floating{
+.floating {
     width: fit-content;
     height: fit-content;
     animation: float 200ms infinite alternate;
