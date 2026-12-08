@@ -43,7 +43,11 @@ public class CatalogController {
 
     @PostMapping("/sync")
     public ResponseEntity<String> syncCatalog() {
-        syncService.syncFromDataGatherer();
+        try {
+            syncService.syncFromDataGatherer();
+        } catch (Exception e) {
+            throw new RuntimeException("Error while syncing catalog", e);
+        }
         return ResponseEntity.ok("Catalog successfully synced.");
     }
 
