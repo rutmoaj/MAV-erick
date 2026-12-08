@@ -23,7 +23,7 @@ public class BasicAuthInterceptor implements HandlerInterceptor {
             return true;
         }
 
-        Long userId = sessionManager.getUserId(request.getHeader("sessionId"));
+        Long userId = sessionManager.getUserId(request.getHeader("sessionId")).orElse(null);
         if (userId != null) {
             request.setAttribute("userId", userId);
             return true;

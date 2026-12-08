@@ -1,6 +1,7 @@
 package se.yrgo.UserService.security;
 
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -19,8 +20,8 @@ public class SessionManager {
         return sessionId;
     }
 
-    public Long getUserId(String sessionId) {
-        return sessionId == null ? null : sessions.get(sessionId);
+    public Optional<Long> getUserId(String sessionId) {
+        return Optional.ofNullable(sessions.get(sessionId));
     }
 
     public void invalidateSession(String sessionId) {
