@@ -1,12 +1,14 @@
 import type {SearchCriteria} from "../util/types.ts";
 import {useEffect, useState} from "react";
 import {scanDatabase} from "../api/metadataProviderApi.ts";
+import {useSearchParams} from "react-router-dom";
 
 function ResetDatabaseButton({search, reportError}: {
     search: (s: SearchCriteria, p: number | null) => void,
     reportError: (s: string) => void
 }) {
 
+    const [,setSearchParams] = useSearchParams();
     const [loading, setLoading] = useState<boolean>(false);
     const [done, setDone] = useState<boolean>(false);
     const [failed, setFailed] = useState<boolean>(false);
@@ -16,6 +18,7 @@ function ResetDatabaseButton({search, reportError}: {
         scanDatabase()
             .then(() => {
                 setDone(true)
+                setSearchParams(new URLSearchParams())
                 search({}, null);
             })
             .catch(e => {

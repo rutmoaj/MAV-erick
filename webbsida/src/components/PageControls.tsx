@@ -11,7 +11,7 @@ type PageControlProps = {
 
 function PageControls({pageInfo, nextPage, prevPage}: PageControlProps) {
 
-    const startIndex = (pageInfo.currentPage - 1) * pageInfo.pageSize + 1;
+    const startIndex = Math.min(pageInfo.totalResults, (pageInfo.currentPage - 1) * pageInfo.pageSize + 1);
     const endIndex = Math.min(pageInfo.totalResults, startIndex + pageInfo.pageSize);
 
     return (

@@ -39,6 +39,12 @@ function AlbumSearchBox({search}:{search:(s: SearchCriteria, page: number | null
 
     useEffect(() => {
         const page = Number(searchParams.get("page")) || null;
+        const criteria = readCriteria(searchParams);
+
+        if(!Object.values(criteria).find(c => c.length > 0)){
+            return;
+        }
+
         search(readCriteria(searchParams), page);
     }, [searchParams]);
 

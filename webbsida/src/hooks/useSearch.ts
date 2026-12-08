@@ -70,6 +70,10 @@ export function useSearch(reportError:(e:string) => void) {
         search(lastSearchCriteria, currentPage);
     }, [currentPage]);
 
+    useEffect(() => {
+        search({},null);
+    }, []);
+
     return {
         results,
         search,
