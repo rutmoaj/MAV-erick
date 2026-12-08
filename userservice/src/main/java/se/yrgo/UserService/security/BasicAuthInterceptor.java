@@ -9,6 +9,9 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import se.yrgo.UserService.domain.User;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
+
 @Component
 public class BasicAuthInterceptor implements HandlerInterceptor {
     private final SessionManager sessionManager;
@@ -28,7 +31,15 @@ public class BasicAuthInterceptor implements HandlerInterceptor {
             request.setAttribute("userId", userId);
             return true;
         }
+
+
         response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+        response.setContentType("application/json");
+        try {
+            response.getWriter().write("{\"error\":\"Missing, invalid or expired session\"}");
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
         return false;
     }
 }

@@ -100,6 +100,9 @@ public class UserController {
     }
 
     private User findUserFromSessionId(String sessionId){
+        if(sessionId == null){
+            throw new IllegalArgumentException("Session id cannot be null");
+        }
         Long userId = sessionManager.getUserId(sessionId)
                 .orElseThrow(() -> new IllegalArgumentException("Invalid or expired session"));
 
