@@ -1,4 +1,3 @@
-import {useEffect} from "react";
 import type {SubmitEvent} from "react";
 import type {SearchCriteria} from "../util/types.ts";
 import {useSearchParams} from "react-router-dom";
@@ -34,19 +33,8 @@ function readCriteria(params: URLSearchParams): SearchCriteria {
     };
 }
 
-function AlbumSearchBox({search}:{search:(s: SearchCriteria, page: number | null) => void}) {
+function AlbumSearchBox() {
     const [searchParams, setSearchParams] = useSearchParams();
-
-    useEffect(() => {
-        const page = Number(searchParams.get("page")) || null;
-        const criteria = readCriteria(searchParams);
-
-        if(!Object.values(criteria).find(c => c.length > 0)){
-            return;
-        }
-
-        search(readCriteria(searchParams), page);
-    }, [searchParams]);
 
     function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
         e.preventDefault();

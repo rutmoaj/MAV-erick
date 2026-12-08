@@ -441,6 +441,13 @@ main {
     cursor: pointer;
 }
 
+.metadata-click{
+    cursor: pointer;
+    &:hover{
+        color: #d5d5d5;
+    }
+}
+
 .hide-icon-and-album-tracks-container {
     background-color: #262632;
     border-bottom-left-radius: 20px;

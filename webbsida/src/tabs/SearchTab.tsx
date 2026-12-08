@@ -5,6 +5,7 @@ import AlbumSearchBox from "../components/AlbumSearchBox.tsx";
 import PageControls from "../components/PageControls.tsx";
 import ResetDatabaseButton from "../components/ResetDatabaseButton.tsx";
 import ResultsList from "../components/ResultsList.tsx";
+import {useEffect, useRef} from "react";
 
 
 type SearchTabProps = {
@@ -16,24 +17,35 @@ type SearchTabProps = {
 
 function SearchTab({trackPlaylist, setTrackPlaylist, favorites, reportError}: SearchTabProps) {
 
-
     const {
         results,
-        search,
-        prevPage,
         nextPage,
+        prevPage,
         pageMetadata,
-        loading
+        loading,
+        refresh
     } = useSearch(reportError);
+
+    const topOfSearchRef = useRef<HTMLDivElement>(null);
+    const hasShownResults = useRef(false);
+    useEffect(() => {
+        if (!results) return;
+        if (!hasShownResults.current) {
+            hasShownResults.current = true;
+            return;
+        }
+        topOfSearchRef.current?.scrollIntoView({ block:"nearest", behavior: "smooth"});
+    },[results]);
 
     const albums = results?.results ?? [];
 
     return (
         <>
-            <ResetDatabaseButton search={search} reportError={reportError}/>
+            <ResetDatabaseButton refresh={refresh} reportError={reportError}/>
             <div className="search-tab">
                 <h2 className="search-title">Browse any album in the collection</h2>
-                <AlbumSearchBox search={search}/>
+                <div ref={topOfSearchRef}></div>
+                <AlbumSearchBox/>
                 <PageControls pageInfo={pageMetadata} nextPage={nextPage} prevPage={prevPage}/>
 
                 <div className="results">
@@ -45,6 +57,9 @@ function SearchTab({trackPlaylist, setTrackPlaylist, favorites, reportError}: Se
                             favorites={favorites}
                         />
                         : <p>Loading...</p>}
+                    {pageMetadata.currentPage > pageMetadata.totalPages &&
+                    <h2>Are you lost?</h2>
+                    }
                 </div>
             </div>
         </>

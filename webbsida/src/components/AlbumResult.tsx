@@ -6,6 +6,7 @@ import hideIcon from "../assets/up.svg";
 import fallbackCover from "../assets/fallback-album.png"
 import TrackEntry from "./TrackEntry.tsx";
 import type {FavoritesState} from "../hooks/useFavorites.ts";
+import {useSearchParams} from "react-router-dom";
 
 type AlbumResultProps = {
     album: Album;
@@ -58,7 +59,7 @@ function createTrackPlaylist(album: Album, chosenTrack: Track): TrackPlaylist {
 }
 
 function AlbumResult({album, selectedTrackId, setTrackPlaylist, favorites}: AlbumResultProps) {
-
+    const [, setSearchParams] = useSearchParams();
     const [cover, setCover] = useState(album.coverThumbnailUrl ?? fallbackCover);
     const [tracksOpen, setTracksOpen] = useState(false);
     const [tracksMounted, setTracksMounted] = useState(false);
@@ -71,8 +72,7 @@ function AlbumResult({album, selectedTrackId, setTrackPlaylist, favorites}: Albu
     const tags: [string, string][] = [
         ["Artist", album.artist],
         ["Genre", album.genre],
-        ["Year", album.year],
-        ["Tracks", `${album.tracks.length} tracks`]
+        ["Year", album.year]
     ]
 
     function resolveTrackMenu() {
@@ -92,6 +92,11 @@ function AlbumResult({album, selectedTrackId, setTrackPlaylist, favorites}: Albu
         return listTracks(album, album.tracks, selectedTrackId, setTrackPlaylist, favorites);
     }
 
+    function handleMetadataClick(key:string, value:string){
+        const next = new URLSearchParams();
+        next.set(key.toLowerCase(), value);
+        setSearchParams(next);
+    }
 
     return (
         <div className="album-box">
@@ -117,9 +122,13 @@ function AlbumResult({album, selectedTrackId, setTrackPlaylist, favorites}: Albu
                         {tags.map(([k, v]) => (
                             <Fragment key={k}>
                                 <dt>{k}</dt>
-                                <dd>{v}</dd>
+                                <dd>
+                                    <span className="metadata-click" onClick={() => handleMetadataClick(k,v)}>{v}</span>
+                                </dd>
                             </Fragment>
                         ))}
+                        <dt>Tracks</dt>
+                        <dd>{album.tracks.length} tracks</dd>
                     </dl>
                 </div>
 
