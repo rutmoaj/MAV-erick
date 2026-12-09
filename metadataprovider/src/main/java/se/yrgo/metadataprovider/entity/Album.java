@@ -17,6 +17,7 @@ public class Album {
     private String genre;
     private String coverUrl;
     private String coverThumbnailUrl;
+    private boolean isRecommended;
 
     @OneToMany(mappedBy = "album")
     private List<Track> tracks = new ArrayList<>();
@@ -25,13 +26,14 @@ public class Album {
     }
 
     public Album(String title, Artist artist, String releaseYear, String genre, String coverUrl,
-            String coverThumbnailUrl) {
+            String coverThumbnailUrl, boolean isRecommended) {
         this.title = title;
         this.artist = artist;
         this.releaseYear = releaseYear;
         this.genre = genre;
         this.coverUrl = coverUrl;
         this.coverThumbnailUrl = coverThumbnailUrl;
+        this.isRecommended = isRecommended;
 
     }
 
@@ -42,8 +44,8 @@ public class Album {
                 dto.year(),
                 dto.genre(),
                 dto.coverUrl(),
-                dto.coverThumbnailUrl()
-        );
+                dto.coverThumbnailUrl(),
+                false);
     }
 
     public Long getId() {
@@ -108,6 +110,14 @@ public class Album {
 
     public void setTracks(List<Track> tracks) {
         this.tracks = tracks;
+    }
+
+    public boolean isRecommended() {
+        return isRecommended;
+    }
+
+    public void setRecommended(boolean isRecommended) {
+        this.isRecommended = isRecommended;
     }
 
 }

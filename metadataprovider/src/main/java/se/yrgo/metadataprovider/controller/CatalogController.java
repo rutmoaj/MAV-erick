@@ -49,6 +49,11 @@ public class CatalogController {
         return ResponseEntity.ok(albumService.searchAlbums(page, size, track, album, artist, genre, year));
     }
 
+    @GetMapping("/recommended")
+    public ResponseEntity<List<AlbumDto>> getRecommendedAlbums() {
+        return ResponseEntity.ok(albumService.getRecommendedAlbums());
+    }
+
     @PostMapping("/standalonetracks")
     public ResponseEntity<List<StandaloneTrack>> getListOfTracksById(@RequestBody List<String> ids) {
         return ResponseEntity.ok(trackService.getListOfTracksById(ids));

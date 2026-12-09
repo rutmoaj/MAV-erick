@@ -1,9 +1,12 @@
 package se.yrgo.metadataprovider.repository;
 
+import java.util.List;
 import java.util.Optional;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.data.jpa.repository.Query;
 
 import se.yrgo.metadataprovider.entity.Album;
 import se.yrgo.metadataprovider.entity.Artist;
@@ -14,4 +17,7 @@ public interface AlbumRepository extends JpaRepository<Album, Long>, JpaSpecific
     Optional<Album> findByTitle(String title);
 
     Optional<Album> findByGenre(String genre);
+
+    @Query("SELECT a FROM Album a WHERE a.isRecommended = true")
+    List<Album> findRecommendedAlbums(Sort sort);
 }

@@ -1,6 +1,6 @@
 import {useEffect, useState} from "react";
 import type {Album} from "../util/types.ts";
-import {searchFromApi} from "../api/metadataProviderApi.ts";
+import {getRecommended} from "../api/metadataProviderApi.ts";
 
 
 export function useRecommended(reportError:(e:string) => void) {
@@ -9,9 +9,9 @@ export function useRecommended(reportError:(e:string) => void) {
 
     useEffect(() => {
         setLoading(true)
-        searchFromApi({}, null)
+        getRecommended()
             .then(results => {
-                setAlbums(results.results.reverse())
+                setAlbums(results)
             })
             .catch(e => {
                 reportError(e.message);

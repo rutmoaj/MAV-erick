@@ -1,5 +1,5 @@
 import {createRequest, getErrorMessage, parseResponseToJson} from "./apiUtils.ts";
-import type {AlbumResults, SearchCriteria, StandAloneTrack} from "../util/types.ts";
+import type {Album, AlbumResults, SearchCriteria, StandAloneTrack} from "../util/types.ts";
 
 const METADATA_PROVIDER_URL = "http://localhost:9001";
 
@@ -31,6 +31,14 @@ export async function searchFromApi(criteria: SearchCriteria, page: number | nul
         throw new Error(await getErrorMessage(response));
     }
     return parseResponseToJson<AlbumResults>(response);
+}
+
+export async function getRecommended(): Promise<Album[]> {
+    const response = await createRequest(`${METADATA_PROVIDER_URL}/recommended`);
+    if (!response.ok) {
+        throw new Error(await getErrorMessage(response));
+    }
+    return parseResponseToJson<Album[]>(response);
 }
 
 

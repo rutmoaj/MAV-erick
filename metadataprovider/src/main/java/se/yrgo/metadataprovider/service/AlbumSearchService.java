@@ -24,6 +24,12 @@ public class AlbumSearchService {
                 this.albumRepository = albumRepository;
         }
 
+        public List<AlbumDto> getRecommendedAlbums() {
+                return albumRepository.findRecommendedAlbums(ALBUM_SORT).stream()
+                                .map(AlbumSearchService::toAlbumDto)
+                                .toList();
+        }
+
         private static boolean hasText(String value) {
                 return value != null && !value.isBlank();
         }
