@@ -24,7 +24,7 @@ public class CatalogSyncService {
 
     private static final Set<String> RECOMMENDED_TITLES = Set.of(
             "nutty",
-            "the boatman's call",
+            "the boatman’s call",
             "fuzzy",
             "dyin is your latest fashion");
 
