@@ -517,6 +517,10 @@ main {
     text-shadow: 0 0 6px rgb(53 232 53 / .35);
 }
 
+.favorite-icon{
+    display: flex;
+    align-items: center;
+}
 
 .not-favorited {
     opacity: 0.1;
