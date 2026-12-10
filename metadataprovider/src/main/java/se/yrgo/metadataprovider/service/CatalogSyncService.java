@@ -27,7 +27,7 @@ public class CatalogSyncService {
             "nutty",
             "the boatman’s call",
             "fuzzy",
-            "dyin is your latest fashion",
+            "dying is your latest fashion",
             "moonlight sonata");
 
     private boolean isRecommendedTitle(String title) {
