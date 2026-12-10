@@ -21,6 +21,7 @@ const GENRES = [
     "Power Metal",
     "Punk",
     "Soundtrack",
+    "Classical"
 ];
 
 function readCriteria(params: URLSearchParams): SearchCriteria {

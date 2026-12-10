@@ -6,6 +6,7 @@ services:
     container_name: datagatherer
     volumes:
       - ./datagatherer/music:/app/music:ro
+      - ./datagatherer/default_music:/app/default_music:ro
       - ./datagatherer/data:/app/data
       - ./datagatherer/thumbnails:/app/thumbnails
     ports:

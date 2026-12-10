@@ -13,10 +13,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.security.MessageDigest;
-import java.util.Base64;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.LongAdder;
 import java.util.stream.Stream;
@@ -27,6 +24,7 @@ public class MetadataExtractor {
     }
 
     private static final Path MUSIC_DIR = Path.of("music");
+    private static final Path DEFAULT_MUSIC_DIR = Path.of("default_music");
     private static final List<String> SUPPORTED_AUDIO_EXTENSIONS = List.of("opus", "flac", "ogg");
     private static final List<String> SUPPORTED_IMAGE_EXTENSIONS = List.of("jpg", "jpeg", "png");
 
@@ -34,8 +32,8 @@ public class MetadataExtractor {
      * Scans the MUSIC_DIR for any audio files defined in SUPPORTED_AUDIO_EXTENSIONS.
      * @return List<Path> containing the audio paths.
      */
-    private static List<Path> scanMusicDirectoryForSongs() {
-        try (Stream<Path> s = Files.walk(MUSIC_DIR)) {
+    private static List<Path> scanDirectoryForSongs(Path path) {
+        try (Stream<Path> s = Files.walk(path)) {
             return s.filter(Files::isRegularFile)
                     .filter(p -> SUPPORTED_AUDIO_EXTENSIONS.stream().anyMatch(p.getFileName().toString().toLowerCase()::endsWith))
                     .toList();
@@ -57,7 +55,9 @@ public class MetadataExtractor {
      * @return ScanResult record containing all results as well as information about the scan.
      */
     public static ScanResult extractMetadataFromAllTracks(Map<String, TrackMetadata> cached) {
-        List<Path> files = MetadataExtractor.scanMusicDirectoryForSongs();
+        List<Path> files = new ArrayList<>(scanDirectoryForSongs(MUSIC_DIR));
+        files.addAll(scanDirectoryForSongs(DEFAULT_MUSIC_DIR));
+
         int totalFiles = files.size();
 
         Map<String, Cover> coverPaths = new ConcurrentHashMap<>();
