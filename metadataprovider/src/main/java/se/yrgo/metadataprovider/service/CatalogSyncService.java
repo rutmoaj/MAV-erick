@@ -1,4 +1,5 @@
 package se.yrgo.metadataprovider.service;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import se.yrgo.metadataprovider.repository.*;
@@ -38,6 +39,7 @@ public class CatalogSyncService {
     private record AlbumKey(String title, Long artistId) {
     }
 
+    @Transactional
     public void syncFromDataGatherer() {
         IncomingTrack[] incoming = restClient.post().uri("/metadata/scan").retrieve().body(IncomingTrack[].class);
         if (incoming == null || incoming.length == 0) {
@@ -63,8 +65,10 @@ public class CatalogSyncService {
         }
 
         List<Track> tracksToPersist = new ArrayList<>();
+        Set<String> foundTracks = new HashSet<>();
 
         for (IncomingTrack dto : incoming) {
+            foundTracks.add(dto.hashId());
             if (knownTracks.contains(dto.hashId())) {
                 continue;
             }
@@ -90,7 +94,17 @@ public class CatalogSyncService {
             }
 
         }
+
+        Set<String> staleEntries = new HashSet<>(knownTracks);
+        staleEntries.removeAll(foundTracks);
+
+        if (!staleEntries.isEmpty()) {
+            trackRepository.deleteAllByIdInBatch(staleEntries);
+        }
+
         trackRepository.saveAll(tracksToPersist);
+        albumRepository.deleteOrphans();
+        artistRepository.deleteOrphans();
 
         long end = System.currentTimeMillis();
         long duration = end - start;

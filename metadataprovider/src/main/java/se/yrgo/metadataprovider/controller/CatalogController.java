@@ -31,6 +31,7 @@ public class CatalogController {
         try {
             syncService.syncFromDataGatherer();
         } catch (Exception e) {
+            System.err.println(e.getMessage());
             throw new RuntimeException("Error while syncing catalog", e);
         }
         return ResponseEntity.ok("Catalog successfully synced.");
