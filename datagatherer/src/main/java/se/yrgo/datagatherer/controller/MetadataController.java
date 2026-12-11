@@ -28,11 +28,21 @@ public class MetadataController {
     @PostMapping("/scan")
     public ResponseEntity<List<TrackMetadataDto>> generateMetadata() {
 
-        Set<TrackMetadata> tracks = scanService.scanAllTracks();
+        Set<TrackMetadata> tracks = scanService.scanAllTracks(true);
 
         return ResponseEntity.ok(tracks.stream()
                         .map(TrackMetadataDto::createDto)
                         .toList());
+    }
+
+    @PostMapping("/scan/nocache")
+    public ResponseEntity<List<TrackMetadataDto>> generateMetadataNoCache() {
+
+        Set<TrackMetadata> tracks = scanService.scanAllTracks(false);
+
+        return ResponseEntity.ok(tracks.stream()
+                .map(TrackMetadataDto::createDto)
+                .toList());
     }
 
     @GetMapping

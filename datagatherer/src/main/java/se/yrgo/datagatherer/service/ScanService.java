@@ -18,13 +18,17 @@ public class ScanService {
         this.metadataService = metadataService;
     }
 
-    public Set<TrackMetadata> scanAllTracks(){
+    public Set<TrackMetadata> scanAllTracks(boolean useCache) {
         if (!scanning.compareAndSet(false, true)) {
             throw new IllegalStateException("A scan is already in progress.");
         }
         try {
-            ScanResult scanResult = MetadataExtractor
-                    .extractMetadataFromAllTracks(metadataService.getCachedMetadataAsMap());
+            ScanResult scanResult;
+            if (useCache) {
+                scanResult = MetadataExtractor.extractMetadataFromAllTracks(metadataService.getCachedMetadataAsMap());
+            } else {
+                scanResult = MetadataExtractor.extractMetadataFromAllTracks();
+            }
 
             scanResult.printScanLog();
             Set<TrackMetadata> tracks = scanResult.tracks();
@@ -32,8 +36,7 @@ public class ScanService {
             metadataService.persist(tracks);
 
             return tracks;
-        }
-        finally {
+        } finally {
             scanning.set(false);
         }
     }
