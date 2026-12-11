@@ -1,4 +1,5 @@
 package se.yrgo.metadataprovider.service;
+
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
@@ -28,7 +29,9 @@ public class CatalogSyncService {
             "the boatman’s call",
             "fuzzy",
             "dying is your latest fashion",
-            "moonlight sonata");
+            "moonlight sonata",
+            "riot!",
+            "brand new eyes", "all we know is falling");
 
     private boolean isRecommendedTitle(String title) {
         if (title == null) {
