@@ -7,6 +7,7 @@ import se.yrgo.datagatherer.entity.TrackMetadata;
 import se.yrgo.datagatherer.metadata_extraction.MetadataExtractor;
 import se.yrgo.datagatherer.metadata_extraction.ScanResult;
 import se.yrgo.datagatherer.service.MetadataService;
+import se.yrgo.datagatherer.service.ScanService;
 
 import java.util.List;
 import java.util.Set;
@@ -17,21 +18,17 @@ import java.util.Set;
 public class MetadataController {
 
     MetadataService metadataService;
+    ScanService scanService;
 
-    public MetadataController(MetadataService metadataService) {
+    public MetadataController(MetadataService metadataService,  ScanService scanService) {
         this.metadataService = metadataService;
+        this.scanService = scanService;
     }
 
     @PostMapping("/scan")
     public ResponseEntity<List<TrackMetadataDto>> generateMetadata() {
 
-        ScanResult scanResult = MetadataExtractor
-                .extractMetadataFromAllTracks(metadataService.getCachedMetadataAsMap());
-
-        scanResult.printScanLog();
-        Set<TrackMetadata> tracks = scanResult.tracks();
-
-        metadataService.persist(tracks);
+        Set<TrackMetadata> tracks = scanService.scanAllTracks();
 
         return ResponseEntity.ok(tracks.stream()
                         .map(TrackMetadataDto::createDto)
