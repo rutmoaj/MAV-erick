@@ -63,23 +63,11 @@ Use a browser to access it.
 
 `POST /sync` - Fetch metadata from Data Gatherer and persist to SQLite database.
 
-`GET /albums` - Fetch all albums.
+`GET /albums` - Search for albums using any parameter. If no parameter is specified - fetch all albums.
 
-`GET /albums/$id` - Fetch an album by id.
+`GET /recommended` - Fetch recommended albums.
 
-`GET /albums/search` - Search for album by title.
-
-`GET /artists` - Fetch all artists.
-
-`GET /artists/$id` - Fetch an artist by id.
-
-`GET /artists/search` - Search for artists by name.
-
-`GET /tracks` - Fetch all tracks.
-
-`GET /tracks/$id` - Fetch a track by id.
-
-`GET /tracks/search` - Search for tracks by name.
+`GET /standalonetracks` - Fetch tracks for the favourites tab.
 
 `GET /tracks/$id/lyrics` - Fetch lyrics for a track by id.
 
