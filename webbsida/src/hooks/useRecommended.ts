@@ -10,12 +10,10 @@ export function useRecommended(reportError:(e:string) => void) {
     useEffect(() => {
         setLoading(true)
         getRecommended()
-            .then(results => {
-                setAlbums(results)
-            })
-            .catch(e => {
-                reportError(e.message);
-            })
+            .then(results =>
+                setAlbums(results.sort((a, b) => b.title.localeCompare(a.title)))
+            )
+            .catch(e => reportError(e.message))
             .finally(() => setLoading(false));
     }, []);
 
