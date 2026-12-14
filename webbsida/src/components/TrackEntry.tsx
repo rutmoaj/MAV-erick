@@ -9,10 +9,19 @@ type TrackEntryProps = {
     selected: boolean;
     whenClicked: () => void;
     track: Track;
-    addToFavorites: (hashId: string) => void
+    addToFavorites: (hashId: string) => void,
+    isQueried: boolean,
+    unQueryTrack: () => void,
 }
 
-function TrackEntry({favorited, selected, whenClicked, track, addToFavorites}: TrackEntryProps) {
+function TrackEntry({favorited, selected, whenClicked, track, addToFavorites, isQueried, unQueryTrack}: TrackEntryProps) {
+
+    function handleClick() {
+        if(isQueried) {
+            unQueryTrack();
+        }
+        whenClicked();
+    }
 
     return (
         <div className="track-container">
@@ -25,9 +34,9 @@ function TrackEntry({favorited, selected, whenClicked, track, addToFavorites}: T
             </div>
             <div
                 className={`track-name-length track-item ${selected ? "selected" : ""}`}
-                onClick={whenClicked}
+                onClick={handleClick}
             >
-                <p className={`no-select track-name`}>
+                <p className={`no-select track-name ${isQueried && !selected ? "queried" : ""}`}>
                     {String(track.trackNumber).padStart(2, "0")}. {track.title}
                 </p>
                 <p>

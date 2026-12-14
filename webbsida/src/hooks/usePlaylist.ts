@@ -55,7 +55,11 @@ export function usePlaylist(): UsePlaylistReturn {
             return;
         }
         const max = trackPlaylist.tracks.length - 1;
-        const randomIndex = randomInclusive(0, max);
+
+        let randomIndex = randomInclusive(0, max - 1);
+        if (randomIndex >= trackPlaylist.currentIndex) {
+            randomIndex++;
+        }
 
         setTrackPlaylist(prev => {
             if (!prev) {
@@ -66,7 +70,6 @@ export function usePlaylist(): UsePlaylistReturn {
                 currentIndex: randomIndex
             }
         });
-
     }
 
     function disablePlaylist() {

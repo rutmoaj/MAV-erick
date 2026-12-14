@@ -1,5 +1,5 @@
 import type {Album, Track, TrackPlaylist} from "../util/types.ts";
-import {Fragment, memo, useState} from "react";
+import {Fragment, memo, useEffect, useState} from "react";
 import SvgIcon from "./SvgIcon.tsx";
 import showIcon from "../assets/down.svg";
 import hideIcon from "../assets/up.svg";
@@ -19,28 +19,12 @@ function albumIsMultiDisc(album: Album): boolean {
     return album.tracks.some(t => t.discNumber > 1);
 }
 
-function listTracks(
-    album: Album,
-    tracks: Track[],
-    selectedTrackId: string | null,
-    setTrackPlaylist: (pl: TrackPlaylist) => void,
-    favorites:FavoritesState) {
-    return (
-        <div className="album-tracks">
-            {tracks.map(track =>
-                <TrackEntry
-                    key={track.hashId}
-                    favorited={favorites.favorites.some(t => t === track.hashId)}
-                    addToFavorites={favorites.toggleFavorite}
-                    selected={track.hashId === selectedTrackId}
-                    whenClicked={() => setTrackPlaylist(createTrackPlaylist(album, track))}
-                    track={track}
-                />
-            )}
-        </div>
-    );
+function queryMatchesTrack(query: string, trackTitle: string): boolean {
+    if (!query) {
+        return false;
+    }
+    return trackTitle.toLowerCase().includes(query.toLowerCase());
 }
-
 
 function createTrackPlaylist(album: Album, chosenTrack: Track): TrackPlaylist {
     const chosenTrackIndex = album.tracks.findIndex(t => t.hashId === chosenTrack.hashId);
@@ -59,10 +43,21 @@ function createTrackPlaylist(album: Album, chosenTrack: Track): TrackPlaylist {
 }
 
 function AlbumResult({album, selectedTrackId, setTrackPlaylist, favorites}: AlbumResultProps) {
-    const [, setSearchParams] = useSearchParams();
+    const [searchParams, setSearchParams] = useSearchParams();
     const [cover, setCover] = useState(album.coverThumbnailUrl ?? fallbackCover);
     const [tracksOpen, setTracksOpen] = useState(false);
     const [tracksMounted, setTracksMounted] = useState(false);
+    const [searchQuery, setSearchQuery] = useState("");
+
+    useEffect(() => {
+        const query = searchParams.get("track") ?? "";
+        if(query.length < 3){
+            return;
+        }
+        setSearchQuery(query);
+        setTracksMounted(true);
+        setTracksOpen(true);
+    }, [searchParams])
 
     function toggleTracks() {
         setTracksMounted(true);
@@ -85,17 +80,37 @@ function AlbumResult({album, selectedTrackId, setTrackPlaylist, favorites}: Albu
             return Object.entries(tracksByDisc).map(([trackNumber, tracks]) =>
                 <div key={trackNumber} className="multi-disc-track-panel">
                     <p style={{fontStyle: "italic"}}>Disc {trackNumber}</p>
-                    {listTracks(album, tracks, selectedTrackId, setTrackPlaylist, favorites)}
+                    {listTracks(tracks)}
                 </div>
             );
         }
-        return listTracks(album, album.tracks, selectedTrackId, setTrackPlaylist, favorites);
+        return listTracks(album.tracks);
     }
 
-    function handleMetadataClick(key:string, value:string){
+    function handleMetadataClick(key: string, value: string) {
         const next = new URLSearchParams();
         next.set(key.toLowerCase(), value);
         setSearchParams(next);
+    }
+
+
+    function listTracks(tracks: Track[]) {
+        return (
+            <div className="album-tracks">
+                {tracks.map(track =>
+                    <TrackEntry
+                        key={track.hashId}
+                        favorited={favorites.favorites.some(t => t === track.hashId)}
+                        addToFavorites={favorites.toggleFavorite}
+                        selected={track.hashId === selectedTrackId}
+                        whenClicked={() => setTrackPlaylist(createTrackPlaylist(album, track))}
+                        track={track}
+                        isQueried={queryMatchesTrack(searchQuery, track.title)}
+                        unQueryTrack={() => setSearchQuery("")}
+                    />
+                )}
+            </div>
+        );
     }
 
     return (
@@ -123,7 +138,8 @@ function AlbumResult({album, selectedTrackId, setTrackPlaylist, favorites}: Albu
                             <Fragment key={k}>
                                 <dt>{k}</dt>
                                 <dd>
-                                    <span className="metadata-click" onClick={() => handleMetadataClick(k,v)}>{v}</span>
+                                    <span className="metadata-click"
+                                          onClick={() => handleMetadataClick(k, v)}>{v}</span>
                                 </dd>
                             </Fragment>
                         ))}

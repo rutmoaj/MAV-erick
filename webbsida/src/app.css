@@ -517,6 +517,17 @@ main {
     text-shadow: 0 0 6px rgb(53 232 53 / .35);
 }
 
+.track-name.queried {
+    color: #0ec8ae;
+    animation: look-at-me 200ms infinite alternate;
+}
+
+@keyframes look-at-me {
+    to {
+        transform: translateX(4px);
+    }
+}
+
 .favorite-icon{
     display: flex;
     align-items: center;
