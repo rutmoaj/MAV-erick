@@ -33,13 +33,13 @@ function TrackEntry({favorited, selected, whenClicked, track, addToFavorites, is
                 />
             </div>
             <div
-                className={`track-name-length track-item ${selected ? "selected" : ""}`}
+                className={`track-item ${selected ? "selected" : ""}`}
                 onClick={handleClick}
             >
                 <p className={`no-select track-name ${isQueried && !selected ? "queried" : ""}`}>
                     {String(track.trackNumber).padStart(2, "0")}. {track.title}
                 </p>
-                <p>
+                <p className="track-length">
                     {formatTime(track.durationSeconds)}
                 </p>
             </div>

@@ -146,6 +146,7 @@ p {
 
 main {
     margin-bottom: 130px;
+    min-width: 400px;
 }
 
 .header {
@@ -323,6 +324,15 @@ main {
     gap: 10px;
     justify-content: space-between;
     font-size: 30px;
+    @media(max-width: 1800px) {
+        font-size: 23px;
+    }
+    @media(max-width: 820px) {
+        font-size: 15px;
+    }
+    @media(max-width: 620px) {
+        font-size: 10px;
+    }
 }
 
 .tab-button {
@@ -387,6 +397,17 @@ main {
     display: flex;
     justify-content: center;
     gap: 15px;
+    input, select {
+        transition: 200ms ease-in-out;
+    }
+    @media (max-width: 650px) {
+        flex-direction: column;
+        input, select{
+            margin:auto;
+            max-width: 300px;
+        }
+
+    }
 }
 
 /*================================================*/
@@ -479,10 +500,8 @@ main {
     column-gap: 1rem;
     margin-bottom: 20px;
 
-    p {
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+    @media (max-width: 700px) {
+        columns: 1;
     }
 }
 
@@ -496,10 +515,6 @@ main {
 }
 
 .track-item {
-    max-width: 500px;
-    cursor: pointer;
-    transition: 50ms ease-in-out;
-
     &:hover {
         color: rgb(213 213 213 / 0.89);
         background-color: rgb(30 31 39 / 0.35);
@@ -515,6 +530,28 @@ main {
 .track-item.selected {
     color: #35e835;
     text-shadow: 0 0 6px rgb(53 232 53 / .35);
+}
+
+.track-item{
+    display: flex;
+    width: 100%;
+    min-width: 200px;
+    justify-content: space-between;
+    border-bottom: 1px solid rgb(138 138 138 / 0.13);
+    gap: 10px;
+    cursor: pointer;
+
+    .track-name {
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .track-length{
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
 }
 
 .track-name.queried {
@@ -840,12 +877,7 @@ dd {
     cursor: pointer;
 }
 
-.track-name-length {
-    display: flex;
-    width: 100%;
-    justify-content: space-between;
-    border-bottom: 1px solid rgb(138 138 138 / 0.13);
-}
+
 
 .icon.clickable {
     transition: 100ms ease-in-out;
@@ -1062,7 +1094,6 @@ dd {
     .tabs {
         padding: 0 28px;
         gap: 8px;
-        font-size: 23px;
     }
 
     .tab-button {
@@ -1093,9 +1124,6 @@ dd {
         gap: 14px;
     }
 
-    .track-item {
-        max-width: 420px;
-    }
 
     dl {
         gap: 0 18px;

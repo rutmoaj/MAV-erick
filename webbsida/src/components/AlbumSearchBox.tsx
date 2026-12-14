@@ -61,13 +61,13 @@ function AlbumSearchBox({suggestions}: AlbumSearchBoxProps) {
                     />
                 </div>
                 <div className="inputs-group">
+                    <input name="year" defaultValue={values.year} type="number" placeholder="Year"/>
                     <select key={suggestions.albumGenres.length} name="genre" defaultValue={values.genre} aria-label="Genre">
                         <option value="">Any genre</option>
                         {suggestions.albumGenres.map(genre => (
                             <option key={genre} value={genre}>{genre}</option>
                         ))}
                     </select>
-                    <input name="year" defaultValue={values.year} type="number" placeholder="Year"/>
                 </div>
                 <button type="submit">Search</button>
             </form>
