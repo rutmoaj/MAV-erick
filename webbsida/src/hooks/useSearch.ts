@@ -41,7 +41,8 @@ export function useSearch(reportError: (e: string) => void) {
     useEffect(() => {
        fetchAlbumTitles().then(r => setAlbumTitles(r.toSorted()));
        fetchArtistNames().then(r => setArtistNames(r.toSorted()));
-       fetchAlbumGenres().then(r => setAlbumGenres(r.toSorted()));
+       fetchAlbumGenres().then(r =>
+           setAlbumGenres(r.filter(s => s.length > 0).toSorted()));
     },[])
 
 
