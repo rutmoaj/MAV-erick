@@ -1,11 +1,12 @@
 package se.yrgo.metadataprovider.service;
 
-import java.util.Comparator;
-import java.util.List;
 import org.springframework.stereotype.Service;
 import se.yrgo.metadataprovider.dto.StandaloneTrack;
-import se.yrgo.metadataprovider.entity.*;
+import se.yrgo.metadataprovider.entity.Track;
 import se.yrgo.metadataprovider.repository.TrackRepository;
+
+import java.util.Comparator;
+import java.util.List;
 
 @Service
 public class TrackService {
@@ -27,7 +28,7 @@ public class TrackService {
 
     public StandaloneTrack toTrackDto(Track track) {
         String artistName = null;
-        if(track.getAlbum() != null && track.getAlbum().getArtist() != null) {
+        if (track.getAlbum() != null && track.getAlbum().getArtist() != null) {
             artistName = track.getAlbum().getArtist().getName();
         }
 
@@ -41,7 +42,7 @@ public class TrackService {
                 track.getAlbum() != null ? track.getAlbum().getTitle() : null,
                 artistName,
                 track.getAlbum() != null ? track.getAlbum().getGenre() : null,
-                track.getAlbum() != null ? track.getAlbum().getReleaseYear()  : null,
+                track.getAlbum() != null ? track.getAlbum().getReleaseYear() : null,
                 track.getAlbum() != null ? track.getAlbum().getCoverUrl() : null,
                 track.getAlbum() != null ? track.getAlbum().getCoverThumbnailUrl() : null
         );

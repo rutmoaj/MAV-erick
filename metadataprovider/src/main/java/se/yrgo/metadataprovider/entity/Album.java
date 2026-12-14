@@ -1,9 +1,10 @@
 package se.yrgo.metadataprovider.entity;
 
-import java.util.ArrayList;
-import java.util.List;
 import jakarta.persistence.*;
 import se.yrgo.metadataprovider.dto.IncomingTrack;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class Album {
@@ -26,7 +27,7 @@ public class Album {
     }
 
     public Album(String title, Artist artist, String releaseYear, String genre, String coverUrl,
-            String coverThumbnailUrl, boolean isRecommended) {
+                 String coverThumbnailUrl, boolean isRecommended) {
         this.title = title;
         this.artist = artist;
         this.releaseYear = releaseYear;

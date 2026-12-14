@@ -1,28 +1,6 @@
-import type {SubmitEvent} from "react";
+import {type SubmitEvent, useState} from "react";
 import type {SearchCriteria} from "../util/types.ts";
 import {useSearchParams} from "react-router-dom";
-
-const GENRES = [
-    "Alternative",
-    "Ambient",
-    "Blues",
-    "Classic Rock",
-    "Comedy",
-    "Country",
-    "Doom Metal",
-    "Electronic",
-    "Folk",
-    "Hard Rock",
-    "Heavy Metal",
-    "Jazz",
-    "Metal",
-    "Oldies",
-    "Pop",
-    "Power Metal",
-    "Punk",
-    "Soundtrack",
-    "Classical"
-];
 
 function readCriteria(params: URLSearchParams): SearchCriteria {
     return {
@@ -34,8 +12,19 @@ function readCriteria(params: URLSearchParams): SearchCriteria {
     };
 }
 
-function AlbumSearchBox() {
+type AlbumSearchBoxProps = {
+    suggestions: {
+        artistNames: string[],
+        albumTitles: string[],
+        albumGenres: string[]
+    }
+}
+
+function AlbumSearchBox({suggestions}: AlbumSearchBoxProps) {
     const [searchParams, setSearchParams] = useSearchParams();
+
+    const[albumQuery, setAlbumQuery] = useState("");
+    const[artistQuery, setArtistQuery] = useState("");
 
     function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
         e.preventDefault();
@@ -51,17 +40,30 @@ function AlbumSearchBox() {
     const values = readCriteria(searchParams);
 
     return (
+        <>
         <div className="album-search-box">
             <form key={searchParams.toString()} className="search-box-form" onSubmit={handleSubmit}>
                 <div className="inputs-group">
                     <input name="track" defaultValue={values.track} type="text" placeholder="Track"/>
-                    <input name="album" defaultValue={values.album} type="text" placeholder="Album"/>
-                    <input name="artist" defaultValue={values.artist} type="text" placeholder="Artist"/>
+                    <input name="album"
+                           list="albumSuggestions"
+                           defaultValue={values.album}
+                           type="text"
+                           placeholder="Album"
+                           onChange={e => setAlbumQuery(e.target.value)}
+                    />
+                    <input name="artist"
+                           list="artistSuggestions"
+                           defaultValue={values.artist}
+                           type="text"
+                           placeholder="Artist"
+                           onChange={e => setArtistQuery(e.target.value)}
+                    />
                 </div>
                 <div className="inputs-group">
-                    <select name="genre" defaultValue={values.genre} aria-label="Genre">
+                    <select key={suggestions.albumGenres.length} name="genre" defaultValue={values.genre} aria-label="Genre">
                         <option value="">Any genre</option>
-                        {GENRES.map(genre => (
+                        {suggestions.albumGenres.map(genre => (
                             <option key={genre} value={genre}>{genre}</option>
                         ))}
                     </select>
@@ -70,6 +72,19 @@ function AlbumSearchBox() {
                 <button type="submit">Search</button>
             </form>
         </div>
+
+            <datalist id="artistSuggestions">
+                { artistQuery.length >= 3 && suggestions.artistNames.map(item => (
+                    <option key={item} value={item}/>
+                ))}
+            </datalist>
+            <datalist id="albumSuggestions">
+                { albumQuery.length >= 3 && suggestions.albumTitles.map(item => (
+                    <option key={item} value={item}/>
+                ))}
+            </datalist>
+
+        </>
     );
 }
 

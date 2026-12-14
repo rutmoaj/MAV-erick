@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState} from "react";
 import type {AlbumResults, SearchCriteria} from "../util/types.ts";
-import {searchFromApi} from "../api/metadataProviderApi.ts";
+import {fetchAlbumGenres, fetchAlbumTitles, fetchArtistNames, searchFromApi} from "../api/metadataProviderApi.ts";
 import {useSearchParams} from "react-router-dom";
 
 export interface PageInfo {
@@ -32,6 +32,17 @@ export function useSearch(reportError: (e: string) => void) {
     const [refreshKey, setRefreshKey] = useState<number>(0);
     const [searchParams, setSearchParams] = useSearchParams();
     const query = searchParams.toString();
+
+    // QUERY SUGGESTIONS
+    const [albumTitles, setAlbumTitles] = useState<string[]>([]);
+    const [artistNames, setArtistNames] = useState<string[]>([]);
+    const [albumGenres, setAlbumGenres] = useState<string[]>([]);
+
+    useEffect(() => {
+       fetchAlbumTitles().then(r => setAlbumTitles(r.toSorted()));
+       fetchArtistNames().then(r => setArtistNames(r.toSorted()));
+       fetchAlbumGenres().then(r => setAlbumGenres(r.toSorted()));
+    },[])
 
 
     useEffect(() => {
@@ -79,6 +90,11 @@ export function useSearch(reportError: (e: string) => void) {
             totalResults: results.totalResults,
         } : defaultInfo,
         loading,
-        refresh: () => setRefreshKey(k => k + 1)
+        refresh: () => setRefreshKey(k => k + 1),
+        suggestions: {
+            artistNames,
+            albumTitles,
+            albumGenres
+        }
     };
 }

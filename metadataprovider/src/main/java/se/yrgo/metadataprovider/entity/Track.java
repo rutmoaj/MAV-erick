@@ -1,8 +1,10 @@
 package se.yrgo.metadataprovider.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 import se.yrgo.metadataprovider.dto.IncomingTrack;
 
 @Entity

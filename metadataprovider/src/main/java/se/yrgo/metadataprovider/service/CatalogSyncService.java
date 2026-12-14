@@ -3,9 +3,13 @@ package se.yrgo.metadataprovider.service;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
-import se.yrgo.metadataprovider.repository.*;
-import se.yrgo.metadataprovider.entity.*;
-import se.yrgo.metadataprovider.dto.*;
+import se.yrgo.metadataprovider.dto.IncomingTrack;
+import se.yrgo.metadataprovider.entity.Album;
+import se.yrgo.metadataprovider.entity.Artist;
+import se.yrgo.metadataprovider.entity.Track;
+import se.yrgo.metadataprovider.repository.AlbumRepository;
+import se.yrgo.metadataprovider.repository.ArtistRepository;
+import se.yrgo.metadataprovider.repository.TrackRepository;
 
 import java.util.*;
 
@@ -17,7 +21,7 @@ public class CatalogSyncService {
     private final ArtistRepository artistRepository;
 
     public CatalogSyncService(TrackRepository trackRepository, AlbumRepository albumRepository,
-            ArtistRepository artistRepository) {
+                              ArtistRepository artistRepository) {
         this.restClient = RestClient.builder().baseUrl("http://datagatherer:9000").build();
         this.trackRepository = trackRepository;
         this.albumRepository = albumRepository;

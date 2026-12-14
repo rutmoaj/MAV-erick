@@ -23,7 +23,8 @@ function SearchTab({trackPlaylist, setTrackPlaylist, favorites, reportError}: Se
         prevPage,
         pageMetadata,
         loading,
-        refresh
+        refresh,
+        suggestions
     } = useSearch(reportError);
 
     const topOfSearchRef = useRef<HTMLDivElement>(null);
@@ -45,7 +46,7 @@ function SearchTab({trackPlaylist, setTrackPlaylist, favorites, reportError}: Se
             <div className="search-tab">
                 <h2 className="search-title">Browse any album in the collection</h2>
                 <div ref={topOfSearchRef}></div>
-                <AlbumSearchBox/>
+                <AlbumSearchBox suggestions={suggestions}/>
                 <PageControls pageInfo={pageMetadata} nextPage={nextPage} prevPage={prevPage}/>
 
                 <div className="results">

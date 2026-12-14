@@ -10,12 +10,17 @@ export async function getErrorMessage(resp: Response): Promise<string> {
 }
 
 export async function createRequest(url: string, init: RequestInit = {}): Promise<Response> {
+    let response: Response;
     try {
-        return await fetch(url, init);
-    } catch (e) {
-        if (init.signal?.aborted) throw e;
+        response = await fetch(url, init);
+    } catch (error) {
+        if (init.signal?.aborted) throw error;
         throw new Error(`Failed to contact ${url}`);
     }
+    if (!response.ok) {
+        throw new Error(await getErrorMessage(response));
+    }
+    return response;
 }
 
 export async function parseResponseToJson<T>(response: Response): Promise<T> {

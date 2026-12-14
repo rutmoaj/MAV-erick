@@ -1,29 +1,44 @@
 package se.yrgo.metadataprovider.controller;
 
-import java.util.List;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import jakarta.persistence.EntityNotFoundException;
-import se.yrgo.metadataprovider.dto.*;
-import se.yrgo.metadataprovider.entity.*;
-import se.yrgo.metadataprovider.repository.*;
-import se.yrgo.metadataprovider.service.*;
+import se.yrgo.metadataprovider.dto.AlbumDto;
+import se.yrgo.metadataprovider.dto.AlbumListDto;
+import se.yrgo.metadataprovider.dto.StandaloneTrack;
+import se.yrgo.metadataprovider.entity.Track;
+import se.yrgo.metadataprovider.repository.TrackRepository;
+import se.yrgo.metadataprovider.service.AlbumService;
+import se.yrgo.metadataprovider.service.ArtistService;
+import se.yrgo.metadataprovider.service.CatalogSyncService;
+import se.yrgo.metadataprovider.service.TrackService;
+
+import java.util.List;
+import java.util.Set;
 
 @CrossOrigin(origins = "*")
 @RestController
 public class CatalogController {
     private final CatalogSyncService syncService;
-    private final AlbumSearchService albumService;
+    private final AlbumService albumService;
     private final TrackService trackService;
     private final TrackRepository trackRepository;
+    private final ArtistService artistService;
 
-    public CatalogController(CatalogSyncService syncService, AlbumSearchService albumService, TrackService trackService,
-            TrackRepository trackRepository) {
+    public CatalogController(
+            CatalogSyncService syncService,
+            AlbumService albumService,
+            TrackService trackService,
+            TrackRepository trackRepository,
+            ArtistService artistService
+    ) {
         this.syncService = syncService;
         this.albumService = albumService;
         this.trackService = trackService;
         this.trackRepository = trackRepository;
+        this.artistService = artistService;
+
     }
 
     @PostMapping("/sync")
@@ -71,6 +86,24 @@ public class CatalogController {
         }
 
         return ResponseEntity.ok(track.getLyrics());
+    }
+
+    @GetMapping("/albumtitles")
+    public ResponseEntity<Set<String>> getAlbumTitles() {
+        var titles = albumService.getListOfAlbumTitles();
+        return ResponseEntity.ok(titles);
+    }
+
+    @GetMapping("/albumgenres")
+    public ResponseEntity<Set<String>> getAlbumGenres() {
+        var genres = albumService.getListOfAlbumGenres();
+        return ResponseEntity.ok(genres);
+    }
+
+    @GetMapping("/artistnames")
+    public ResponseEntity<Set<String>> getArtistNames() {
+        var names = artistService.getListOfArtistNames();
+        return ResponseEntity.ok(names);
     }
 
 }

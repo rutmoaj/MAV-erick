@@ -1,13 +1,12 @@
 package se.yrgo.metadataprovider.controller;
 
-import java.io.IOException;
-
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import jakarta.persistence.EntityNotFoundException;
+import java.io.IOException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {

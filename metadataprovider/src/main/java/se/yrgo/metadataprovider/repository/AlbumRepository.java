@@ -1,16 +1,16 @@
 package se.yrgo.metadataprovider.repository;
 
-import java.util.List;
-import java.util.Optional;
-
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
-
 import se.yrgo.metadataprovider.entity.Album;
 import se.yrgo.metadataprovider.entity.Artist;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
 
 public interface AlbumRepository extends JpaRepository<Album, Long>, JpaSpecificationExecutor<Album> {
     Optional<Album> findByTitleAndArtist(String title, Artist artist);
@@ -18,6 +18,12 @@ public interface AlbumRepository extends JpaRepository<Album, Long>, JpaSpecific
     Optional<Album> findByTitle(String title);
 
     Optional<Album> findByGenre(String genre);
+
+    @Query("SELECT DISTINCT a.title FROM Album a WHERE a.title IS NOT NULL")
+    Set<String> getAllAlbumTitles();
+
+    @Query("SELECT DISTINCT a.genre FROM Album a WHERE a.genre IS NOT NULL")
+    Set<String> getAllAlbumGenres();
 
     @Query("SELECT a FROM Album a WHERE a.isRecommended = true")
     List<Album> findRecommendedAlbums(Sort sort);

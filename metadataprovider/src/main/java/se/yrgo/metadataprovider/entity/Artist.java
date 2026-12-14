@@ -1,10 +1,10 @@
 package se.yrgo.metadataprovider.entity;
 
-import java.util.*;
-
 import com.fasterxml.jackson.annotation.JsonIgnore;
-
 import jakarta.persistence.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class Artist {
@@ -19,8 +19,8 @@ public class Artist {
     public Artist() {
     }
 
-    public Artist(String name){
-        this.name=name;
+    public Artist(String name) {
+        this.name = name;
     }
 
     public Artist(Long id, String name, List<Album> albums) {
