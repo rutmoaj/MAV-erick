@@ -20,11 +20,11 @@ public class AlbumSpecification {
     }
 
     public static Specification<Album> hasGenre(String genre) {
-        return (root, query, criteriaBuilder) -> criteriaBuilder.like(root.get("genre"), "%" + genre + "%");
+        return (root, query, criteriaBuilder) -> criteriaBuilder.equal(root.get("genre"), genre );
     }
 
     public static Specification<Album> hasYear(String year) {
-        return (root, query, criteriaBuilder) -> criteriaBuilder.equal(root.get("releaseYear"), Integer.valueOf(year));
+        return (root, query, criteriaBuilder) -> criteriaBuilder.equal(root.get("releaseYear"), year);
     }
 
 }
