@@ -71,6 +71,12 @@ Use a browser to access it.
 
 `GET /tracks/$id/lyrics` - Fetch lyrics for a track by id.
 
+`GET /albumtitles` - List of album titles.
+
+`GET /albumgenres` - List of album genres.
+
+`GET /artistnames` - List of artist names.
+
 ## User Service:
 
 `POST /user/register` - Register a new user with name, username, and password. Starts session and returns sessionId.
