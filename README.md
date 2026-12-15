@@ -42,7 +42,7 @@ The front-end is hosted on port `http://localhost:9003`
 
 Use a browser to access it.
 
-**NOTE**: If you don't have any music in `./datagatherer/music` this app will still work, but you won't get anything to search for.
+**NOTE**: If you don't have any music in `./datagatherer/music` this app will still work, but you will only get the default music.
 
 ---
 # Endpoints
