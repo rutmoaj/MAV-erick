@@ -21,7 +21,7 @@ public class CatalogSyncService {
     private final ArtistRepository artistRepository;
 
     public CatalogSyncService(TrackRepository trackRepository, AlbumRepository albumRepository,
-                              ArtistRepository artistRepository) {
+            ArtistRepository artistRepository) {
         this.restClient = RestClient.builder().baseUrl("http://datagatherer:9000").build();
         this.trackRepository = trackRepository;
         this.albumRepository = albumRepository;
@@ -35,7 +35,11 @@ public class CatalogSyncService {
             "dying is your latest fashion",
             "moonlight sonata",
             "riot!",
-            "brand new eyes", "all we know is falling");
+            "brand new eyes",
+            "all we know is falling",
+            "meteora",
+            "the downward spiral",
+            "who's next");
 
     private boolean isRecommendedTitle(String title) {
         if (title == null) {
