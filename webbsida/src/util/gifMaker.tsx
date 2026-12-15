@@ -4,6 +4,7 @@ const DEFAULT_STYLE: CSSProperties = {bottom: 0, right: "10px", height: "300px"}
 
 const STYLE_OVERRIDES: Record<string, CSSProperties> = {
     "johnny-cash": {left: 0, right: "auto"},
+    "iron-maiden": {opacity: 0.6, scale:0.7, right: "0"}
 };
 
 export function ArtistGif({artist}: { artist: string | undefined }) {
