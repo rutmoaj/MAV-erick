@@ -18,7 +18,7 @@ type FavoritesTabProps = {
 function FavoritesTab({account, reportError, trackPlaylist, favorites, setTrackPlaylist}: FavoritesTabProps) {
 
     if (!account.userInfo) {
-        return <h1>You are not logged in!</h1>
+        return <h2 className="tab-title">Log in to see your favorites.</h2>
     }
 
     const [favoriteTracks, setFavoriteTracks] = useState<StandAloneTrack[]>([]);
