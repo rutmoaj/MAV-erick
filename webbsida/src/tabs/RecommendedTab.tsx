@@ -19,7 +19,7 @@ function RecommendedTab({reportError, trackPlaylist, setTrackPlaylist, favorites
 
     return (
         <div className="search-tab">
-            <h2 className="tab-title">Feast your eyes on some of the most superior albums known to man</h2>
+            <h2 className="tab-title">Enjoy a superior class of music</h2>
             <div className="results">
                 {!loading ?
                     <ResultsList
