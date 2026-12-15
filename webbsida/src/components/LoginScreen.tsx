@@ -2,7 +2,7 @@ import {useRef, useState} from "react";
 import * as React from "react";
 
 
-function LoginScreen({login}: { login: (username: string, password: string) => void }) {
+function LoginScreen({login, loading}: { login: (username: string, password: string) => void, loading:boolean }) {
 
     const [error, setError] = useState<string | null>(null);
     const userNameRef = useRef<HTMLInputElement>(null);
@@ -34,7 +34,7 @@ function LoginScreen({login}: { login: (username: string, password: string) => v
                 Password
                 <input ref={passwordRef} type="password" placeholder="Enter password"/>
             </label>
-
+            { loading && <p className="form-loading">loading...</p> }
             {error && <p className="form-error">{error}</p>}
 
             <input className="submit-button" type="submit" value="Log in"/>

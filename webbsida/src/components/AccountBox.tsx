@@ -45,8 +45,8 @@ function AccountBox({account}: { account: AccountState }) {
             <div className={`sub-box-wrapper ${currentSubmenu && account.userInfo === null ? "open" : ""}`}>
                 <div className="sub-box">
                     <div className="sub-box-content">
-                        {currentSubmenu === "login" && <LoginScreen login={account.login}/>}
-                        {currentSubmenu === "register" && <RegisterScreen register={account.register}/>}
+                        {currentSubmenu === "login" && <LoginScreen login={account.login} loading={account.loading} />}
+                        {currentSubmenu === "register" && <RegisterScreen register={account.register} loading={account.loading}/>}
                     </div>
                 </div>
             </div>

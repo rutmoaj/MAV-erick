@@ -12,13 +12,15 @@ export type AccountState = {
     sessionId: string | null
     login: (username: string, password: string) => void,
     register: (username: string, name: string, password: string) => void,
-    logout: () => void
+    logout: () => void,
+    loading: boolean,
 }
 
 export function useAccount(reportError: (e: string) => void): AccountState {
 
     const [sessionId, setSessionId] = useState<string | null>(sessionStorage.getItem("maverick-sessionId"));
     const [userInfo, setUserInfo] = useState<UserInfo | null>(null);
+    const [loading, setLoading] = useState(false);
 
     useEffect(() => {
         if (!sessionId) {
@@ -60,17 +62,21 @@ export function useAccount(reportError: (e: string) => void): AccountState {
     }
 
     function login(userName: string, password: string) {
+        setLoading(true);
         loginToServer(userName, password)
             .then(newSessionId =>
                 setSessionId(newSessionId))
             .catch(e => reportError(e.message))
+            .finally(() => setLoading(false));
     }
 
     function register(username: string, name: string, password: string) {
+        setLoading(true);
         registerUser(username, name, password)
             .then(newSessionId =>
                 setSessionId(newSessionId))
             .catch(e => reportError(e.message))
+            .finally(() => setLoading(false));
     }
 
 
@@ -80,5 +86,6 @@ export function useAccount(reportError: (e: string) => void): AccountState {
         logout,
         register,
         sessionId,
+        loading
     }
 }

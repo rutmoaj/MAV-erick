@@ -2,7 +2,7 @@ import {useRef, useState} from "react";
 import * as React from "react";
 
 
-function RegisterScreen({register}: { register: (username: string, name: string, password: string) => void }) {
+function RegisterScreen({register, loading}: { register: (username: string, name: string, password: string) => void, loading:boolean }) {
 
     const [error, setError] = useState<string | null>(null);
     const userNameRef = useRef<HTMLInputElement>(null);
@@ -64,6 +64,7 @@ function RegisterScreen({register}: { register: (username: string, name: string,
                 <input ref={passwordRef2} type="password"/>
             </label>
 
+            { loading && <p className="form-loading">loading...</p> }
             {error && <p className="form-error">{error}</p>}
 
             <input className="submit-button" type="submit" value="Register if you dare"/>
