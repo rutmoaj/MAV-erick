@@ -6,6 +6,7 @@ import playIcon from "../assets/play-icon.svg"
 import note from "../assets/note.svg"
 import favoriteIcon from "../assets/favorite.svg";
 import notFavoriteIcon from "../assets/not-favorite.svg";
+import {useNavigate} from "react-router-dom";
 
 function StandAloneTrackComp({track, onClick, isPlaying, isFavorited, favorite }: {
     track: StandAloneTrack,
@@ -16,7 +17,7 @@ function StandAloneTrackComp({track, onClick, isPlaying, isFavorited, favorite }
 }) {
 
     const [cover, setCover] = useState<string>(track.coverThumbnailUrl ?? fallbackCover)
-
+    const navigate = useNavigate();
 
     return (
         <div className="stand-alone-track">
@@ -34,8 +35,8 @@ function StandAloneTrackComp({track, onClick, isPlaying, isFavorited, favorite }
             <div className="stand-alone-track-right-side">
                 <div className="stand-alone-track-description">
                     <p className="stand-alone-track-title">{track.title}</p>
-                    <p>{track.artist} - {track.genre}</p>
-                    <p>{track.album}</p>
+                    <p className="metadata-click" onClick={() => navigate(`/search?artist=${track.artist}`)}>{track.artist} - {track.genre}</p>
+                    <p className="metadata-click" onClick={() => navigate(`/search?album=${track.album}`)}>{track.album}</p>
                 </div>
                 <div className="stand-alone-track-buttons">
                     <SvgIcon iconScale={0.8} label={isFavorited ? "unfavorite" : "favorite"} icon={isFavorited ? favoriteIcon : notFavoriteIcon} onClick={favorite}/>
