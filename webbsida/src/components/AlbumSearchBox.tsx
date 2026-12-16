@@ -1,16 +1,5 @@
-import {type SubmitEvent, useEffect, useState} from "react";
-import type {SearchCriteria} from "../util/types.ts";
+import {type SubmitEvent, useState} from "react";
 import {useSearchParams} from "react-router-dom";
-
-function readCriteria(params: URLSearchParams): SearchCriteria {
-    return {
-        track: params.get("track") ?? "",
-        album: params.get("album") ?? "",
-        artist: params.get("artist") ?? "",
-        genre: params.get("genre") ?? "",
-        year: params.get("year") ?? "",
-    };
-}
 
 type AlbumSearchBoxProps = {
     suggestions: {
