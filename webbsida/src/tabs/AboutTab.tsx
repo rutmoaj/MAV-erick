@@ -1,5 +1,17 @@
 import gun from "../assets/gun.gif"
+import casino from "../assets/casino.mp3"
+import {useEffect} from "react";
 function AboutTab() {
+
+    useEffect(() => {
+        let audio2 = new Audio(casino)
+        audio2.play();
+
+        return () => {
+            audio2.pause();
+        }
+    },[])
+
 
     return (
         <div className="about-tab">
