@@ -7,7 +7,7 @@ services:
     volumes:
       - ./datagatherer/music:/app/music:ro
       - ./datagatherer/default_music:/app/default_music:ro
-      - ./datagatherer/data:/app/data
+      - datagatherer_data:/app/data
       - ./datagatherer/thumbnails:/app/thumbnails
     ports:
       - "9000:9000"
@@ -19,10 +19,10 @@ services:
       dockerfile: Dockerfile
     container_name: metadataprovider
     volumes:
-      - ./metadataprovider/data:/app/data
+      - metadataprovider_data:/app/data
     ports:
       - "9001:9001"
-    restart: no
+    restart: "no"
 
   userservice:
     build:
@@ -30,7 +30,7 @@ services:
       dockerfile: Dockerfile
     container_name: userservice
     volumes:
-      - ./userservice/data:/app/data
+      - userservice_data:/app/data
     ports:
       - "9002:9002"
     restart: "no"
@@ -43,3 +43,8 @@ services:
     ports:
       - "9003:80"
     restart: "no"
+
+volumes:
+  datagatherer_data:
+  metadataprovider_data:
+  userservice_data:
