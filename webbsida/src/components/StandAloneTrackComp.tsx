@@ -35,7 +35,11 @@ function StandAloneTrackComp({track, onClick, isPlaying, isFavorited, favorite }
             <div className="stand-alone-track-right-side">
                 <div className="stand-alone-track-description">
                     <p className="stand-alone-track-title">{track.title}</p>
-                    <p className="metadata-click" onClick={() => navigate(`/search?artist=${track.artist}`)}>{track.artist} - {track.genre}</p>
+                    <p>
+                        <span className="metadata-click" onClick={() => navigate(`/search?artist=${track.artist}`)}>{track.artist}</span>
+                        <span>{" - "}</span>
+                        <span className="metadata-click" onClick={() => navigate(`/search?genre=${track.genre}`)}>{track.genre}</span>
+                    </p>
                     <p className="metadata-click" onClick={() => navigate(`/search?album=${track.album}`)}>{track.album}</p>
                 </div>
                 <div className="stand-alone-track-buttons">
