@@ -13,6 +13,7 @@ import FavoritesTab from "./tabs/FavoritesTab.tsx";
 import AboutTab from "./tabs/AboutTab.tsx";
 import {useLoaderData} from "react-router-dom";
 import RecommendedTab from "./tabs/RecommendedTab.tsx";
+import UsersTab from "./tabs/UsersTab.tsx";
 
 function FrontPage() {
     const currentTab: string = useLoaderData();
@@ -56,6 +57,13 @@ function FrontPage() {
                 setTrackPlaylist={setTrackPlaylist}
                 favorites={favorites}
                 reportError={reportError}
+            />
+        } else if (currentTab === "users") {
+            return <UsersTab
+                reportError={reportError}
+                trackPlaylist={trackPlaylist}
+                setTrackPlaylist={setTrackPlaylist}
+                favorites={favorites}
             />
         }
         return <h1>404 - NOT FOUND</h1>

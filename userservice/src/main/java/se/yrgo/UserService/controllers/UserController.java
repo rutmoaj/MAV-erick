@@ -1,20 +1,12 @@
 package se.yrgo.UserService.controllers;
 
+import java.util.List;
 import java.util.Set;
 
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestHeader;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
+import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
 import se.yrgo.UserService.repository.UserRepository;
 import se.yrgo.UserService.domain.User;
@@ -24,6 +16,7 @@ import se.yrgo.UserService.dto.SessionIdDto;
 import se.yrgo.UserService.dto.UserDto;
 import se.yrgo.UserService.security.SessionManager;
 
+@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("/user")
 public class UserController {
@@ -34,6 +27,12 @@ public class UserController {
     public UserController(UserRepository data, SessionManager sessionManager) {
         this.data = data;
         this.sessionManager = sessionManager;
+    }
+
+    @GetMapping("/all")
+    public ResponseEntity<List<UserDto>> fetchAllUsers(){
+        var users = data.findAll().stream().map(UserDto::createUserDto).toList();
+        return ResponseEntity.ok(users);
     }
 
     @PostMapping("/register")
@@ -78,6 +77,12 @@ public class UserController {
     @GetMapping("/favourite-songs")
     public ResponseEntity<Set<String>> showFavouriteSongs(@RequestHeader("sessionId") String sessionId) {
         User user = findUserFromSessionId(sessionId);
+        return ResponseEntity.ok(user.getFavouriteSongs());
+    }
+
+    @GetMapping("{username}/favourite-songs")
+    public ResponseEntity<Set<String>> showFavouriteSongsById(@PathVariable String username) {
+        User user = data.findByUsername(username).orElseThrow(() -> new EntityNotFoundException("User not found"));
         return ResponseEntity.ok(user.getFavouriteSongs());
     }
 

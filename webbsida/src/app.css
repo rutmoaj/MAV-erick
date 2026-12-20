@@ -675,10 +675,34 @@ dd {
     padding: 16px 30px;
 }
 
-.favorites-tab .results {
+.favorites-tab .results, .open-menu .results {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
+}
+
+.user-info{
+    width: fit-content;
+    margin:auto;
+}
+
+.open-menu{
+    background-color: rgb(0 0 0 / 0.44);
+    border-radius: 20px;
+    padding: 20px;
+    margin-top: 5px;
+    max-height: fit-content;
+    opacity: 1;
+    overflow: scroll;
+
+    transition: max-height 300ms ease-in-out, opacity 200ms ease-in-out;
+    &.hidden {
+        height: 0;
+        padding-block: 0;
+        border-width: 0;
+        opacity: 0;
+        pointer-events: none;
+    }
 }
 
 @media (max-width: 800px) {
@@ -882,6 +906,9 @@ dd {
     cursor: pointer;
 }
 
+.clickable{
+    cursor: pointer;
+}
 
 
 .icon.clickable {

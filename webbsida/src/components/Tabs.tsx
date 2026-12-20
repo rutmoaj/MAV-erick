@@ -9,6 +9,7 @@ export const TABS = {
     recommended: "Recommended",
     favorites: "Your Favorites",
     about: "About",
+    users: "Users",
 }
 
 function Tabs({currentTab}: TabsProps) {

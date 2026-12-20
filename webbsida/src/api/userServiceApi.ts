@@ -1,5 +1,6 @@
 import type {UserInfo} from "../hooks/useAccount.ts";
 import {createRequest, parseResponseToJson} from "./apiUtils.ts";
+import type {User} from "../tabs/UsersTab.tsx";
 
 export const USER_SERVICE_URL = "http://localhost:9002" as const
 
@@ -28,6 +29,11 @@ export async function getAllFavoriteTracks(sessionId: string): Promise<string[]>
         `${USER_SERVICE_URL}/user/favourite-songs`,
         {headers: {"sessionId": sessionId}});
 
+    return parseResponseToJson<string[]>(response);
+}
+
+export async function getAllFavoriteTracksByUsername(username: string): Promise<string[]> {
+    const response = await createRequest(`${USER_SERVICE_URL}/user/${username}/favourite-songs`)
     return parseResponseToJson<string[]>(response);
 }
 
@@ -84,4 +90,7 @@ export async function registerUser(username: string, name: string, password: str
     return data.sessionId;
 }
 
-
+export async function fetchAllUsers(): Promise<User[]> {
+    const response = await createRequest(`${USER_SERVICE_URL}/user/all`);
+    return parseResponseToJson<User[]>(response);
+}
