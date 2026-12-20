@@ -15,17 +15,20 @@ function UserBox({user, trackPlaylist, setTrackPlaylist, reportError, favorites}
 
     const [tracksOpen, setTracksOpen] = useState(false);
 
-
-    function toggleTracks() {
-        setTracksOpen(open => !open);
-    }
-
     const {
         error,
         favoriteTracks,
         selectTrack,
+        loadTracks,
         loading
     } = useUserBox(user, setTrackPlaylist, reportError);
+
+    function toggleTracks() {
+        setTracksOpen(open => !open);
+        if (!favoriteTracks.length) {
+            loadTracks();
+        }
+    }
 
 
     function resolveMessage() {
@@ -37,8 +40,9 @@ function UserBox({user, trackPlaylist, setTrackPlaylist, reportError, favorites}
 
     return (
         <div className="user-box">
-            <div onClick={() => toggleTracks()} className="user-info clickable no-select">
-                <p>{user.username} - {user.name} - {user.favouriteSongs.length} favorites</p>
+            <div className="user-info clickable no-select">
+                <p>{user.username} - {user.name} - {user.favouriteSongs.length} favorites
+                    <span onClick={() => toggleTracks()}>{tracksOpen ? "↑" : "↓"}</span></p>
             </div>
             <div className={`open-menu ${tracksOpen ? "" : "hidden"}`}>
                 <p>{resolveMessage()}</p>
@@ -51,6 +55,7 @@ function UserBox({user, trackPlaylist, setTrackPlaylist, reportError, favorites}
                                 isPlaying={trackPlaylist && trackPlaylist.tracks[trackPlaylist.currentIndex].hashId === track.hashId || false}
                                 isFavorited={favorites.favorites.includes(track.hashId)}
                                 favorite={() => favorites.toggleFavorite(track.hashId)}
+                                full={false}
                             />
                         </div>
                     )}

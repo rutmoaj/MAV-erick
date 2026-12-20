@@ -675,15 +675,37 @@ dd {
     padding: 16px 30px;
 }
 
-.favorites-tab .results, .open-menu .results {
+.favorites-tab .results {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.open-menu .results{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 10px;
 }
 
 .user-info{
     width: fit-content;
     margin:auto;
+}
+
+.small-album-cover{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    object-fit: cover;
+    align-self: center;
+    transition: 50ms ease-in-out;
+    &:hover{
+        scale: 1.05;
+    }
+    &:active{
+        scale: 1.00;
+    }
 }
 
 .open-menu{
@@ -725,6 +747,9 @@ dd {
     padding: 8px 15px;
     box-sizing: border-box;
     min-width: 0;
+    &.small{
+        padding: 7px 7px;
+    }
 }
 
 .stand-alone-track .disc-container {
@@ -753,6 +778,11 @@ dd {
     @media (max-width: 1750px) {
         font-size: 18px;
     }
+    &.small{
+        margin: 0;
+        padding: 0;
+        font-size: 14px;
+    }
 }
 
 .stand-alone-track-description {
@@ -764,6 +794,12 @@ dd {
         white-space: nowrap;
         text-overflow: ellipsis;
         overflow: hidden;
+    }
+
+    &.small{
+        p{
+            font-size: 11px;
+        }
     }
 }
 
